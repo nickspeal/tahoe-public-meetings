@@ -19,6 +19,29 @@
         "environment"
       ],
       "source_quote": "Written comments on the scope and content of\nthe EIS/EIR may be submitted during the scoping period, beginning October 20, 2026, and ending at 5:00 p.m.\non November 20, 2026."
+    },
+    {
+      "agency": "other",
+      "host": "Caltrans District 3",
+      "id": "caltrans-district-3-transit-plan-draft",
+      "title": "Caltrans District 3 Transit Plan public review draft — comment period",
+      "project_title": "District 3 Transit Plan (Butte, Colusa, El Dorado, Glenn, Nevada, Placer, Sacramento, Sierra, Sutter, Yolo, & Yuba Counties)",
+      "project_proponent": "Caltrans",
+      "summary": "Caltrans invites members of the public, partners, and any other interested individuals to review the District 3 Transit Plan and leave your input in the comment boxes provided below.",
+      "closes_on": "2026-12-14",
+      "official_url": "https://engage.dot.ca.gov/r22775?lang=en",
+      "participation_url": "https://engage.dot.ca.gov/r22775?lang=en",
+      "documents": [
+        {
+          "title": "District 3 Transit Plan - Public Review Draft",
+          "url": "https://publicinput.com/Customer/File/Full/be9ef571-51e3-405e-8517-66dfbfc53c06"
+        }
+      ],
+      "instructions": "Comment online on the Caltrans engagement page, which links the public review draft. Use the General Comments box for feedback on the overall document and the chapter boxes (Chapters 1–6) for comments on particular text, figures, or tables, citing a page number where applicable. Questions go to DistrictTransitPlans@publicinput.com.",
+      "topics": [
+        "transit"
+      ],
+      "source_quote": "Please provide comments to this draft Transit Plan no later than December 14th, 2026."
     }
   ]
 }

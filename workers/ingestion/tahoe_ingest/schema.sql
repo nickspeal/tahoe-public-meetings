@@ -197,6 +197,8 @@ CREATE TABLE IF NOT EXISTS item_attachments (
 -- "meetingHost": "per-record", such as Other). Shown in place of the agency name; required under such an agency.
 ALTER TABLE meetings ADD COLUMN IF NOT EXISTS host text;
 ALTER TABLE comment_periods ADD COLUMN IF NOT EXISTS host text;
+-- Documents the notice links, such as the draft under review: [{title, url}], shown beside the official notice.
+ALTER TABLE comment_periods ADD COLUMN IF NOT EXISTS documents jsonb NOT NULL DEFAULT '[]'::jsonb;
 -- Preview sources (IDEA-018, tahoe_ingest.previews): each captured version of a tracked notice or of one agency's
 -- agenda planning calendar. For each (kind, key) the version with the latest published_on is current; only the
 -- current and one previous version are kept. Calendar page text is stored here (decision 0004); a notice's text

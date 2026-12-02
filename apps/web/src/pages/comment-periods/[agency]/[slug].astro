@@ -49,6 +49,7 @@ const linked = (text: string) => text.split(/(https:\/\/[^\s]*[^\s.,;:)])/).filt
         <div class="content-heading"><p class="eyebrow">Official source</p><h2 id="official-notice">Official notice</h2><p>The comment dates come from this passage.</p></div>
         <blockquote class="comment-period-quote">{period.sourceQuote}</blockquote>
         <a class="source-document" href={period.officialUrl} target="_blank" rel="noopener noreferrer" {...periodEvent}><span class="document-icon" aria-hidden="true">↗</span><span><strong>Official notice</strong><small>{periodAgencyLabel(period) ?? period.agencyId}</small></span><span class="source-open">Open official notice ↗</span></a>
+        {(period.documents ?? []).map((document) => <a class="source-document" href={document.url} target="_blank" rel="noopener noreferrer" {...periodEvent}><span class="document-icon" aria-hidden="true">↗</span><span><strong>{document.title}</strong><small>Linked from the notice</small></span><span class="source-open">Open document ↗</span></a>)}
       </section>
     </div>
     <aside class="detail-aside">

@@ -219,6 +219,8 @@ export interface PublicCommentPeriod {
   meetingIds?: string[];
   /** Earlier IDs of this period (e.g. before it moved to another agency); the website redirects their pages. */
   previousIds?: string[];
+  /** Documents the notice links, such as the draft under review; official links, not archived copies. */
+  documents?: { title: string; url: string }[];
   topics: string[];
   sourceQuote: string;
   sourceSha256: string;

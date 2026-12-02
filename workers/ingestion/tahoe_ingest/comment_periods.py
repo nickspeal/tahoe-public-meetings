@@ -37,6 +37,12 @@ def ingest_comment_periods(conn, bundle: dict, *, fetch=download_extract) -> dic
             if not isinstance(previous, list) or not all(isinstance(p, str) and p.strip() for p in previous) \
                     or f'{agency}:{row["id"]}' in previous:
                 raise ValueError('previous_ids must be a list of earlier full comment period IDs')
+            documents = row.get('documents', [])
+            if not isinstance(documents, list) or not all(
+                    isinstance(d, dict) and set(d) == {'title', 'url'} and isinstance(d['title'], str)
+                    and d['title'].strip() for d in documents):
+                raise ValueError('documents must be a list of {title, url} entries')
+            documents = [{'title': d['title'].strip(), 'url': public_url(d['url'])} for d in documents]
             tags = row.get('topics', [])
             if not isinstance(tags, list) or not set(tags) <= topic_ids():
                 raise ValueError('unknown comment period topic')
@@ -61,29 +67,29 @@ def ingest_comment_periods(conn, bundle: dict, *, fetch=download_extract) -> dic
                 conn.execute('''INSERT INTO comment_periods
                     (id,agency_id,source_id,title,opens_on,closes_on,closes_at,official_url,participation_url,
                      instructions,topics,source_quote,source_text,source_sha256,checked_at,
-                     project_title,project_proponent,summary,host,previous_ids)
-                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                     project_title,project_proponent,summary,host,previous_ids,documents)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                     ON CONFLICT(id) DO UPDATE SET title=excluded.title,opens_on=excluded.opens_on,
                     closes_on=excluded.closes_on,closes_at=excluded.closes_at,official_url=excluded.official_url,
                     participation_url=excluded.participation_url,instructions=excluded.instructions,
                     topics=excluded.topics,source_quote=excluded.source_quote,source_text=excluded.source_text,
                     source_sha256=excluded.source_sha256,checked_at=excluded.checked_at,
                     project_title=excluded.project_title,project_proponent=excluded.project_proponent,
-                    summary=excluded.summary,host=excluded.host,previous_ids=excluded.previous_ids,
+                    summary=excluded.summary,host=excluded.host,previous_ids=excluded.previous_ids,documents=excluded.documents,
                     updated_at=CASE WHEN (comment_periods.title,comment_periods.opens_on,comment_periods.closes_on,
                       comment_periods.closes_at,comment_periods.source_sha256,comment_periods.topics,
                       comment_periods.instructions,comment_periods.participation_url,comment_periods.official_url,
                       comment_periods.project_title,comment_periods.project_proponent,comment_periods.summary,
-                      comment_periods.host,comment_periods.previous_ids)
+                      comment_periods.host,comment_periods.previous_ids,comment_periods.documents)
                       IS DISTINCT FROM (excluded.title,excluded.opens_on,excluded.closes_on,excluded.closes_at,
                       excluded.source_sha256,excluded.topics,excluded.instructions,excluded.participation_url,excluded.official_url,
                       excluded.project_title,excluded.project_proponent,excluded.summary,
-                      excluded.host,excluded.previous_ids)
+                      excluded.host,excluded.previous_ids,excluded.documents)
                       THEN now() ELSE comment_periods.updated_at END''',
                     (f'{agency}:{row["id"]}', agency, row['id'], row['title'], opens, closes, deadline,
                      url, row.get('participation_url'), row.get('instructions'), json.dumps(sorted(expand_topics(set(tags)))),
                      quote, text, captured['sha256'], stamp,
-                     details['project_title'], details['project_proponent'], details['summary'], host, json.dumps(previous)))
+                     details['project_title'], details['project_proponent'], details['summary'], host, json.dumps(previous), json.dumps(documents)))
                 # A period that moved (for example to another agency) leaves its old row behind; the website
                 # redirects the old page. notice_extractions has no foreign key, so its rows go first.
                 if previous:
@@ -103,7 +109,7 @@ def export_comment_periods(conn) -> list[dict]:
              'closesOn': row['closes_on'].isoformat(), 'closesAt': iso(row['closes_at']),
              'officialUrl': row['official_url'], 'participationUrl': row['participation_url'],
              'instructions': row['instructions'], 'projectTitle': row['project_title'],
-             'projectProponent': row['project_proponent'], 'summary': row['summary'], 'host': row['host'], 'previousIds': _json(row['previous_ids']), 'topics': sorted(expand_topics(set(_json(row['topics'])))),
+             'projectProponent': row['project_proponent'], 'summary': row['summary'], 'host': row['host'], 'previousIds': _json(row['previous_ids']), 'documents': _json(row['documents']), 'topics': sorted(expand_topics(set(_json(row['topics'])))),
              'sourceQuote': row['source_quote'], 'sourceSha256': row['source_sha256'],
              'lastCheckedAt': iso(row['checked_at']), 'updatedAt': iso(row['updated_at'])}
             for row in conn.execute('SELECT * FROM comment_periods ORDER BY closes_on,id')

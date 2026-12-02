@@ -654,6 +654,19 @@ def test_comment_period_project_details_must_appear_in_the_notice(db):
     assert export_public(db)['commentPeriods'][0]['summary']==row['summary']
 
 
+
+def test_comment_period_documents_link_the_draft_beside_the_notice(db):
+    from tahoe_ingest.comment_periods import ingest_comment_periods
+    row={'agency':'ltbmu','id':'plan','title':'Plan comment period','closes_on':'2026-12-14',
+         'official_url':'https://example.gov/plan','source_quote':'Comment by December 14, 2026.',
+         'documents':[{'title':'Public Review Draft','url':'https://example.gov/draft.pdf'}]}
+    fetch=lambda _: {'pages':[{'text':'Comment by December 14, 2026.'}],'sha256':'a'*64}
+    assert ingest_comment_periods(db,{'comment_periods':[row]},fetch=fetch)['processed']==1
+    assert export_public(db)['commentPeriods'][0]['documents']==row['documents']
+    for bad in ([{'title':'Draft'}], [{'title':'','url':'https://example.gov/d.pdf'}], [{'title':'Draft','url':'javascript:alert(1)'}]):
+        assert ingest_comment_periods(db,{'comment_periods':[{**row,'documents':bad}]},fetch=fetch)['failed']==1
+    assert export_public(db)['commentPeriods'][0]['documents']==row['documents']
+
 def test_quarantined_source_record_never_publishes_or_suppresses_real_evidence(db):
     assert ingest_bundle(db,one_meeting())['failed']==0
     mid=export_public(db)['meetings'][0]['id']

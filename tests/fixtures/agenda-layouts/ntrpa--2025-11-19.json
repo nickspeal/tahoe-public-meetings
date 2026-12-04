@@ -1,0 +1,62 @@
+{
+  "agency": "ntrpa",
+  "source": "https://lands.nv.gov/uploads/documents/NTRPA_Agenda_2025.11.19.pdf",
+  "note": "NTRPA Governing Board annual meeting: the agenda and minutes approvals are lettered items under \"1. Call to Order\", and the last item with a staff report ends with a second \"– For Possible Action\"",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "STATE OF NEVADA\n\n Nevada Tahoe Regional Planning Agency\n                             901 S. Stewart St. Suite 5003\n                           Carson City, Nevada 89701-5246\n                       Phone (775) 684-2720 Fax (775) 684-2721\n\n                            NOTICE OF PUBLIC MEETING\n\n\n     NEVADA TAHOE REGIONAL PLANNING AGENCY\n               GOVERNING BOARD\n                    Wednesday November 19, 2025\n                              12:00 p.m.\n                 Tahoe Regional Planning Agency Office\n                   128 Market St, Stateline, NV 89449\n\nNotice is hereby given that the Nevada Tahoe Regional Planning Agency Governing Board\nwill hold a public meeting on Wednesday November 19, 2025. The meeting will be held\nat the Tahoe Regional Planning Agency, 128 Market Street, Stateline, NV 89449.\n\nPublic comment may also be submitted via email prior to the meeting, please submit\npublic comments to jmarynak@lands.nv.gov by 3:00 PM on November 18, 2025. In\naccordance with Attorney General File No. 00-047 (April 27, 2001), as restated in the\nAttorney General’s Open Meeting Law Manual, the Chair may limit or prohibit comments\nthat are willfully disruptive of the meeting by being irrelevant, repetitious, slanderous,\noffensive, inflammatory, irrational or amounting to personal attacks or interfering with\nthe rights of other speakers.\n\n                                         AGENDA\n\n1.        Call to Order\n          a. Roll Call.\n          b. Approval of Agenda – For Possible Action.\n          c. Approval of Minutes of the December 18, 2024 Meeting – For Possible Action.\n2.        Public Comment – An opportunity for general comments from the public, may\n          be limited to 3 minutes per person. (Note: The Board may not discuss any\n          subject or issue that is not on this agenda during this time.)\n3.        Discussion and Selection of Nevada Member at Large – For Possible Action –\n          To serve a one-year term commencing on January 1, 2026 pursuant to NRS\n          277.200, Article 3, section a, subsection 2. Hayley Williamson is the current\n          Nevada Member at Large and her term ends on December 31, 2025. – For\n          Possible Action.\n\n                                          1"
+    },
+    {
+      "page_number": 2,
+      "text": "4.         Report of the Executive Officer on Activities of the Agency: December 2024 –\n           November 2025 – Informational Only.\n5.         Board Member Comments – Informational Only.\n6.         Public Comment – An opportunity for general comments from the public, may\n           be limited to 3 minutes per person. (Note: The Board may not discuss any\n           subject or issue that is not on this agenda during this time.)\n7.         Adjournment\n\nNotice: Items on the agenda may be taken out of order at the discretion of the Chair, the public\nbody may combine two or more items for consideration; and the public body may remove an item\nor defer discussion of an item on the agenda at any time.\n\nDocumentation and supporting agenda items are available on the Nevada Tahoe Regional Planning\nAgency Website at http://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-\nagency/ntrpa-meeting-agendas-and-minutes and will be available at the NTRPA Governing Board\nMeeting. For further information you may contact Joseph Marynak at jmarynak@lands.nv.gov.\n\nMembers of the public who are disabled and require special accommodations or assistance at the\nmeeting are requested to notify Joseph Marynak at the Division of State Lands, 901 S. Stewart St.,\nSuite 5003, Carson City, Nevada 89701 or by calling (775) 684-2723, no later than November 18,\n2025, 3:00PM.\n\nNotice of this meeting was posted at the following locations:\nDepartment of Conservation and Natural Resources, 901 S. Stewart Street, Carson City NV\nNevada State Library, 100 North Stewart Street, Carson City NV\nTahoe Regional Planning Agency, 128 Market Street, Stateline NV\nNevada Tahoe Regional Planning Agency Website at www.lands.nv.gov/land-use-planning/nevada-\ntahoe-regional-planning-agency\n\n\n\n\n                                             2"
+    }
+  ],
+  "expected": [
+    [
+      "1.a",
+      "Call to Order",
+      "Roll Call."
+    ],
+    [
+      "1.b",
+      "Call to Order",
+      "Approval of Agenda"
+    ],
+    [
+      "1.c",
+      "Call to Order",
+      "Approval of Minutes of the December 18, 2024 Meeting"
+    ],
+    [
+      "2",
+      null,
+      "Public Comment"
+    ],
+    [
+      "3",
+      null,
+      "Discussion and Selection of Nevada Member at Large"
+    ],
+    [
+      "4",
+      null,
+      "Report of the Executive Officer on Activities of the Agency: December 2024 – November 2025"
+    ],
+    [
+      "5",
+      null,
+      "Board Member Comments"
+    ],
+    [
+      "6",
+      null,
+      "Public Comment"
+    ],
+    [
+      "7",
+      null,
+      "Adjournment"
+    ]
+  ]
+}

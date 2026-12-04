@@ -3,6 +3,9 @@
 The page (Squarespace) prints one paragraph per meeting: "October 20, 2026 • Agenda • Minutes",
 with stray empty links left in most paragraphs, a "(Special Session)" on the same day as a regular
 meeting, and canceled meetings as a paragraph that links the cancellation notice.
+
+The Nevada Division of State Lands' NTRPA page prints each meeting as a dated list item
+whose nested list holds its links ("Agenda", "Meeting Packet", staff reports, comments).
 """
 from datetime import date
 from pathlib import Path
@@ -85,3 +88,41 @@ def test_the_block_names_only_keys_the_type_reads():
     validate_discovery({"id": "x", "discovery": {**config(), "documentPattern": "Agenda|Packet", "idPrefix": "x-"}})
     with pytest.raises(ValueError, match="does not read"):
         validate_discovery({"id": "x", "discovery": {**config(), "horizonDays": 30}})
+
+
+NTRPA_URL = "https://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-agency/ntrpa-meeting-agendas-and-minutes/"
+NTRPA_PAGE = (FIXTURES / "ntrpa-meeting-agendas-and-minutes-2026-12-04.html").read_text(encoding="utf-8")
+NTRPA_FILES = "https://lands.nv.gov/uploads/documents/"
+
+
+def ntrpa_rows(limit=None):
+    discovery = next(a for a in agency_catalog() if a["id"] == "ntrpa")["discovery"]
+
+    def get(url):
+        assert url == NTRPA_URL
+        return NTRPA_PAGE
+    return discover_configured("ntrpa", discovery, limit=limit, fetch=get)
+
+
+def test_a_dated_list_item_holds_its_links_in_a_nested_list():
+    rows = ntrpa_rows(limit=3)
+    assert [(r["source_id"], r["title"]) for r in rows] == [
+        ("2026-11-18", "NTRPA Governing Board Meeting"), ("2025-11-19", "NTRPA Governing Board Meeting"),
+        ("2024-12-18", "NTRPA Governing Board Meeting")]
+    # The agenda and the packet are documents; the staff report and public comment links beside them are not.
+    assert rows[0]["documents"] == [
+        {"id": "ntrpa-agenda", "title": "Agenda", "url": NTRPA_FILES + "NTRPA-Agenda-11.18.2026.pdf"},
+        {"id": "ntrpa-agenda-packet", "title": "Meeting Packet", "url": NTRPA_FILES + "NTRPA-Meeting-Packet-2026.pdf"}]
+    assert [d["id"] for d in rows[2]["documents"]] == ["ntrpa-agenda", "ntrpa-agenda-packet"]
+    assert rows[0]["official_url"] == NTRPA_URL and rows[0]["start_time"] is None
+
+
+def test_nested_list_items_are_not_meetings_of_their_own():
+    rows = ntrpa_rows()
+    dates = [r["date"] for r in rows]
+    assert len(dates) == len(set(dates)) and dates == sorted(dates, reverse=True)
+    # "Public Comments recieved by 4:00 PM 12/12/2023" is a nested item of the December 13, 2023 meeting.
+    assert "2023-12-12" not in dates and "2023-12-13" in dates
+    by_date = {r["date"]: r for r in rows}
+    assert by_date["2022-11-03"]["minutes_url"] == NTRPA_FILES + "NTRPA_Minutes_11-3-22_FINAL_DRAFT.pdf"  # "Meeting Minutes"
+    assert "minutes_url" not in by_date["2026-11-18"]

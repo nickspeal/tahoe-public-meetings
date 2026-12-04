@@ -1775,6 +1775,41 @@
     }
   },
   {
+    "id": "ntrpa",
+    "name": "NTRPA — Governing Board",
+    "shortName": "NTRPA",
+    "page": {
+      "slug": "nevada-tahoe-regional-planning-agency-governing-board",
+      "name": "Nevada Tahoe Regional Planning Agency Governing Board"
+    },
+    "aliases": [
+      "Nevada Tahoe Regional Planning Agency",
+      "Nevada TRPA",
+      "Nevada Division of State Lands",
+      "NDSL"
+    ],
+    "follow": true,
+    "officialUrl": "https://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-agency/",
+    "sourceUrl": "https://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-agency/ntrpa-meeting-agendas-and-minutes/",
+    "coverageNote": "Meets about once a year, mostly on casino size limits on Nevada's side of the basin. Recordings are not published, and minutes usually appear only as a draft in the next meeting's packet.",
+    "discovery": {
+      "type": "dated-paragraphs",
+      "indexUrl": "https://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-agency/ntrpa-meeting-agendas-and-minutes/",
+      "title": "NTRPA Governing Board Meeting",
+      "documentPattern": "Agenda|Meeting Packet"
+    },
+    "agenda": {
+      "layouts": [
+        "ntrpa-board"
+      ],
+      "agendaBeforePacket": true
+    },
+    "staffReports": {
+      "published": true,
+      "note": "The meeting packet's table of contents gives the pages of one or two staff reports (the member-at-large selection, the chair election), which are also linked beside the agenda; no rule reads them yet."
+    }
+  },
+  {
     "id": "tahoe-usfs",
     "name": "Tahoe USFS",
     "shortName": "Tahoe USFS",

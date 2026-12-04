@@ -1,0 +1,71 @@
+{
+  "agency": "ntrpa",
+  "source": "https://lands.nv.gov/uploads/documents/NTRPA-Agenda-11.18.2026.pdf",
+  "note": "NTRPA Governing Board annual meeting: a three-page notice whose numbered agenda starts under an \"AGENDA\" heading on page 1; each title is followed by \"– For Possible Action\" or \"– Informational Only\" and a description, and a bare page number ends each page",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "STATE OF NEVADA\n\n      Nevada Tahoe Regional Planning Agency\n                                     901 S. Stewart St. Suite 5003\n                                   Carson City, Nevada 89701-5246\n                               Phone (775) 684-2720 Fax (775) 684-2721\n\n                                   NOTICE OF PUBLIC MEETING\n\n\nNEVADA TAHOE REGIONAL PLANNING AGENCY GOVERNING\n                    BOARD\n                              Wednesday November 18, 2026\n                                        12:00 p.m.\n                           Tahoe Regional Planning Agency Office\n                             128 Market St, Stateline, NV 89449\n\n Notice is hereby given that the Nevada Tahoe Regional Planning Agency Governing Board will\n hold a public meeting on Wednesday November 18, 2026 at 12:00 PM. The meeting will be held\n at the Tahoe Regional Planning Agency, 128 Market Street, Stateline, NV 89449.\n\n Public comment may also be submitted via email prior to the meeting, please submit public\n comments to efoster@lands.nv.gov by 3:00 PM on November 16, 2026. In accordance with\n Attorney General File No. 00-047 (April 27, 2001), as restated in the Attorney General’s Open\n Meeting Law Manual, the Chair may limit or prohibit comments that are willfully disruptive of the\n meeting by being irrelevant, repetitious, slanderous, offensive, inflammatory, irrational or\n amounting to personal attacks or interfering with the rights of other speakers.\n\n                                                AGENDA\n\n 1.        Call to Order\n\n           a. Roll Call.\n\n 2.        Public Comment – An opportunity for general comments from the public, which may be\n           limited to 3 minutes per person. (Note: The Board may not discuss any subject or issue\n           that is not on this agenda during this time.)\n\n 3.        Approval of Agenda – For Possible Action.\n\n\n                                                 1"
+    },
+    {
+      "page_number": 2,
+      "text": "4.        Approval of Minutes of the November 19, 2025 Meeting – For Possible Action.\n\n5.        Discussion and Selection of Nevada Member at Large – For Possible Action – To serve a\n          one-year term commencing on January 1, 2027 pursuant to Article III(a)(2)(C) of the\n          Tahoe Regional Planning Compact, NRS 277.200. Hayler Williamson is the current\n          Nevada Member at Large and her term ends on December 31, 2026. The board may\n          reappoint Member Wiliamson or appointment another person.\n\n6.        Election of a Chair and Vice Chair – For Possible Action – NRS 278.800 outlines the\n          election process for the Chair and Vice Chair of the NTRPA Governing Board. Pursuant\n          to the statute, upon election both the Chair and Vice Chair will serve a 2-year term. The\n          current Chair for the Board is Member Alexis Hill and the Vice Chair is Member Ben\n          Kieckhefer whose current terms began on January 1, 2025 and end on December 31,\n          2026.\n\n7.        Report of the Executive Officer on Activities of the Agency: December 2025 –\n          November 2026 – Informational Only.\n\n          The topic to be discussed is related to structures housing gaming in Nevada Lake Tahoe.\n\n8.        Board Member Comments – Informational Only.\n\n9.        Public Comment – An opportunity for general comments from the public, which may be\n          limited to 3 minutes per person. (Note: The Board may not discuss any subject or issue\n          that is not on this agenda during this time.)\n\n10.       Adjournment\n\nNotice: Items on the agenda may be taken out of order at the discretion of the Chair; the public\nbody may combine two or more items for consideration; and the public body may remove an item\nor defer discussion of an item on the agenda at any time.\n\nDocumentation and supporting agenda items are available on the Nevada Tahoe Regional\nPlanning Agency Website at http://lands.nv.gov/land-use-planning/nevada-tahoe-regional-\nplanning-agency/ntrpa-meeting-agendas-and-minutes and will be available at the NTRPA\nGoverning Board Meeting. For further information or to request supporting materials, you may\ncontact Ellery Foster at Division of State Lands, 901 S. Stewart Street, Suite 5003, Carson City,\nNevada 89701 via (775) 684-2711 or at efoster@lands.nv.gov.\n\nMembers of the public with disabilities who require special accommodations or assistance at the\nmeeting are requested to notify Ellery Foster at the Division of State Lands, 901 S. Stewart St.,\nSuite 5003, Carson City, Nevada 89701 or by calling (775) 684-2711, no later than November 16,\n2026, 3:00PM.\n\nNotice of this meeting was posted at the following locations:\n\nDepartment of Conservation and Natural Resources, 901 S. Stewart Street, Carson City NV\n\nNevada State Library and Archives, 100 North Stewart Street, Carson City NV\n\n                                              2"
+    },
+    {
+      "page_number": 3,
+      "text": "Tahoe Regional Planning Agency, 128 Market Street, Stateline NV\n\nNevada Tahoe Regional Planning Agency Website at https://lands.nv.gov/land-use-\nplanning/nevada-tahoe-regional-planning-agency\n\nNevada Public Notice Website at https://notice.nv.gov\n\nNotice of this meeting, including the agenda, was also published in Record Courier on Wednesday,\nNovember 11, 2026, Sierra Sun on Friday, November 13, 2026, and Tahoe Daily Tribune on Friday,\nNovember 13, 2026 in accordance with NRS 278.802(2).\n\n\n\n\n                                            3"
+    }
+  ],
+  "expected": [
+    [
+      "1.a",
+      "Call to Order",
+      "Roll Call."
+    ],
+    [
+      "2",
+      null,
+      "Public Comment"
+    ],
+    [
+      "3",
+      null,
+      "Approval of Agenda"
+    ],
+    [
+      "4",
+      null,
+      "Approval of Minutes of the November 19, 2025 Meeting"
+    ],
+    [
+      "5",
+      null,
+      "Discussion and Selection of Nevada Member at Large"
+    ],
+    [
+      "6",
+      null,
+      "Election of a Chair and Vice Chair"
+    ],
+    [
+      "7",
+      null,
+      "Report of the Executive Officer on Activities of the Agency: December 2025 – November 2026"
+    ],
+    [
+      "8",
+      null,
+      "Board Member Comments"
+    ],
+    [
+      "9",
+      null,
+      "Public Comment"
+    ],
+    [
+      "10",
+      null,
+      "Adjournment"
+    ]
+  ]
+}

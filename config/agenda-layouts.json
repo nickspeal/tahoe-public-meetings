@@ -481,6 +481,15 @@
       "stop": ["^Public Participation is encouraged", "^Se fomenta"],
       "maxTitleLines": 4,
       "titleCleanup": [["^(Public Comment)\\s*[-–]\\s+Members of the public\\b.*$", "\\1"]]
+    },
+    "ntrpa-board": {
+      "label": "NTRPA Governing Board agenda",
+      "cover": ["Nevada Tahoe Regional Planning Agency", "NOTICE OF PUBLIC MEETING"],
+      "levels": ["NUM", "LOWER"],
+      "firstPages": 4,
+      "start": "^AGENDA$",
+      "skip": "^\\d{1,2}$",
+      "titleCleanup": [["\\s+[-–]\\s+(?:For Possible Action|Informational Only|An opportunity for general comments)\\b.*$", ""]]
     }
   }
 }

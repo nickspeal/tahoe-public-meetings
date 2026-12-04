@@ -3,7 +3,7 @@
 This is the per-agency answer to "how does each followed body get into the site?" The tables between `generated` markers restate the registry, [`packages/domain/agencies.json`](../../packages/domain/agencies.json), and [`config/skipped-endpoints.json`](../../config/skipped-endpoints.json). `python3 scripts/project.py worker coverage-doc` rewrites them, and a test fails when they are out of date, so edit the configuration rather than the tables. The notes around them are written by hand.
 
 <!-- generated: summary -->
-The registry has **62 entries**. **55 are followed**; the 6 entries disabled by the [source review](source-review.md) (`cal-epa`, `douglas-newsletter`, `fows`, `lahontan-office`, `tahoe-fund`, `usace`) stay in the file for provenance and are left out below. Of the followed entries, **47** have live discovery, **3** are blocked by a skipped endpoint, and **5** have no live discovery. 4 entries extend a sibling body's entry: `ttd-rtcpc` (`ttd`), `trpa-advisory` (`trpa-governing`), `douglas-planning` (`douglas-commissioners`), `tbec-stakeholders` (`tdva`). 1 entry (`other`) is not a body: it holds one-off meetings whose host is named per record.
+The registry has **63 entries**. **56 are followed**; the 6 entries disabled by the [source review](source-review.md) (`cal-epa`, `douglas-newsletter`, `fows`, `lahontan-office`, `tahoe-fund`, `usace`) stay in the file for provenance and are left out below. Of the followed entries, **48** have live discovery, **3** are blocked by a skipped endpoint, and **5** have no live discovery. 4 entries extend a sibling body's entry: `ttd-rtcpc` (`ttd`), `trpa-advisory` (`trpa-governing`), `douglas-planning` (`douglas-commissioners`), `tbec-stakeholders` (`tdva`). 1 entry (`other`) is not a body: it holds one-off meetings whose host is named per record.
 <!-- /generated: summary -->
 
 ## How meetings arrive
@@ -24,6 +24,7 @@ An entry's coverage is therefore one of: **automatic**, **no live discovery**, o
 | `ttsa` | `civicclerk` | [ttsa.portal.civicclerk.com](https://ttsa.portal.civicclerk.com/) | `Board of Directors` | `ttsa-board`, `ttsa-special` |
 | `tdrpd` | `civicplus` | [www.tdrpd.org](https://www.tdrpd.org/AgendaCenter/Board-Meetings-Agendas-2) | `^(?!.*(?:Committee\|\bFCA\b)).*(?:\bBoard\b\|\bWorkshop\b\|\bSpecial Meeting\b)` | `tdrpd-board` |
 | `ctc` | `dated-page-links` | [tahoe.ca.gov](https://tahoe.ca.gov/board-meetings-agendas/) | every row | `ctc-board` |
+| `ntrpa` | `dated-paragraphs` | [lands.nv.gov](https://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-agency/ntrpa-meeting-agendas-and-minutes/) | every row | `ntrpa-board` |
 | `truckee-fire` | `dated-paragraphs` | [www.truckeefire.org](https://www.truckeefire.org/board-meeting-archive) | every row | `truckee-fire-board` |
 | `california-state-parks` | `dated-sections` | [ohv.parks.ca.gov](https://ohv.parks.ca.gov/?page_id=27160) | `Commission Meeting` | `ohmvr-commission`, `state-park-commission` |
 | `california-fish-game` | `dated-table` | [fgc.ca.gov](https://fgc.ca.gov/Meetings/2026) | `Commission\|Committee` | `fish-game-commission` |
@@ -186,6 +187,7 @@ Items get a "Read the staff report" link and a verbatim summary only where the e
 | `ltusd` | published, not attached yet | Supporting documents are attached to items inside Simbli and open through the portal's own viewer; no rule reads them yet. |
 | `ltva` | published, not attached yet | The board packet reprints financial statements and presentations without numbered staff reports; no rule reads it yet. |
 | `northstar-csd` | published, not attached yet | The complete board packet opens each item with an "AGENDA ITEM #5" cover page; no rule reads it yet. |
+| `ntrpa` | published, not attached yet | The meeting packet's table of contents gives the pages of one or two staff reports (the member-at-large selection, the chair election), which are also linked beside the agenda; no rule reads them yet. |
 | `tdva` | published, not attached yet | The board packet reprints financial statements and presentations without numbered staff reports; no rule reads it yet. |
 | `tfhd` | published, not attached yet | The agenda packet is a 200-page meeting book that opens each item's materials with an agenda item cover sheet; no rule reads it yet. |
 | `truckee-fire` | published, not attached yet | Staff reports are attachments in the single agenda packet, headed by their agenda title without an item number; no rule reads them yet. |

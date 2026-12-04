@@ -16,7 +16,8 @@ there beside the agenda.
 
 `dated-paragraphs`: a page with one paragraph per meeting that opens with the meeting's
 date ("October 20, 2026 • Agenda • Minutes", "February 20, 2026 (Special Session) •
-Agenda"). The paragraph's links labeled `documentPattern` (default "Agenda") are its
+Agenda"), or a dated list item whose nested list holds the meeting's links (Nevada
+Division of State Lands). The paragraph's links labeled `documentPattern` (default "Agenda") are its
 documents and a link labeled "Minutes" its minutes; a paragraph that says the meeting
 was canceled ("May 19, 2026 - Cancelled", linked to the notice) is a canceled meeting
 whose official URL is that notice (Truckee Fire Protection District).
@@ -224,7 +225,7 @@ def _section_meetings(agency, config, fetch):
 
 # "October 20, 2026", "Tuesday, October 20, 2026", and "March18, 2025" (a missing space) at the start of a paragraph.
 _LEADING_DATE = re.compile(rf'^{_WEEKDAY}({_MONTH})\.?\s*(\d{{1,2}}),?\s+(20\d{{2}})\b', re.I)
-_MINUTES_LABEL = re.compile(r'(?:Draft\s+)?Minutes', re.I)
+_MINUTES_LABEL = re.compile(r'(?:(?:Draft|Meeting)\s+)?Minutes', re.I)
 _CANCELED = re.compile(r'\bcancel(?:l?ed|l?ation)\b', re.I)
 
 
@@ -232,7 +233,8 @@ def dated_paragraphs(agency, config, limit, fetch):
     """One meeting per paragraph that opens with a full date, newest first.
 
     Only links whose label matches `documentPattern` become documents, so empty or
-    stray links inside a paragraph (a page editor's leftovers) are ignored. A
+    stray links inside a paragraph (a page editor's leftovers) are ignored. A dated
+    list item that holds its links in a nested list is read whole. A
     "(Special Session)", workshop, or joint meeting gets its own `<date>-special` ID
     and title, so it never merges with a regular meeting on the same day.
     """
@@ -243,12 +245,14 @@ def dated_paragraphs(agency, config, limit, fetch):
     prefix = config.get('idPrefix', '')
     rows = []
     for node in document(fetch(url)).find():
-        if node.tag not in ('p', 'li') or any(n.tag in ('p', 'li') for n in node.find()):
+        if node.tag not in ('p', 'li'):
             continue
         text = node.text()
         found = _LEADING_DATE.match(text)
         if not found or not body.search(text):
             continue
+        if any(n.tag in ('p', 'li') and _LEADING_DATE.match(n.text()) for n in node.find()):
+            continue  # a wrapper; the dated paragraph is inside it
         day = date_in(f'{found[1]} {found[2]} {found[3]}')
         if not day:
             continue

@@ -1489,6 +1489,37 @@
         "note": "The portal and its event API answered the project's fetcher on 2026-11-13. Discovery, bounded 120 days ahead, listed 14 board events from August 5, 2026 to March 3, 2027 (the canceled September 16 special meeting among them) and left out the Financing Corporation. Live captures of the September 2, October 7, and November 4 regular meetings and the October 14 special meeting read 23, 18, 17, and 10 items, and the item memo rule mapped 31 items of the three packets to their memos. Every 2026 regular meeting from February to November was on the first Wednesday at 6:00 PM."
       },
       "implementation": "The existing `civicclerk` discovery type reads only events in the scheduled window (60 days back, 120 ahead), because the portal lists 2027 placeholders first. The `tdpud-board` layout reads the agenda; a new `item-memo-packet` staff report rule maps items to the packet's \"AGENDA ITEM #N\" memos (the IVGID `civicclerk-packet` rule reads a different memo stamp)."
+    },
+    {
+      "id": "SR-054",
+      "agencyId": "ntrpa",
+      "name": "Nevada Tahoe Regional Planning Agency Governing Board",
+      "status": "resolved",
+      "group": "Added meeting body",
+      "flags": [],
+      "owner": "Maintainer",
+      "issue": "The Nevada Tahoe Regional Planning Agency, staffed by the Nevada Division of State Lands, administers the Tahoe Compact's limits on casino space on the Nevada side of the basin; its governing board is the seven Nevada members of the TRPA Governing Board. It meets about once a year (November or December) at the TRPA office in Stateline, to select the Nevada member at large, elect its chair, and hear the executive officer's yearly report. The division's page lists each meeting as a dated list item whose nested list links the agenda, the meeting packet, and sometimes staff reports and public comments. No recordings are posted, and since 2023 the minutes appear only as a draft in the next meeting's packet.",
+      "nextStep": "Keep live discovery. The packet's staff reports are not attached to items yet; add a rule that reads the packet's table of contents if the maintainer wants them.",
+      "links": [
+        {
+          "label": "Meeting agendas and minutes",
+          "url": "https://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-agency/ntrpa-meeting-agendas-and-minutes/"
+        },
+        {
+          "label": "Agency page",
+          "url": "https://lands.nv.gov/land-use-planning/nevada-tahoe-regional-planning-agency/"
+        },
+        {
+          "label": "November 18, 2026 agenda",
+          "url": "https://lands.nv.gov/uploads/documents/NTRPA-Agenda-11.18.2026.pdf"
+        }
+      ],
+      "resolution": {
+        "decision": "add and follow",
+        "resolvedAt": "2026-12-04",
+        "note": "The page answered the project's fetcher on 2026-12-04. Discovery listed 10 meetings from December 18, 2019 to November 18, 2026, each with its agenda and packet. Live captures of the December 18, 2024, November 19, 2025, and November 18, 2026 agendas read 10, 9, and 10 items and their printed start times."
+      },
+      "implementation": "The existing `dated-paragraphs` discovery type now also reads a dated list item whose nested list holds the meeting's links, and takes a link labeled \"Meeting Minutes\" as the minutes. The `ntrpa-board` layout reads the agenda, which comes before the packet that reprints it (`agendaBeforePacket`). No staff report rule: the packet's table of contents gives each report's pages, and no rule reads that format yet."
     }
   ]
 }

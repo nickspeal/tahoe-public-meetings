@@ -27,7 +27,7 @@ from __future__ import annotations
 import json
 import re
 
-from .agenda import has_parser, parse_agenda
+from .agenda import has_parser, is_accessible_copy, parse_agenda
 from .core import REPROCESSING_WARNING, _json, cited_documents, ingest_bundle, iso
 
 # Review notes a parse outcome replaces. Every note capture and the parsers write matches; anything else is kept.
@@ -65,7 +65,8 @@ def reparse_meetings(conn, *, agency: str | None = None, meeting: str | None = N
     for m, warnings, stuck in selected:
         documents, pages = stored.get(m["id"], ([], []))
         prefer = cited.get(m["id"], set())
-        if not stuck and any(d["id"] in prefer and d["media_type"] == "text/html" for d in documents):
+        if not stuck and any(d["id"] in prefer and d["media_type"] == "text/html" and not is_accessible_copy(d)
+                             for d in documents):
             # Capture reads these items from the page's markup (html_agenda); the stored text alone would give
             # other items, or the PDF's, and the next capture would move them back. Items awaiting reprocessing
             # are reparsed anyway: a settled meeting may never be captured again.

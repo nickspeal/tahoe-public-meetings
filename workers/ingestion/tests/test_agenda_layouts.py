@@ -122,6 +122,29 @@ def test_accessible_html_copy_does_not_discard_a_validated_pdf():
     assert not parse_agenda(fixture["agency"], docs, pages + html).complete
 
 
+def test_accessible_html_copy_does_not_replace_a_validated_pdf():
+    # The accessible copy keeps the PDF's line breaks without their indentation (el-dorado-supervisors:1440023):
+    # it reads the same items, each titled by only its first printed line.
+    fixture, pages = _load(next(p for p in FIXTURES if p.stem == "el-dorado-supervisors--2026-09-29"))
+    text = "\n".join(" ".join(line.split()) for page in pages for line in page["text"].split("\n") if line.strip())
+    html = [{"document_id": "html", "page_number": 1, "text": text}]
+    pdf = {"id": "doc", "media_type": "application/pdf", "url": "https://eldorado.legistar.com/View.ashx?M=A&ID=1&GUID=2"}
+    copy = {"id": "html", "media_type": "text/html", "url": "https://eldorado.legistar.com/View.ashx?M=AADA&ID=1&GUID=2"}
+    expected = [[number, title] for number, _, title in fixture["expected"]]
+    alone = parse_agenda(fixture["agency"], [copy], html)
+    assert alone.complete and [[i["source_number"], i["title"]] for i in alone.items] != expected  # cut titles
+    # Beside the PDF it is left out, even when the stored items cite it.
+    for prefer in ((), ("html",)):
+        result = parse_agenda(fixture["agency"], [copy, pdf], html + pages, prefer=prefer)
+        assert result.complete and not result.notes
+        assert [[i["source_number"], i["title"]] for i in result.items] == expected
+        assert {ref["document_id"] for i in result.items for ref in i["source_pages"]} == {"doc"}
+    # An HTML agenda that is not such a copy is still tried first.
+    copy["url"] = "https://example.org/agenda.html"
+    result = parse_agenda(fixture["agency"], [copy, pdf], html + pages)
+    assert {ref["document_id"] for i in result.items for ref in i["source_pages"]} == {"html"}
+
+
 def test_addendum_items_join_their_named_sections():
     fixture, pages = _fixture("el-dorado-supervisors--2026-10-27-addendum")
     result = parse_agenda(fixture["agency"], [{"id": "doc"}], pages)

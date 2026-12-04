@@ -12,7 +12,8 @@ Irregular numbering does not void an agenda (decision 0032): the items that
 could be read are published with operator notes, and a number the
 agenda skips is listed as a placeholder (``outline.PLACEHOLDER_TITLE``) with no
 quote. When several agenda PDFs read differently, the agenda is preferred over
-the packet, then the copy with the most items.
+the packet, then the copy with the most items. Legistar's accessible HTML copy
+of an agenda PDF is read only when no PDF of the agenda was.
 
 Which copy items cite is a function of the documents and the stored items alone
 (``parse_agenda``'s ``prefer``), never of the order a caller lists them in, so a
@@ -127,6 +128,12 @@ def parse_agenda(agency: str, documents: list[dict], pages: list[dict], *, prefe
     # Legistar's accessible HTML copy of a PDF agenda (View.ashx?M=AADA) is text the PDF
     # layouts were not written for; its failure must not discard a validated PDF parse.
     failures = [result for result, html_copy in failures if not (html_copy and successes)]
+    # Nor may its success replace one: the copy keeps the PDF's line breaks but not its indentation, so a
+    # layout that tells a wrapped title by its indentation reads only each title's first line from it. It
+    # is used only when no PDF of the agenda was read, whichever copy the stored items cite.
+    if any(not is_accessible_copy(source) for source in sources):
+        kept = [k for k, source in enumerate(sources) if not is_accessible_copy(source)]
+        successes, sources = [successes[k] for k in kept], [sources[k] for k in kept]
     if failures and successes:
         return _result([], False, "An agenda PDF has an unvalidated structure; review all agenda documents.")
     if len(successes) == 1:
@@ -158,6 +165,11 @@ def parse_agenda(agency: str, documents: list[dict], pages: list[dict], *, prefe
 
 # A document whose title or ID names it as something other than the agenda or a packet that reprints it.
 NOT_AGENDA = re.compile(r"minutes|synopsis|supplement|notice[\s_-]+of[\s_-]+cancell?ation|not the full agenda", re.I)
+
+
+def is_accessible_copy(document: dict) -> bool:
+    """Whether a document is Legistar's accessible HTML copy of an agenda PDF (``View.ashx?M=AADA``)."""
+    return document.get("media_type") == "text/html" and bool(re.search(r"[?&]M=AADA(?:&|$)", document.get("url") or "", re.I))
 
 
 def is_agenda_document(document: dict) -> bool:

@@ -156,6 +156,18 @@ def test_reparse_leaves_items_read_from_an_html_agenda_as_captured(db):
     assert item_rows(db, "truckee:1895") == before
 
 
+def test_reparse_rereads_items_that_cite_an_accessible_copy_of_the_pdf(db):
+    # Legistar's accessible copy (View.ashx?M=AADA) is read by the PDF layouts, not from markup, so no capture
+    # would restore what a reparse changes: the meeting is reparsed like any other.
+    bundle = one_meeting("truckee")
+    document = bundle["meetings"][0]["documents"][0]
+    document["media_type"] = "text/html"
+    document["url"] = "https://eldorado.legistar.com/View.ashx?M=AADA&ID=1&GUID=2"
+    assert ingest_bundle(db, bundle)["failed"] == 0
+    report = reparse_meetings(db, agency="truckee", force=True)
+    assert not report["kept"] and [entry["meeting"] for entry in report["parsed"]] == ["truckee:1895"]
+
+
 def test_the_fingerprint_migration_moves_every_derived_row_and_marks_nothing_revised(db):
     bundle = one_meeting("slt")
     meeting = bundle["meetings"][0]

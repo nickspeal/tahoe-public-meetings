@@ -262,3 +262,76 @@ CREATE TABLE IF NOT EXISTS ai_short_titles (
 -- The operator's override of a short headline (short_titles.set_override): {"text": null (suppressed) or the
 -- replacement, "sourceSha256": the agenda text it was made for, "reason", "author", "updatedAt"}.
 ALTER TABLE editorial ADD COLUMN IF NOT EXISTS short_title jsonb;
+-- Voting records from minutes (IDEA-021, tahoe_ingest.votes). One scan per meeting: which minutes document (URL,
+-- hash, draft or approved) was read by which parser version, and how it went. 'pending-ai' means a block that looked
+-- like a vote could not be sent to Claude yet (no credentials, cost cap, or time budget); it is read again from the
+-- stored text, without a download, once it can be.
+CREATE TABLE IF NOT EXISTS minutes_scans (
+  meeting_id text PRIMARY KEY REFERENCES meetings(id), agency_id text NOT NULL, format text NOT NULL,
+  url text NOT NULL, sha256 text, minutes_status text, parser_version text NOT NULL,
+  status text NOT NULL CHECK(status IN ('done','pending-ai','failed')), open_exceptions integer NOT NULL DEFAULT 0,
+  result_sha256 text, report jsonb NOT NULL DEFAULT '{}'::jsonb, scanned_at timestamptz NOT NULL DEFAULT now()
+);
+-- The page text of each meeting's current minutes (decision 0004: the PDF itself is never kept), so a better parser
+-- can re-read it without another download.
+CREATE TABLE IF NOT EXISTS minutes_pages (
+  meeting_id text NOT NULL REFERENCES meetings(id), page_number integer NOT NULL CHECK(page_number > 0),
+  sha256 text NOT NULL, text text NOT NULL,
+  PRIMARY KEY(meeting_id, page_number)
+);
+-- Each member a meeting's roll call names, keyed within the body by the printed name (vote_formats.member_key).
+CREATE TABLE IF NOT EXISTS meeting_attendance (
+  meeting_id text NOT NULL REFERENCES meetings(id), member_key text NOT NULL, name text NOT NULL, title text,
+  present boolean NOT NULL, remote boolean NOT NULL DEFAULT false, sat_for text, page integer,
+  method text NOT NULL CHECK(method IN ('parser','ai')),
+  PRIMARY KEY(meeting_id, member_key)
+);
+-- One row per body and member, filled only by observation from stored attendance (never by hand). A name close to
+-- another member's (a misspelling, a surname with and without initials) is flagged in near_duplicates, never merged.
+CREATE TABLE IF NOT EXISTS body_roster (
+  agency_id text NOT NULL REFERENCES agencies(id), member_key text NOT NULL, name text NOT NULL,
+  titles jsonb NOT NULL DEFAULT '[]'::jsonb, first_seen date, last_seen date,
+  meetings_seen integer NOT NULL DEFAULT 0, meetings_present integer NOT NULL DEFAULT 0,
+  near_duplicates jsonb NOT NULL DEFAULT '[]'::jsonb, updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY(agency_id, member_key)
+);
+-- Each motion the minutes record: a consent motion once (its items are linked through minutes_item_actions), an
+-- item's motions in order. method says how it was read ('parser' or 'ai'); derived marks votes made from "unanimous".
+CREATE TABLE IF NOT EXISTS minutes_motions (
+  id text PRIMARY KEY, meeting_id text NOT NULL REFERENCES meetings(id), ordinal integer NOT NULL,
+  scope text NOT NULL CHECK(scope IN ('consent','item')), item_number text,
+  mover_key text, mover_name text, seconder_key text, seconder_name text,
+  result_text text, outcome text CHECK(outcome IS NULL OR outcome IN ('passed','failed')), tally jsonb NOT NULL,
+  derived boolean NOT NULL DEFAULT false, method text NOT NULL CHECK(method IN ('parser','ai')),
+  parser_version text NOT NULL, minutes_sha256 text NOT NULL, page integer, quote text,
+  UNIQUE(meeting_id, ordinal)
+);
+-- Each member's vote on a motion. item_number '' is the whole motion; a consent motion's printed per-item exception
+-- ("No: Robbins (item 6)") is a row with that item's number, which replaces the member's vote for that item only.
+CREATE TABLE IF NOT EXISTS minutes_votes (
+  motion_id text NOT NULL REFERENCES minutes_motions(id) ON DELETE CASCADE, item_number text NOT NULL DEFAULT '',
+  member_key text NOT NULL, name text NOT NULL,
+  vote text NOT NULL CHECK(vote IN ('yes','no','abstain','recused','absent')), derived boolean NOT NULL DEFAULT false,
+  PRIMARY KEY(motion_id, item_number, member_key)
+);
+-- What the minutes record under each agenda item, in order: the verbatim action text (null for an item a motion
+-- covers without printing one), the record numbers it prints, and the motion it belongs to (null for an action
+-- without a vote, such as "Received and Filed" outside the consent agenda).
+CREATE TABLE IF NOT EXISTS minutes_item_actions (
+  meeting_id text NOT NULL REFERENCES meetings(id), ordinal integer NOT NULL, item_number text NOT NULL,
+  agenda_item_id text, printed_title text, text text, records jsonb NOT NULL DEFAULT '[]'::jsonb, page integer,
+  motion_id text REFERENCES minutes_motions(id) ON DELETE CASCADE,
+  PRIMARY KEY(meeting_id, ordinal)
+);
+-- Blocks that looked like a vote but did not yield one that passed validation, for improving the parsers: the block's
+-- text, the parser's reason, and whether Claude was called and its answer accepted. A later parser version that reads
+-- the block closes it.
+CREATE TABLE IF NOT EXISTS vote_exceptions (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, meeting_id text NOT NULL REFERENCES meetings(id),
+  minutes_sha256 text NOT NULL, format text NOT NULL, parser_version text NOT NULL, block text NOT NULL,
+  page integer, block_text text NOT NULL, reason text NOT NULL, claude_called boolean NOT NULL DEFAULT false,
+  model text, accepted boolean NOT NULL DEFAULT false, ai_reason text,
+  status text NOT NULL DEFAULT 'open' CHECK(status IN ('open','closed')),
+  created_at timestamptz NOT NULL DEFAULT now(), closed_at timestamptz,
+  UNIQUE(meeting_id, minutes_sha256, parser_version, block)
+);

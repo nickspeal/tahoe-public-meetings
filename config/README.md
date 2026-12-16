@@ -103,17 +103,32 @@ Some agencies publish a tentative calendar of the subjects planned for their nex
 
 Each calendar is parsed whole by deterministic rules. If any heading, column, or quote fails, nothing of it is published, the previous calendar's previews stay current, and the run summary names the calendar. A calendar redesign therefore stops that agency's previews until its format is updated. To add an agency on a known format, add the block, a reviewed fixture under `tests/fixtures/planning-calendars/`, and a test; then run `python3 scripts/project.py worker read-planning-calendars --agency ID --dry-run`, then without `--dry-run`. A new layout needs a format module (see the rules README). After fixing a format, `--force` reads stored calendars again from their stored text (see "Fixing a format after a bad calendar" in the rules README).
 
+### Votes from minutes
+
+An entry's optional `votes` block names the format that reads attendance, motions, and each member's vote from its minutes (IDEA-021, phase 1: collected, not yet shown):
+
+```json
+"votes": {"format": "slt-action-minutes"}
+```
+
+- `format` names a format in [`vote_formats/`](../workers/ingestion/tahoe_ingest/vote_formats/README.md), registered by format name; `note` is an optional comment. No other key is accepted, and an unknown format stops the registry from loading. Bodies whose minutes look alike share a format: the South Lake Tahoe City Council and Planning Commission both use `slt-action-minutes`. Unlike `planningCalendar`, the block is inherited through `extends`.
+- The `votes` step of the scheduled run reads each new or changed minutes document of a meeting with a `minutes_url` and stored numbered agenda items: a standalone minutes PDF is downloaded once (at most `--votes-documents`, 6 by default, per run), and draft minutes inside a stored agenda packet are read from the packet's text. Page text is kept in `minutes_pages` (decision 0004).
+- The parser does the work; Claude reads only a roll call, consent agenda, or item the parser cannot read or whose votes fail validation, within `--votes-max-cost` ($0.50 by default) and the monthly budget. Every such passage is logged; `python3 scripts/project.py worker vote-exceptions` lists them grouped by format and reason. A passage nothing could read stores nothing and leaves a review note on the meeting.
+- `read-votes --since 2026-01-01` reads the backlog (add `--dry-run` first); after a format fix, bump its version and the next run reads the documents that had exceptions again from stored text, or use `read-votes --force` to read every stored document again.
+
+To add an agency on a known format, add the block, a fixture under `tests/fixtures/minutes/` built from its minutes with the project's own PDF extraction, and a test that the fixture parses with no exception and no model call; a new layout needs a format module (see the formats README).
+
 ### Adding an agency
 
 For a body whose website and documents use formats the worker already reads:
 
-1. Add an entry to `agencies.json` in canonical key order, with `"extends"` if it is a sibling of an existing entry. Give it a `page` with a permanent URL `slug` and the `name` residents search for ("South Lake Tahoe City Council"); the website serves the body at `/meetings/<slug>/` and its meetings under it, so never change a published slug. Give it `discovery` (a type from [the table below](#reviewed-source-configuration-and-repeatable-acquisition)), `agenda.layouts` (from [`agenda-layouts.json`](agenda-layouts.json)), and `staffReports` (a rule from the [rules README](../workers/ingestion/tahoe_ingest/staff_report_rules/README.md), or a note on why there is none). For a statewide body whose agendas are mostly about other places, add an `itemScope` with its Tahoe terms. Add `schedule`, `duration`, `topicHints`, or a [`planningCalendar`](#planning-calendars) only when known, and a `coverageNote` when the body has a lasting gap readers should know about.
+1. Add an entry to `agencies.json` in canonical key order, with `"extends"` if it is a sibling of an existing entry. Give it a `page` with a permanent URL `slug` and the `name` residents search for ("South Lake Tahoe City Council"); the website serves the body at `/meetings/<slug>/` and its meetings under it, so never change a published slug. Give it `discovery` (a type from [the table below](#reviewed-source-configuration-and-repeatable-acquisition)), `agenda.layouts` (from [`agenda-layouts.json`](agenda-layouts.json)), and `staffReports` (a rule from the [rules README](../workers/ingestion/tahoe_ingest/staff_report_rules/README.md), or a note on why there is none). For a statewide body whose agendas are mostly about other places, add an `itemScope` with its Tahoe terms. Add `schedule`, `duration`, `topicHints`, a [`planningCalendar`](#planning-calendars), or [`votes`](#votes-from-minutes) only when known, and a `coverageNote` when the body has a lasting gap readers should know about.
 2. Check discovery against the live index: `worker discover ID --limit 3 --out data/live/ID.json`, then `worker capture` on a few results.
-3. Add fixtures: a saved index page under `tests/fixtures/discovery/`, an agenda under `tests/fixtures/agenda-layouts/` with the reviewed items, and, with a rule, a staff report fixture under `tests/fixtures/staff-reports/`.
+3. Add fixtures: a saved index page under `tests/fixtures/discovery/`, an agenda under `tests/fixtures/agenda-layouts/` with the reviewed items, with a rule, a staff report fixture under `tests/fixtures/staff-reports/`, and, with `votes`, a minutes fixture under `tests/fixtures/minutes/`.
 4. Record the review in [`source-reviews.json`](source-reviews.json) and, for recordings or minutes on YouTube or Laserfiche, add a feed to [`meeting-records.json`](meeting-records.json).
 5. Run `python3 scripts/project.py worker coverage-doc` to regenerate [source coverage](../docs/operations/source-coverage.md), then the tests (`python3 scripts/project.py test`), then `init-db` and `refresh` as above.
 
-Code changes are needed only for a format the worker does not read yet: a new discovery type in `source_discovery.py`, a layout the outline engine cannot describe (a parser in `agenda_custom.py`), or a new staff report rule module. Each is registered by format name, never by agency ID.
+Code changes are needed only for a format the worker does not read yet: a new discovery type in `source_discovery.py`, a layout the outline engine cannot describe (a parser in `agenda_custom.py`), a new staff report rule module, or a new minutes format in `vote_formats/`. Each is registered by format name, never by agency ID.
 
 ## Agenda layouts
 

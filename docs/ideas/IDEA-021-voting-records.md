@@ -1,6 +1,6 @@
 # IDEA-021: Voting records from minutes
 
-Status: proposed
+Status: building; phase 1 implemented locally 2026-12-16 (collection only, nothing shown)
 Stage: Retention
 
 ## Problem and audience
@@ -71,3 +71,11 @@ None open. Phase 3's survey may raise new ones per agency.
 - 2026-12-16: proposed after the maintainer asked to collect members' votes over time and show them under past items. Related: [decision 0025](../decisions/0025-minutes-and-recording-links.md), [IDEA-017](IDEA-017-minutes-and-recordings.md).
 - 2026-12-16: the maintainer decided that draft minutes are enough, that a roster fills from observed attendance, that parsers are deterministic with AI help and a record for deviations, and that Opus agents survey the other agencies after South Lake Tahoe is built.
 - 2026-12-16: the maintainer set the AI fallback's per-run cap at $0.50, accepted leaving unmatched votes stored but off the page, and asked that the survey cover all followed agencies.
+- 2026-12-16: phase 1 implemented locally on a branch, not yet deployed or run against production. The `votes` step runs after `draft-minutes` (`--votes-max-cost 0.50`, `--votes-documents 6`); `tahoe-ingest read-votes --since 2026-01-01` backfills and `tahoe-ingest vote-exceptions` lists exceptions by format and reason. Tables: `minutes_scans`, `minutes_pages`, `meeting_attendance`, `body_roster`, `minutes_motions`, `minutes_votes`, `minutes_item_actions`, `vote_exceptions`. The format is `slt-action-minutes` in `workers/ingestion/tahoe_ingest/vote_formats/` (see its README), named by `slt` and `slt-planning`. The six sampled documents, kept as fixtures under `tests/fixtures/minutes/`, give 30 attendance rows, 26 motions (the 27 above was a miscount: the text has 26 `Moved/Seconded` lines), 132 votes, and 71 item actions, with no exception and no model call. Choices made while building, all proposed defaults:
+  - A printed name one letter from exactly one roll-call name counts as that member (the November 3 minutes print "Jinkins" once for Jinkens); the roster flags such pairs as near-duplicates and never merges them.
+  - An item heading must carry a stored agenda number, a title that agrees with that item's, and come after the previous item in agenda order, so numbered lists of speakers and announcements are never read as items. A meeting with no numbered agenda items stored waits for its agenda.
+  - A count printed without names that cannot become per-member votes keeps the motion's outcome with no votes, as planned; a count larger than the members present, or a "passed" result with no more yes than no votes, is an exception.
+  - Draft minutes that `draft_minutes` found inside a stored agenda packet are read from the packet's stored text, from their first page through the page that records the adjournment, with no download; a draft link to an agenda item is not read. Draft minutes are checked again weekly for 120 days in case the draft is revised; an approved copy at a new URL with different text replaces the draft's rows.
+  - The step writes everything once per run in bulk (18 statements for the six fixtures, and the same for one; decision 0020); a re-run that finds nothing new sends two read queries and writes nothing. `votes.votes_by_item(conn, meeting_ids=None)` is the bulk reader for phase 2: four queries, returning each agenda item's actions with the motion and per-member votes as they apply to that item (consent exceptions applied), re-matched to the current agenda item by number and title.
+  - Exceptions Claude could not be asked about (no credentials, the per-run cap, or the time budget) leave the scan `pending-ai`; the next run that can call Claude reads them again from stored text. Without credentials nothing is sent and the exception stays open.
+  - Fixtures leave out the e-signature audit page and replace the names of members of the public in lists of commenters with "[name withheld]".

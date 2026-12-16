@@ -889,3 +889,37 @@ def votes_by_item(conn, meeting_ids: list[str] | None = None) -> dict[str, list[
                                                    "minutesUrl": a["minutes_url"], "minutesStatus": a["minutes_status"],
                                                    "motion": motion})
     return found
+
+
+def minutes_page_url(url: str, page: int | None) -> str:
+    """The minutes link opened at ``page``: minutes are always read from a PDF, so ``#page=N`` applies. A page already in
+    the fragment (draft minutes inside an agenda packet link to the page where they begin) is replaced, not repeated."""
+    if not page:
+        return url
+    base, _, fragment = url.partition("#")
+    kept = [part for part in fragment.split("&") if part and not part.startswith("page=")]
+    return f"{base}#{'&'.join([*kept, f'page={int(page)}'])}"
+
+
+def public_actions(conn, meeting_ids: list[str] | None = None) -> dict[str, list[dict]]:
+    """``{agenda item ID: [action]}`` as the public export carries it (``AgendaItem.minutesActions`` in
+    ``packages/domain/public.ts``), from ``votes_by_item`` in the same four queries. Items with nothing recorded are
+    absent. Each action: ``text`` (verbatim, or null for an item a motion covers without printing one), ``records``,
+    ``page``, ``url`` (the minutes at that page), ``minutesStatus``, and ``motion`` (null for an action without a vote).
+    A motion carries the minutes' printed tally as ``printed`` only when the minutes printed one ("carried unanimously",
+    "Vote: 4-1"), so the website can say the votes were derived from it, as the minutes put it."""
+    found: dict[str, list[dict]] = {}
+    for item_id, records_ in votes_by_item(conn, meeting_ids).items():
+        for r in records_:
+            action = {"text": r["text"], "records": [{"kind": x.get("kind"), "number": x.get("number")} for x in r["records"] or []],
+                      "page": r["page"], "url": minutes_page_url(r["minutesUrl"], r["page"]),
+                      "minutesStatus": r["minutesStatus"] or "approved", "motion": None}
+            if (m := r["motion"]) is not None:
+                tally = m.get("tally") or {}
+                action["motion"] = {key: m[key] for key in ("scope", "mover", "seconder", "result", "outcome", "method",
+                                                             "derived", "votes", "counts")}
+                if printed := tally.get("printed"):
+                    action["motion"]["printed"] = printed
+            if action["text"] or action["motion"]:
+                found.setdefault(item_id, []).append(action)
+    return found

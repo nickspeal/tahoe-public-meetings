@@ -701,3 +701,88 @@ def test_cli_commands_parse():
     assert args.all
     args = cli._parser().parse_args(["run-scheduled"])
     assert args.votes_max_cost == 0.50
+
+
+# ---- the public export (phase 2) ---------------------------------------------------------------------------------------
+
+def exported_items(payload: dict) -> dict:
+    return {i["id"]: i for m in payload["meetings"] for i in m["items"]}
+
+
+def test_export_carries_what_the_minutes_record_and_passes_the_export_check(db):
+    from tahoe_ingest.core import export_public
+    from tahoe_ingest.export_check import check
+    fixtures = [load(n) for n in SAMPLES]
+    store(db, *fixtures)
+    before = export_public(db, today=TODAY)
+    assert not any("minutesActions" in i for i in exported_items(before).values())
+    run(db, Reader(fixtures))
+    payload = export_public(db, today=TODAY)
+    assert check(payload)[0] == []
+    items = exported_items(payload)
+    nov17, nov3 = load(NOV17), load(NOV3)
+    # A consent item with a per-item exception: the consent motion's votes as they apply to item 6.
+    item6 = items[by_number(nov17, "6")]["minutesActions"]
+    assert len(item6) == 1 and item6[0]["motion"]["scope"] == "consent"
+    assert item6[0]["motion"]["counts"] == {"yes": 3, "no": 1, "abstain": 0, "recused": 0, "absent": 1}
+    assert ("Robbins", "no") in {(v["name"], v["vote"]) for v in item6[0]["motion"]["votes"]}
+    assert item6[0]["records"] == [{"kind": "Ordinance", "number": "2026-1211"}, {"kind": "Resolution", "number": "2026-098"}]
+    assert item6[0]["url"] == f"{nov17['url']}#page={item6[0]['page']}" and item6[0]["minutesStatus"] == "approved"
+    assert set(item6[0]["motion"]) == {"scope", "mover", "seconder", "result", "outcome", "method", "derived", "votes",
+                                       "counts"}  # no printed tally: the minutes named every member
+    # An action without a vote keeps its text alone.
+    proclamation = items[by_number(nov17, "1")]["minutesActions"]
+    assert proclamation[0]["motion"] is None and proclamation[0]["text"].startswith("Issued a Proclamation")
+    # Two motions on one item, in the minutes' order.
+    two = [i["minutesActions"] for i in items.values() if len(i.get("minutesActions", [])) == 2]
+    assert two and all(a["motion"]["scope"] == "item" for a in two[0])
+    # Items the minutes say nothing about, and meetings without minutes, are unchanged.
+    assert all("minutesActions" not in i for i in items.values() if i["number"] == "")
+    assert sum(len(i.get("minutesActions", [])) for i in items.values()) == 71
+    # Draft minutes are labelled as drafts on every action they record.
+    db.execute("UPDATE meetings SET minutes_status='draft' WHERE id=%s", (nov3["meeting"]["id"],))
+    drafted = exported_items(export_public(db, today=TODAY))
+    statuses = {i["id"]: {a["minutesStatus"] for a in i.get("minutesActions", [])} for i in drafted.values()}
+    assert all(statuses[i["id"]] == {"draft"} for i in nov3["agenda_items"] if statuses.get(i["id"]))
+    assert statuses[by_number(nov17, "6")] == {"approved"}
+
+
+def test_export_queries_do_not_grow_with_minutes_motions_or_votes(db, monkeypatch):
+    from tahoe_ingest.core import export_public
+    fixtures = [load(n) for n in SAMPLES]
+    store(db, *fixtures)
+    run(db, Reader(fixtures), meeting=fixtures[0]["meeting"]["id"])
+    with statements(monkeypatch) as one:
+        small = export_public(db, today=TODAY)
+    run(db, Reader(fixtures))  # the other five meetings' minutes
+    with statements(monkeypatch) as six:
+        large = export_public(db, today=TODAY)
+    count = lambda payload: sum(len(i.get("minutesActions", [])) for m in payload["meetings"] for i in m["items"])  # noqa: E731
+    assert count(small) < count(large) == 71
+    assert len(six) == len(one)
+
+
+def test_minutes_page_url_replaces_a_packet_page_and_keeps_other_fragments():
+    assert votes.minutes_page_url("https://x.gov/m.pdf", 3) == "https://x.gov/m.pdf#page=3"
+    assert votes.minutes_page_url("https://x.gov/packet.pdf#page=41", 43) == "https://x.gov/packet.pdf#page=43"
+    assert votes.minutes_page_url("https://x.gov/p.pdf#zoom=80&page=2", 5) == "https://x.gov/p.pdf#zoom=80&page=5"
+    assert votes.minutes_page_url("https://x.gov/m.pdf#page=4", None) == "https://x.gov/m.pdf#page=4"
+
+
+def test_export_check_rejects_inconsistent_minutes_actions():
+    from tahoe_ingest.export_check import minutes_action_errors
+    vote = lambda name, v, derived=False: {"name": name, "vote": v, "derived": derived}  # noqa: E731
+    motion = {"scope": "item", "mover": "A", "seconder": "B", "result": "Passed", "outcome": "passed", "method": "parser",
+              "derived": False, "votes": [vote("A", "yes"), vote("B", "no")],
+              "counts": {"yes": 1, "no": 1, "abstain": 0, "recused": 0, "absent": 0}}
+    good = {"text": "Passed Motion 2026-1", "records": [{"kind": "Motion", "number": "2026-1"}], "page": 2,
+            "url": "https://x.gov/m.pdf#page=2", "minutesStatus": "draft", "motion": motion}
+    assert minutes_action_errors(good, "i") == []
+    assert minutes_action_errors({**good, "motion": None}, "i") == []
+    assert minutes_action_errors({**good, "text": None, "motion": None}, "i")
+    assert minutes_action_errors({**good, "minutesStatus": None}, "i")
+    assert minutes_action_errors({**good, "motion": {**motion, "counts": {**motion["counts"], "yes": 2}}}, "i")
+    assert minutes_action_errors({**good, "motion": {**motion, "derived": True}}, "i")
+    assert minutes_action_errors({**good, "motion": {**motion, "votes": [], "counts": dict.fromkeys(motion["counts"], 0)}}, "i")
+    count_only = {**motion, "votes": [], "counts": dict.fromkeys(motion["counts"], 0), "printed": {"yes": 4, "no": 1, "abstain": 0}}
+    assert minutes_action_errors({**good, "motion": count_only}, "i") == []

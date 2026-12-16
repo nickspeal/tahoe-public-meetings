@@ -34,7 +34,64 @@ export interface AgendaItem {
   staffReport?: StaffReport;
   /** Every file the agenda links under this item, in agenda order, when their positions were verified. */
   attachments?: ItemAttachment[];
+  /**
+   * What the meeting's minutes record under this item, in the minutes' order (IDEA-021): the outcome, not the
+   * proposed action. Present only once the minutes were read and something recorded matched this item; absent from
+   * older exports and from items whose minutes are unread or record nothing. An item can have several entries (two
+   * motions, or an action and a motion).
+   */
+  minutesActions?: MinutesAction[];
 }
+/** One thing the minutes record under an agenda item: an action, a vote, or both. */
+export interface MinutesAction {
+  /**
+   * The action as the minutes print it under the item, verbatim (decision 0024), e.g. "Passed Resolution 2026-104 …"
+   * or "Received and Filed". Null for an item a motion covers without printing an action of its own.
+   */
+  text: string | null;
+  /** Record numbers the action prints, e.g. `{ kind: 'Resolution', number: '2026-104' }`; `number` is null when the minutes leave it blank. */
+  records: { kind: string; number: string | null }[];
+  /** Page of the minutes the action is printed on. */
+  page: number | null;
+  /** The minutes (always a PDF) opened at `page`; the meeting's `minutesUrl` with its `#page=` replaced. */
+  url: string;
+  /** The minutes read were a draft or the approved copy (decision 0025); a draft must be labelled as one. */
+  minutesStatus: 'approved' | 'draft';
+  /** The vote, or null for an action taken without one ("Received and Filed" outside the consent agenda). */
+  motion: MinutesMotion | null;
+}
+/** A motion the minutes record and how each member voted on it, as it applies to this item. */
+export interface MinutesMotion {
+  /** `consent`: the consent agenda's single motion, which covers this item; `item`: a motion on this item alone. */
+  scope: 'consent' | 'item';
+  /** Names as the minutes print them, usually surnames. Null when not printed. */
+  mover: string | null;
+  seconder: string | null;
+  /** The motion's result line as printed, e.g. "Passed the Consent Agenda, excluding item 7"; null when not printed. */
+  result: string | null;
+  /** Read from `result`; null when the minutes print no result line. */
+  outcome: 'passed' | 'failed' | null;
+  /**
+   * `parser`: read by the format's deterministic parser; `ai`: read with Claude's help where the minutes departed from
+   * their usual layout. Both passed the same validation against the roll call and the agenda, so the site shows them alike.
+   */
+  method: 'parser' | 'ai';
+  /**
+   * True when the minutes printed a tally rather than names ("carried unanimously", "Vote: 5-0") and each member the
+   * roll call lists as present was counted as voting yes (absent members as absent). `printed` says what the minutes printed.
+   */
+  derived: boolean;
+  /**
+   * Each member's vote on this item, by printed name. A consent motion's per-item exceptions ("No: Robbins (item 6)")
+   * are already applied. Empty when the minutes printed only a count that could not be assigned to members.
+   */
+  votes: { name: string; vote: MinutesVote; derived: boolean }[];
+  /** `votes` counted. All zero when `votes` is empty. */
+  counts: Record<MinutesVote, number>;
+  /** The tally the minutes printed in place of (or beside) names; absent when they printed names only. */
+  printed?: { unanimous: true } | { yes: number; no: number; abstain: number };
+}
+export type MinutesVote = 'yes' | 'no' | 'abstain' | 'recused' | 'absent';
 export interface ItemAttachment {
   url: string;
   /** The file name as printed in the agenda. */

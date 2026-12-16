@@ -123,6 +123,9 @@ def check(data):
             for index, attachment in enumerate(item.get("attachments") or []):
                 url(attachment.get("url"), f"{iid}.attachments[{index}].url")
                 require(bool(attachment.get("name")) and bool(attachment.get("label")), f"{iid}: attachment needs its printed name and a label")
+            # What the minutes record under the item (IDEA-021): verbatim action text, a vote, or both.
+            for index, action in enumerate(item.get("minutesActions") or []):
+                errors.extend(minutes_action_errors(action, f"{iid}.minutesActions[{index}]"))
             summary = item.get("summary")
             citations = list(item.get("citations", []))
             if summary:
@@ -164,6 +167,44 @@ def check(data):
         except (KeyError, ValueError, TypeError):
             errors.append(f"{pid}: invalid comment window dates")
     return errors, f"{len(seen_meetings)} meetings, {len(seen_items)} items, {citation_count} citation references"
+
+
+MINUTES_VOTES = ("yes", "no", "abstain", "recused", "absent")
+
+
+def minutes_action_errors(action, label):
+    """Errors in one ``AgendaItem.minutesActions`` entry (packages/domain/public.ts MinutesAction)."""
+    errors = []
+    def require(condition, message):
+        if not condition:
+            errors.append(f"{label}: {message}")
+
+    parsed = urlparse(action.get("url") or "")
+    require(parsed.scheme in ("http", "https") and bool(parsed.netloc), "url must be a public URL")
+    require(action.get("minutesStatus") in ("approved", "draft"), "minutesStatus must be approved or draft")
+    text, motion = action.get("text"), action.get("motion")
+    require(text is None or (isinstance(text, str) and bool(text.strip())), "text must be non-empty or null")
+    require(bool(text) or motion is not None, "an action needs its text or a motion")
+    require(action.get("page") is None or (isinstance(action["page"], int) and action["page"] > 0), "page must be positive")
+    require(isinstance(action.get("records"), list) and all(isinstance(r, dict) and r.get("kind") for r in action["records"]),
+            "records must name their kind")
+    if motion is None:
+        return errors
+    require(motion.get("scope") in ("consent", "item"), "motion scope must be consent or item")
+    require(motion.get("outcome") in ("passed", "failed", None), "motion outcome must be passed, failed, or null")
+    require(motion.get("method") in ("parser", "ai"), "motion method must be parser or ai")
+    votes = motion.get("votes")
+    require(isinstance(votes, list) and all(isinstance(v, dict) and (v.get("name") or "").strip() and v.get("vote") in MINUTES_VOTES
+                                            for v in votes), "each vote needs a name and a known vote")
+    counts = motion.get("counts") or {}
+    if isinstance(votes, list):
+        require({k: counts.get(k) for k in MINUTES_VOTES} == {k: sum(1 for v in votes if v.get("vote") == k) for k in MINUTES_VOTES},
+                "counts must match the votes")
+        require(len({v.get("name") for v in votes}) == len(votes), "a member is listed twice")
+        require(not motion.get("derived") or (bool(votes) and all(v.get("derived") for v in votes)),
+                "a derived motion's votes must all be derived")
+        require(bool(votes) or bool(motion.get("printed")), "a motion without votes must carry the printed tally")
+    return errors
 
 
 def _local_day(meeting):

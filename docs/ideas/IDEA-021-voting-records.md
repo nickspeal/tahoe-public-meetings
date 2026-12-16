@@ -1,6 +1,6 @@
 # IDEA-021: Voting records from minutes
 
-Status: building; phase 1 implemented locally 2026-12-16 (collection only, nothing shown)
+Status: building; phases 1 and 2 implemented locally 2026-12-16 (collection, and display under past items); not deployed
 Stage: Retention
 
 ## Problem and audience
@@ -41,7 +41,7 @@ Decisions the maintainer made on 2026-12-16 are marked **decided**; the rest are
 **Backfill.** `tahoe-ingest read-votes --since 2026-01-01` covers meetings from the coverage start (decision 0019).
 
 ### Phase 2: show the result under past items
-The export adds an optional `votes` list per item in one bulk read. The item card gains a block such as "Passed 4–0, one absent · Resolution 2026-104", the names under each vote, the verbatim action, and a link to the minutes page, labeled as draft when the minutes are a draft. Derived votes say "unanimous" as the minutes do. The text is the minutes' own, per decision 0024.
+The export adds an optional `minutesActions` list per item in one bulk read (named `votes` in the first draft of this plan). The item card gains a block such as "Passed 4–0, one absent · Resolution 2026-104", the names under each vote, the verbatim action, and a link to the minutes page, labeled as draft when the minutes are a draft. Derived votes say "unanimous" as the minutes do. The text is the minutes' own, per decision 0024.
 
 ### Phase 3: survey the other agencies, then add formats (decided)
 Once South Lake Tahoe works, Opus agents survey the minutes of every other followed agency that has any in the database and report which are simple enough for a parser. This is development work, not a pipeline step, so it adds no recurring cost.
@@ -79,3 +79,10 @@ None open. Phase 3's survey may raise new ones per agency.
   - The step writes everything once per run in bulk (18 statements for the six fixtures, and the same for one; decision 0020); a re-run that finds nothing new sends two read queries and writes nothing. `votes.votes_by_item(conn, meeting_ids=None)` is the bulk reader for phase 2: four queries, returning each agenda item's actions with the motion and per-member votes as they apply to that item (consent exceptions applied), re-matched to the current agenda item by number and title.
   - Exceptions Claude could not be asked about (no credentials, the per-run cap, or the time budget) leave the scan `pending-ai`; the next run that can call Claude reads them again from stored text. Without credentials nothing is sent and the exception stays open.
   - Fixtures leave out the e-signature audit page and replace the names of members of the public in lists of commenters with "[name withheld]".
+- 2026-12-16: phase 2 implemented locally on the same branch, not deployed. The export adds `minutesActions` to an agenda item when its minutes record something under it (`MinutesAction` and `MinutesMotion` in `packages/domain/public.ts`; `votes.public_actions`, the same four queries as `votes_by_item`, so the export reads 19 statements whatever the archive's size). Each action has the verbatim `text`, `records`, `page`, `url` (the minutes at that page; a packet's `#page=` is replaced, not repeated), `minutesStatus`, and `motion` (null for an action without a vote) with `scope`, `mover`, `seconder`, `result`, `outcome`, `method`, `derived`, the per-item `votes` and `counts`, and `printed` only when the minutes printed a tally instead of, or beside, names. `scripts/check_export.py` and `export_check.py` reject an action with neither text nor motion, counts that disagree with the votes, a derived motion with underived votes, or a motion with no votes and no printed tally. Choices made, all proposed defaults:
+  - The expanded item gets a framed block after the agenda's summary, links, and attachments, labelled "What the minutes record" ("What the draft minutes record" for drafts), so the agenda's proposed action stays above and apart. Each motion shows a one-line result ("Passed 3–1, one absent · Ordinance 2026-1211, Resolution 2026-098"), the action as printed, who moved and seconded (a consent item says "Voted with the consent agenda" and quotes the consent result line), and the names under Yes, No, Abstained, Recused, and Absent. One "Read in the minutes" link (counted as `outbound-minutes`) opens the first action's page.
+  - A collapsed item with a recorded vote shows a quiet pill beside the time-certain badge: "Passed 4–1", or "Two motions passed". Every consent item gets one too; on the November 17 sample it read as useful rather than cluttered. An action without a vote ("Received and Filed") shows its text alone and no pill.
+  - Votes derived from "carried unanimously" or a count say "Passed unanimously (5–0)" or note "The minutes record this vote as 5–0 without naming each member; the names below come from the roll call." A count that could not be assigned to members shows the count and says the minutes do not name how each member voted.
+  - Motions read with Claude's help look the same as parser motions: both passed the same validation.
+  - Failed motions use the same blue as passed ones; red stays reserved for cancellations (decision 0031).
+

@@ -98,7 +98,7 @@ def test_run_scheduled_populates_empty_database_and_publishes(db, monkeypatch, t
     json.dumps(summary)  # One JSON line for Cloud Logging.
     steps = {s["name"]: s for s in summary["steps"]}
     assert list(steps) == ["init-db", "comment-periods", "notices", "one-offs", "discover",
-                           "quarantine", "reparse", "reclassify", "meeting-records", "draft-minutes", "classify-topics", "participation",
+                           "quarantine", "reparse", "reclassify", "meeting-records", "draft-minutes", "votes", "classify-topics", "participation",
                            "staff-reports", "planning-calendars", "classify-subjects", "short-titles", "summarize-items", "export",
                            "validate", "store", "deploy-hook"]
     assert steps["notices"]["status"] == "skipped" and steps["classify-subjects"]["status"] == "skipped"

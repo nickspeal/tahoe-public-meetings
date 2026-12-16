@@ -1,0 +1,321 @@
+{
+ "description": "South Lake Tahoe minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page except the e-signature audit report page; in lists of public commenters, speakers, and commission reporters each name is replaced with '[name withheld]' and wrapped lines are dropped. Roll calls, motions, and votes are unchanged.",
+ "meeting": {
+  "id": "slt:2339",
+  "agency_id": "slt",
+  "source_id": "2339",
+  "title": "10 06 2026 City Council",
+  "local_date": "2026-10-06",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2339",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2339&doc_id=f7d6ca88-dd5e-11f1-9c50-005056a84798",
+  "minutes_status": "approved"
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2339&doc_id=f7d6ca88-dd5e-11f1-9c50-005056a84798",
+ "sha256": "f1738ad783cb92dcc0fd66c7950ebbc57799ff05ac5d2b29e2f455120d7ee1f4",
+ "page_count": 6,
+ "agenda_items": [
+  {
+   "id": "slt:2339:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt:2339:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt:2339:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Closed Session Report",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt:2339:unnumbered-4",
+   "source_key": "unnumbered-4",
+   "number": "",
+   "title": "Proclamations",
+   "full_title": null,
+   "section": "Proclamations",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt:2339:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Fire Prevention Week Proclamation",
+   "full_title": null,
+   "section": "Proclamations",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt:2339:unnumbered-6",
+   "source_key": "unnumbered-6",
+   "number": "",
+   "title": "Public Communications",
+   "full_title": null,
+   "section": "Public Communications",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt:2339:unnumbered-7",
+   "source_key": "unnumbered-7",
+   "number": "",
+   "title": "City Commission Reports",
+   "full_title": null,
+   "section": "City Commission Reports",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt:2339:unnumbered-8",
+   "source_key": "unnumbered-8",
+   "number": "",
+   "title": "Consent Agenda",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt:2339:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "City Council Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt:2339:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Fiscal Year 2026-2027 Appropriation Limit",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt:2339:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Resolution Amending the FY 2025-2026 Budget and Approving Budget Transfers for the Fire Station 1 Roof Project and Services Center Roof Project",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "slt:2339:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Agreement with Eide Bailly Advisory LLC for Governmental Accounting Technical and Financial Reporting Consulting Services",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "slt:2339:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "Authorization to Apply to El Dorado County Air Quality Management District Motor Vehicle Emission Reduction Projects CY 2026 & 2027 for Emissions-Saving Vehicle Replacements",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "slt:2339:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "Resolution of Intent to Abandon the Easterly 30-foot Portion of Paradise Avenue Right-of-Way",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "slt:2339:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "Authorization to Submit a Grant Application for the 2027/2028 Sustainable Transportation Planning Grant Program for the Pine Boulevard/Park Avenue Complete Streets Project",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "slt:2339:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Agreement with Zenith Economics for Economic Development Market Study and Business Attraction Strategy",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "slt:2339:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Waiver of Second Reading and Introduction of Ordinance Amending Chapter 4.60 of the South Lake Tahoe City Code (Nuisances Consisting of Abandoned or Substantially Damaged Nondwelling Structures) to Expressly Authorize Daily Citations and Establish a Process for Referral of Uncorrected Nuisance Conditions to the City Attorney for Evaluation of Further Enforcement Action",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "slt:2339:unnumbered-18",
+   "source_key": "unnumbered-18",
+   "number": "",
+   "title": "Regular-Unfinished Business",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "slt:2339:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Tahoe Regional Planning Agency Housing Amendments and Water Quality and Mobility Fees Summary",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "slt:2339:unnumbered-20",
+   "source_key": "unnumbered-20",
+   "number": "",
+   "title": "Regular-New Business",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "slt:2339:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Update on Geothermal Feasibility Study and Recreation & Aquatics Center Hydronic Snowmelt System",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "slt:2339:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Waive First Reading and Introduction of Ordinance amending South Lake Tahoe City Code Title 6, Chapter 6.40 (Signs and Advertising Structures), Article III (General Provisions), Section 6.40.080 (Signs and Activities Not Requiring Permits) to expand the timeframe in which a portable sign may be displayed.",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "slt:2339:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Waive First Reading and Introduction of Ordinance Increasing City Council Compensation (First Reading)",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "slt:2339:unnumbered-24",
+   "source_key": "unnumbered-24",
+   "number": "",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "slt:2339:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "slt:2339:unnumbered-26",
+   "source_key": "unnumbered-26",
+   "number": "",
+   "title": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "full_title": null,
+   "section": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "item_order": 26,
+   "order": 26
+  },
+  {
+   "id": "slt:2339:unnumbered-27",
+   "source_key": "unnumbered-27",
+   "number": "",
+   "title": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "full_title": null,
+   "section": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "item_order": 27,
+   "order": 27
+  },
+  {
+   "id": "slt:2339:unnumbered-28",
+   "source_key": "unnumbered-28",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": "Adjournment",
+   "item_order": 28,
+   "order": 28
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                     City of South Lake Tahoe\n                                            City Council\n                               Meeting Minutes\n                      Tuesday, October 6, 2026 at 5:30 pm\n    City Hall - Council Chambers - 1901 Lisa Maloff Way, South Lake Tahoe\n\n    NOTE: The Meeting Minutes represent actions taken during the meeting of the City Council. Complete Council member\n       discussions on Regular Session meeting items can be viewed in archived video recordings on the City’s website at\nhttp://www.cityofslt.us Public submittals on items are retained in the administrative record and can be viewed in the City Clerk’s\n                                                repository at http://www.cityofslt.us\n\nLand Acknowledgement\nMayor Bass read the land acknowledgement.\nCall to Order/Pledge of Allegiance\nMayor Bass called the meeting to order 5:36 p.m., and the lead the pledge of allegiance.\n\nRoll Call\nPresent were Mayor Bass, Mayor Pro Tem Roberts, and Councilmembers Robbins, Jinkens, and\nHorgan.\n\nAlso present were City Clerk Carpenter, Legal Counsel Mollenkopf, and City Manager Roverud.\n\nClosed Session Report\nNone.\n\nProclamations\n1. Fire Prevention Week Proclamation\n    Action: Issued a Proclamation to South Tahoe Fire Rescue recognizing the week of October 4-\n    10, 2026, as \"Fire Prevention Week\"\n\n      National Domestic Violence Awareness Month\n      Note: Mayor Bass announced this item was added to the agenda at the start of the meeting.\n      Action: Issued a Proclamation to Vista Rise Collective recognizing October as National\n      Domestic Violence Awareness Month.\nPublic Communications\nGeneral public comment was heard from the following people:\n1. [name withheld]\n2. [name withheld]\n3. [name withheld]\nGeneral written public comment was received from the following people:\n1. [name withheld]\n2. [name withheld]\n3. [name withheld]\n4. [name withheld]\n"
+  },
+  {
+   "page_number": 2,
+   "text": "5. [name withheld]\n6. [name withheld]\n7. [name withheld]\n8. [name withheld]\n9. [name withheld]\n10. [name withheld]\n11. [name withheld]\n12. [name withheld]\n13. [name withheld]\n14. [name withheld]\n15. [name withheld]\n16. [name withheld]\n17. [name withheld]\n18. [name withheld]\n19. [name withheld]\n20. [name withheld]\n21. [name withheld]\nCity Commission Reports\n1. [name withheld]\n\nConsent Agenda\nNote: Item 7 was pulled from the Consent Agenda by Councilmember Robbins.\nAction: Moved/Seconded: Horgan/Jinkens\nYes: Bass, Roberts, Robbins, Jinkens, Horgan\nAction: Passed the Consent Agenda, without Item 7.\n\n2.   City Council Meeting Minutes\n     Action: Passed Motion 2026-134 approving the minutes from the of September 22,\n     2026, Regular City Council meeting.\n\n3.   Fiscal Year 2026-2027 Appropriation Limit\n     Action: Passed Resolution 2026-084 establishing the Appropriation Limit for Fiscal Year 2026-\n     2027 in compliance with Proposition 111 in the amount of $114,634,888.\n4.   Resolution Amending the FY 2025-2026 Budget and Approving Budget Transfers\n     for the Fire Station 1 Roof Project and Services Center Roof Project\n     Action: Passed Resolution 2026-084 amending the FY 2025-2026 budget and approving the\n     transfer of funds to the designated project accounts for the Fire Station 1 Roof Project and the\n     Services Center Roof Project.\n5.   Agreement with Eide Bailly Advisory LLC for Governmental Accounting\n     Technical and Financial Reporting Consulting Services\n     Action: Passed Motion 2026-135 authorizing and directing the Mayor to execute a Professional\n     Services Agreement with Eide Bailly Advisory LLC (C-271-2026) for Governmental Accounting\n     Technical and Financial Reporting Consulting Services for an initial one-year term in an amount\n     not to exceed $73,200, with up to two optional one-year extensions, and authorizing the City\n     Manager to execute the aforementioned extensions in writing no later than the expiration of the\n     then-current term.\n     Public comment was heard from the following person:\n     1. [name withheld]\n"
+  },
+  {
+   "page_number": 3,
+   "text": " 6.   Authorization to Apply to El Dorado County Air Quality Management District Motor\n      Vehicle Emission Reduction Projects CY 2026 & 2027 for Emissions-Saving Vehicle\n      Replacements\n      Action: Passed Resolution 2026-086 authorizing the City Manager, or designee, to Apply to El\n      Dorado County Air Quality Management District Motor Vehicle Emission Reduction Projects CY\n      2026 & 2027 for Vehicle Replacement in the amount of up to $200,000.\n\n 7.   Resolution of Intent to Abandon the Easterly 30-foot Portion of Paradise Avenue Right-\n      of-Way\n      Note: This item was pulled from the Consent Agenda by Councilmember Robbins.\n      Action: Moved/Seconded: Roberts/Jinkens\n      Yes: Bass, Roberts, Jinkens, Horgan\n      No: Robbins\n      Action: Passed Resolution 2026-087 of Intent to Abandon the Paradise Avenue Right-of-\n      Way and set public hearing date for November 3, 2026.\n      Note: Council added a note to staff to ensure we own this property prior to bringing it back at\n      the public hearing on November 3, 2026.\n      Public comment was heard from the following people:\n      1. [name withheld]\n      2. [name withheld]\n      3. [name withheld]\n      4. [name withheld]\n\n 8.   Authorization to Submit a Grant Application for the 2027/2028 Sustainable\n      Transportation Planning Grant Program for the Pine Boulevard/Park Avenue\n      Complete Streets Project\n      Action: Passed Resolution 2026-088 authorizing the City to submit a grant application for\n      the 2027/2028 Sustainable Transportation Planning Grant Program for the Pine\n      Boulevard/Park Avenue Complete Streets Project.\n      Public comment was heard from the following people:\n      1. [name withheld]\n      2. [name withheld]\n 9.   Agreement with Zenith Economics for Economic Development Market\n      Study and Business Attraction Strategy\n      Action: Passed Motion 2026-136 authorizing and directing the Mayor to execute a Professional\n      Services Agreement with Zenith Economics (C-272-2026) for the City’s Economic Development\n      Market Analysis and Business Attraction Strategy in an amount not to exceed $80,100.00\n      Public comment was heard from the following people:\n      1. [name withheld]\n      2. [name withheld]\n\n10.   Waiver of Second Reading and Introduction of Ordinance Amending Chapter 4.60 of the\n      South Lake Tahoe City Code (Nuisances Consisting of Abandoned or Substantially\n      Damaged Nondwelling Structures) to Expressly Authorize Daily Citations and Establish\n      a Process for Referral of Uncorrected Nuisance Conditions to the City Attorney for\n      Evaluation of Further Enforcement Action\n      Action: Passed Motion 2026-137 to waive second reading, introduce by title only, and adopt\n      Ordinance 2026-1209 amending Chapter 4.60 of the South Lake Tahoe City Code (Nuisances\n      Consisting of Abandoned or Substantially Damaged Nondwelling Structures) to expressly\n      authorize daily citations and establish a process for referral of uncorrected nuisance conditions to\n      the City Attorney for evaluation of further enforcement action.\n"
+  },
+  {
+   "page_number": 4,
+   "text": "Regular-Unfinished Business\n11. Tahoe Regional Planning Agency Housing Amendments and Water Quality and\n    Mobility Fees Summary\n    Action: Moved/Seconded: Robbins/Horgan\n    Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n    Action: Passed Motion 2026-138 providing policy direction on the Tahoe Regional Planning\n    Agency (TRPA) Cultivating Communities, Conserving the Basin project and Mobility\n    Mitigation Fees that consist of the staff recommendations provided in the item packet, in\n    addition, providing direction for staff to vociferously advocate for mandatory housing density\n    as outlined on page 25, option 1; that staff advocate for including basin-wide mitigation fees\n    for VHRS, treating them as commercial; and/or requiring TAUs for VHRs basin-wide; and\n    also that staff advocate for TRPA to establish a basin-wide RHNA equivalent assessment of\n    housing needs; and that staff advocate for TRPA to perform an economic analysis for these\n    policy changes.\n    Public comment was heard from the following people:\n    1. [name withheld]\n    2. [name withheld]\nRegular-New Business\n12. Update on Geothermal Feasibility Study and Recreation & Aquatics Center\n    Hydronic Snowmelt System\n    Action: Moved/Seconded: Horgan/Jinkens\n    Yes: Bass, Roberts, Jinkens, Horgan\n    No: Robbins\n    Action: Passed Motion 2026-139 directing staff to execute an agreement for a Geothermal\n    Feasibility Study (C-273-2026) and procure and install a gas powered boiler for the hydronic\n    system at the Multigenerational Recreation and Aquatic Center.\n    Public Comment was heard from the following people:\n    1. [name withheld]\n    2. [name withheld]\n    3. [name withheld]\n\n13. Waive First Reading and Introduction of Ordinance amending South Lake Tahoe City\n     Code Title 6, Chapter 6.40 (Signs and Advertising Structures), Article III (General\n     Provisions), Section 6.40.080 (Signs and Activities Not Requiring Permits) to expand the\n     timeframe in which a portable sign may be displayed.\n     Action: Moved/Seconded: Robbins/Horgan\n     Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n    Action: Passed Motion 2026-140 to waive First Reading, and introduce by Title only an\n    Ordinance Amending South Lake Tahoe City Code Title 6, Chapter 6.40 (Signs and\n    Advertising Structures), Article III (General Provisions), Section 6.40.080 (Signs and Activities\n    Not Requiring Permits) to expand the timeframe in which a portable sign may be displayed,\n    and refer Second Reading and adoption to the November 3, 2026 meeting, and to amend the\n    ordinance to include that for all new signs, the signage must meet the construction standards,\n    and that those standards be amended to specify that the high quality materials shall not\n    include plastic; the provision shall sunset18 months from adoption.\n\n14.    Waive First Reading and Introduction of Ordinance Increasing City Council\n       Compensation (First Reading)\n       Note: City Clerk Carpenter noted this item needs a revision to the dollar amount and would be\n       brought back for a first reading at the November 3, 2026, City Council meeting.\n      Action: A majority of Council provided direction to bring back a first reading of an Ordinance to\n      increase the City Council compensation by a 5% increase, bringing it to $1,537.42.\n"
+  },
+  {
+   "page_number": 5,
+   "text": "    Agenda Planning Calendar\n    15. Agenda Planning Calendar\n        1. Upcoming Special City Council meeting regarding the use and sale of glyphosate in City\n           limits.\n    Updates and Announcements (City Attorney, City Clerk, City Manager)\n    City Manager Roverud\n    1. El Dorado County Senior Nutrition Program is moving into the City’s Recreation Center.\n    2. Tahoe Valley Greenbelt Ribbon Cutting Ceremony was on September 25.\n    3. Public Works has completed all the road rehabilitation projects that were scheduled for the Summer.\n    Legal Counsel Mollenkopf\n    1. Interim City Attorney Rudin has been negotiating a settlement agreement with the Tahoe Keys and\n        Sierra Club.\n\n    City Clerk Carpenter\n    1. Soliciting applications for City Boards & Commissions, and City Council Representative\n        Appointments. Recommended City Council solicit applicants.\n\n    Councilmember Reports and Comments - Assignments to Boards, Committees,\n    and Commissions\n    Councilmember Jinkens\n    1. Attended Cal Cities Conference.\n    2. Attended Fire Festival at Cal Lodge.\n    3. Request for a Resolution opposing measure S (Roberts seconded).\n    4. Request for a report on City safety concerns (City Manager Roverud noted this is\n       scheduled to come to Council in December).\n\n    Councilmember Robbins\n    1. Upcoming Tahoe Transportation District meeting.\n\n    Councilmember Horgan\n    1. Request for an Ordinance requiring bear proof containers for commercial facilities\n       (Robbins seconded).\n\n    Mayor Pro Tem Roberts\n    1. Request for a third-party audit on the Tourism Improvement District (Robbins seconded).\n       (Finance Director Tikhomirova noted a third-party audit is already included in the TID annual\n       report, Mayor Pro Tem Roberts requested a more thorough report).\n    2. Request for a report on the City’s nonfunctional turf removal (Jinkens seconded).\n\n    Mayor Bass\n    1. Upcoming Lake Tahoe Visitor’s Authority meeting.\n\n    Adjournment\n    Mayor Bass adjourned the meeting at 10:26 p.m.\n\nApproved by:\n                                                                             11/10/26\n___________________________\nCody Bass (Nov 10, 2026 15:25:13 PST)                                   Date:___________________\nCody Bass, Mayor\n\nAttest:\n\n_________________________________\nSusan Carpenter (Nov 3, 2026 15:10:27 PST)\n\nSusan Carpenter, City Clerk\n"
+  }
+ ]
+}

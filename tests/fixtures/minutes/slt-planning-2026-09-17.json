@@ -1,0 +1,119 @@
+{
+ "description": "South Lake Tahoe minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page except the e-signature audit report page; in lists of public commenters, speakers, and commission reporters each name is replaced with '[name withheld]' and wrapped lines are dropped. Roll calls, motions, and votes are unchanged.",
+ "meeting": {
+  "id": "slt-planning:2320",
+  "agency_id": "slt-planning",
+  "source_id": "2320",
+  "title": "09 17 2026 Planning Commission",
+  "local_date": "2026-09-17",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2320",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2320&doc_id=5233a6a3-ce64-11f1-89ef-005056a84798",
+  "minutes_status": "approved"
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2320&doc_id=5233a6a3-ce64-11f1-89ef-005056a84798",
+ "sha256": "16b9d6a6ad504212e739493f1ea9e64233318726a8702e4710bbfaa2d474c526",
+ "page_count": 3,
+ "agenda_items": [
+  {
+   "id": "slt-planning:2320:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt-planning:2320:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt-planning:2320:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Public Communications",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt-planning:2320:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Planning Commission Meeting Minutes",
+   "full_title": null,
+   "section": "Consent",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt-planning:2320:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Revision of Major Design Review & Special Use Permit #25-029, File #REV26-002, 1050 Fremont Avenue, APN Nos. 027-170-012 and 027-381-001",
+   "full_title": null,
+   "section": "Unfinished Business",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt-planning:2320:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Consideration of a Resolution Recommending City Council Adopt an Ordinance Amending South Lake Tahoe City Code Title 6, Chapter 6.40 (Signs and Advertising Structures) Article III",
+   "full_title": "Consideration of a Resolution Recommending City Council Adopt an Ordinance Amending South Lake Tahoe City Code Title 6, Chapter 6.40 (Signs and Advertising Structures) Article III (General Provisions), Section 6.40.080 (Signs and Activities Not Requiring Permits) to Further Equitable Access for Businesses and Promote Economic Activity",
+   "section": "New Business",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt-planning:2320:unnumbered-7",
+   "source_key": "unnumbered-7",
+   "number": "",
+   "title": "Updates and Announcements - City Staff",
+   "full_title": null,
+   "section": null,
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt-planning:2320:unnumbered-8",
+   "source_key": "unnumbered-8",
+   "number": "",
+   "title": "Planning Commissioner Reports and Comments",
+   "full_title": null,
+   "section": null,
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt-planning:2320:unnumbered-9",
+   "source_key": "unnumbered-9",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                               City of South Lake Tahoe\n                                Planning Commission\n                              Meeting Minutes\n                  Thursday, September 17, 2026 at 3:00 PM\n   City Hall - Council Chambers - 1901 Lisa Maloff Way, South Lake Tahoe\nNOTE: The Meeting Minutes represent actions taken during the meeting of the Planning Commission. Complete\nCommissioner discussions on Regular Session meeting items can be viewed in archived video recordings on the\nCity's website at https://www.cityofslt.gov/.\n\nCall to Order/Pledge of Allegiance\nAt 3:02 p.m. Vice Chair Feiger called the meeting to order. Feiger then led the pledge of allegiance to\nthe flag.\n\nRoll Call\nPresent were Commissioners Feiger, Imhoff, Williams, and Gonzalez. Chair Lucksinger was absent.\n\nAlso present were Director of Development Services Thomas, Assistant City Attorney Bardzell, and\nAdministrative Clerk II Miranda.\n\nPublic Communications\nNone.\n\nConsent\nAction: Moved/Seconded: Imhoff/ Gonzalez\nYes: Feiger, Imhoff, Williams, Gonzalez\nAbsent: Lucksinger\nAction: Passed Consent Agenda\n\n   1. Planning Commission Meeting Minutes\n      Action: Passed Motion 2026-010 approving the August 20, 2026 Planning Commission\n      meeting minutes.\n\nUnfinished Business\n   2. Revision of Major Design Review & Special Use Permit #25-029, File #REV26-002, 1050\n       Fremont Avenue, APN Nos. 027-170-012 and 027-381-001\n       Note: Staff provided PowerPoint presentation.\n       Action: Moved/Seconded: Imhoff / Gonzalez\n       Yes: Feiger, Imhoff, Gonzalez\n       No: Williams\n       Absent: Lucksinger\n       Action: Passed Resolution 2026-012 finding the revised project (#REV26-002) at 1050\n       Fremont Avenue remains categorically exempt from CEQA pursuant to Section 15332,\n       Class 32, Infill Developments; and passed Resolution 2025-013 approving the plan revision\n\n\n09 17 2026 PC Minutes                                1\n"
+  },
+  {
+   "page_number": 2,
+   "text": "          to the Major Design Review and the Special Use Permit, as conditioned therein, under\n          project file #REV26-002 and making all other findings set forth therein.\n          The following person(s) addressed the Commission\n              1. [name withheld]\n          Public Comment was heard from the following person(s):\n              1. [name withheld]\n              2. [name withheld]\n              3. [name withheld]\n          Written Comment was received from the following person(s):\n              1. [name withheld]\n              2. [name withheld]\n\nNew Business\n  3. Consideration of a Resolution Recommending City Council Adopt an Ordinance\n     Amending South Lake Tahoe City Code Title 6, Chapter 6.40 (Signs and Advertising\n     Structures) Article III (General Provisions), Section 6.40.080 (Signs and Activities Not\n     Requiring Permits) to Further Equitable Access for Businesses and Promote\n     Economic Activity\n     Action: Moved/Seconded: Imhoff / Gonzalez\n     Yes: Feiger, Imhoff, Gonzalez\n     No: Williams\n     Absent: Lucksinger\n     Action: Passed Resolution 2026-014 recommending City Council adopt an Ordinance\n     amending South Lake Tahoe City Code Title 6, Chapter 6.40, Section 6.40.080 (Signs and\n     Activities Not Requiring Permits).\n\nUpdates and Announcements - City Staff\nJohn Hitchcock, Planning Manager:\n   1. Next Planning Commission meeting on October 15, 2026.\n\nPlanning Commissioner Reports and Comments\nCommissioner Williams:\n   1. Directed staff to agendize quarterly status reports on approved Planning Commission projects\n      (Feiger seconded).\n\nAdjournment\nAt 4:30 p.m. Vice Chair Feiger adjourned the meeting.\n\n\n\nGavin Feiger (Oct 15, 2026 19:51:19 PDT)\n                                                          10/15/2026\nGavin Feiger, Vice Chair                                  Date\n\n\nAttest:\n\n\n\nYvette Miranda, Administrative Clerk II\n\n\nThe presence of electronic signature certifies that the foregoing is a true and correct copy as approved by the\nSouth Lake Tahoe City Council.\n\n\n\n09 17 2026 PC Minutes                                    2\n"
+  }
+ ]
+}

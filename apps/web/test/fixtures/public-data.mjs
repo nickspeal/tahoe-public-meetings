@@ -103,6 +103,17 @@ export function buildFixture(now = new Date()) {
         { number: '5', title: 'Vacation Home Rental Ordinance Amendments', topics: ['housing', 'short-term-rentals'] },
       ]);
       record.history.push({ at: at(-33, '09:40'), change: 'revised', document: 'Agenda' });
+      // What the minutes record (IDEA-021): a split vote with a resolution number, and an action without a vote.
+      const minutes = 'https://slt.example.org/meetings/2001/minutes.pdf';
+      const vote = (name, value) => ({ name, vote: value, derived: false });
+      record.items.find((item) => item.number === '2').minutesActions = [{
+        text: 'Passed Resolution 2026-104 directing staff to prioritize bikes at city intersections.', records: [{ kind: 'Resolution', number: '2026-104' }],
+        page: 3, url: `${minutes}#page=3`, minutesStatus: 'approved',
+        motion: { scope: 'item', mover: 'Robbins', seconder: 'Jinkens', result: 'Passed Resolution 2026-104 directing staff to prioritize bikes at city intersections.',
+          outcome: 'passed', method: 'parser', derived: false, votes: [vote('Bass', 'absent'), vote('Horgan', 'yes'), vote('Jinkens', 'yes'), vote('Robbins', 'yes'), vote('Roberts', 'no')],
+          counts: { yes: 3, no: 1, abstain: 0, recused: 0, absent: 1 } },
+      }];
+      record.items.find((item) => item.number === '3').minutesActions = [{ text: 'Received and Filed', records: [], page: 3, url: `${minutes}#page=3`, minutesStatus: 'approved', motion: null }];
       return { ...record, minutesUrl: 'https://slt.example.org/meetings/2001/minutes.pdf', minutesStatus: 'approved', recordingUrl: 'https://slt.example.org/meetings/2001/video' };
     })(),
     // Two named sections, with an uncategorized item inside one.

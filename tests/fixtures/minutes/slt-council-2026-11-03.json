@@ -1,0 +1,345 @@
+{
+ "description": "South Lake Tahoe minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page as extracted, except the e-signature audit report page appended after the minutes.",
+ "meeting": {
+  "id": "slt:2476",
+  "agency_id": "slt",
+  "source_id": "2476",
+  "title": "11 03 2026 City Council",
+  "local_date": "2026-11-03",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2476",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2476&doc_id=9ad5b6d1-e763-11f1-93c3-005056a84798",
+  "minutes_status": "approved"
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2476&doc_id=9ad5b6d1-e763-11f1-93c3-005056a84798",
+ "sha256": "40b23498385712462088187fcb03ce672d915264081f81dfc3d9f6efe93e52c5",
+ "page_count": 7,
+ "agenda_items": [
+  {
+   "id": "slt:2476:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt:2476:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt:2476:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Closed Session Report",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt:2476:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Youth HOPE Month Proclamation",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt:2476:unnumbered-5",
+   "source_key": "unnumbered-5",
+   "number": "",
+   "title": "Public Communications",
+   "full_title": null,
+   "section": "Public Communications",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt:2476:unnumbered-6",
+   "source_key": "unnumbered-6",
+   "number": "",
+   "title": "City Commission Reports",
+   "full_title": null,
+   "section": "City Commission Reports",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt:2476:unnumbered-7",
+   "source_key": "unnumbered-7",
+   "number": "",
+   "title": "Consent Agenda",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt:2476:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "City Council Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt:2476:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Amending the City Commissions, Boards, and Committees Structure, Dissolving the Independent Citizens' Oversight Committee (Measure P)",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt:2476:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Purchase of Four Police Patrol Vehicles and Related Equipment",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt:2476:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Acceptance of Funding from California Office of Traffic Safety Enforcement Grant FY 26-27",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "slt:2476:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "Fiscal Year 2025-2026 Budgeted Funds Re-Appropriation",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "slt:2476:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "HOME Grant Acceptance, Budget Appropriation, and Resolution for Sugar Pine Village Affordable Housing Project Phase 2B",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "slt:2476:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "Waiver of Second Reading and Adoption of Ordinance Amending South Lake Tahoe City Code Title 6, Chapter 6.40 (Signs and Advertising Structures), Article III (General Provisions), Section",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "slt:2476:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Establish Procedure for Real Property Acquisitions by Negotiated Purchase",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "slt:2476:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Amendment No. 1 to Agreement between CDM Smith, Inc. and the City of South Lake Tahoe for the Us Highway 50/State Route 89 Multimodal Mainstreet Corridor Plan and Engineering Services Agreement",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "slt:2476:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Agreement between TJKM and the City of South Lake Tahoe for Planning and Design Feasibility Services for the Stateline Complete Streets Project Phase 2",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "slt:2476:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Adopt Resolution Regarding Use of Glyphosate and Approve Letters to U.S. President, U.S. Senators, U.S. Representatives, U.S. Forest Service, and Tahoe Regional Planning Agency",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "slt:2476:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Resolution Increasing City Treasurer Compensation",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "slt:2476:unnumbered-20",
+   "source_key": "unnumbered-20",
+   "number": "",
+   "title": "Regular-Unfinished Business",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "slt:2476:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Waive First Reading and Introduction of Ordinance Increasing City Council Compensation (First Reading)",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "slt:2476:unnumbered-22",
+   "source_key": "unnumbered-22",
+   "number": "",
+   "title": "Regular-New Business",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "slt:2476:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Introduction and Waiver of Reading of Ordinance Amending Section 4.70.230 of the South Lake Tahoe City Code to ‘Walk your Wheels’ (First Reading)",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "slt:2476:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "Introduction and Waiver of Reading Ordinance Adding of Article XI to Chapter 6.10, Land Use Development Standards of the South Lake Tahoe City Code for the designation of Heavenly Village as an Entertainment Zone (First Reading)",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "slt:2476:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "Potential Termination of Ice Arena Concessionaire Agreement with Tahoe Sports & Entertainment (TSE); Authorize Disposal of Surplus Zamboni",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "slt:2476:unnumbered-26",
+   "source_key": "unnumbered-26",
+   "number": "",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 26,
+   "order": 26
+  },
+  {
+   "id": "slt:2476:18",
+   "source_key": "18",
+   "number": "18",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 27,
+   "order": 27
+  },
+  {
+   "id": "slt:2476:unnumbered-28",
+   "source_key": "unnumbered-28",
+   "number": "",
+   "title": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "full_title": null,
+   "section": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "item_order": 28,
+   "order": 28
+  },
+  {
+   "id": "slt:2476:unnumbered-29",
+   "source_key": "unnumbered-29",
+   "number": "",
+   "title": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "full_title": null,
+   "section": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "item_order": 29,
+   "order": 29
+  },
+  {
+   "id": "slt:2476:unnumbered-30",
+   "source_key": "unnumbered-30",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": "Adjournment",
+   "item_order": 30,
+   "order": 30
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                      City of South Lake Tahoe\n                                             City Council\n                                Meeting Minutes\n                     Tuesday, November 3, 2026 at 9:00 am\n     City Hall - Council Chambers - 1901 Lisa Maloff Way, South Lake Tahoe\n NOTE: The Meeting Minutes represent actions taken during the meeting of the City Council. Complete Council member discussions\n on Regular Session meeting items can be viewed in archived video recordings on the City’s website at http://www.cityofslt.us Public\nsubmittals on items are retained in the administrative record and can be viewed in the City Clerk’s repository at http://www.cityofslt.us\n\nLand Acknowledgement\nMayor Bass read the land acknowledgement.\n\nCall to Order/Pledge of Allegiance\nMayor Bass called the meeting to order at 9:17 a.m., and led the Pledge of Allegiance.\n\nRoll Call\nPresent were Mayor Bass, Mayor Pro Tem Roberts, and Councilmembers Robbins, Jinkens, and Horgan.\n\nAlso present were City Clerk Carpenter, Interim City Attorney Rudin, and City Manager Roverud.\n\nClosed Session Report- November, 3 2026\n   1. Public Employment Appointment – Government Code section 54957(b) Title: City Attorney\n      Action: No reportable action\n\nProclamation\n1. Youth HOPE Month Proclamation\n    Action: Issued a Proclamation to Tahoe Youth & Family Services recognizing November as “Youth\n    HOPE Month”\n\nPublic Communications\nGeneral public comment was heard from the following people:\n   1. Victoria Ortiz, Lake Tahoe Bicycle Coalition – request for council discussion on contributing\n       $20,000 annually for at least 2 years toward a Regional Active Transportation Manager Program\n   2. Carlie Murphy, South Lake Tahoe Recreation Facilities JPA (SLTRFJPA) Bicycle Advisory\n       Committee – expressed committees’ unanimous recommendation that the City support a\n       Regional Active Transportation Manager position.\n   3. Nick Speal, SLTRFJPA Bicycle Advisory Committee-- support for Regional Active Transportation\n       Manager position\n   4. John Messina – encouraged voting on Election Day, no on Measure S\n   5. Kenny Curtzwiler – transporting Christmas tree to Heavenly Village; requested assistance from\n       South Lake Tahoe Police Department and Community Services officers for escort and traffic\n       control *written material distributed\n   6. Dreu Murin, Heavenly Village Events Coordinator - thanked Curtzwiler, tree lighting has become\n       figure of South Lake Tahoe\n   7. Robert Aaron – thanked outgoing City Council, thanked Curtzwiler and Murin for Christmas tree,\n       encouraged voting, and voting red.\n   8. Melissa Soderston – against cutting down old growth tree for Christmas tree, encouraged voting,\n       thanked Mayor Bass and outgoing Council members, and voting blue\n"
+  },
+  {
+   "page_number": 2,
+   "text": "  9. Erick Asbury- reminder of Election Day, no on measure S, concern over the Hangar business\n      owners’ comments towards seniors in the community\nGeneral written public comment was received from the following people:\n  1. Eamon Kerley – support of music at the Hangar\n  2. Raya Magana - support of music at the Hangar\n  3. Alec Ferguson - support of music at the Hangar\n  4. Jeanette Rhodes - support of music at the Hangar\n  5. Jake Wagenman – support of music at the Hangar\n  6. Patrick Rhodes – support of music at the Hangar\n  7. Tamara Wiesebron - support of music at the Hangar\n  8. Dianne Morrill - support of music at the Hangar\n  9. Sarah Koenigsberg - support of music at the Hangar\n  10. Melissa Rousse - support of music at the Hangar\n  11. Matthew Wadsworth - support of music at the Hangar\n  12. Jessica Taggart – support of music at the Hangar\n\nCity Commission Reports\n    1. Heather Cade-Bauer, Parks and Recreation Commission – provided verbal report\n    2. Erica Gonzalez, Police Advisory Commission – provided verbal report\n\nConsent Agenda\nNote: Item 9 was pulled from the Consent Agenda by Councilmember Jinkens\nAction: Moved/Seconded: Jinkens/Horgan\nYes: Bass, Roberts, Robbins, Jinkens, Horgan\nAction: Passed the Consent Agenda, excluding item 9.\n\n2.   City Council Meeting Minutes\n     Action: Passed Motion 2026-142 approving the minutes of the October 6, 2026, Regular City\n     Council meeting and the October 13, 2026, Special City Council meeting.\n\n3.   Amending the City Commissions, Boards, and Committees Structure,\n     Dissolving the Independent Citizens' Oversight Committee (Measure P)\n     Action: Passed Resolution 2026-090 amending the City Commissions, Boards, and\n     Committees Structure, dissolving the Independent Citizens' Oversight Committee (Measure P).\n\n4.   Purchase of Four Police Patrol Vehicles and Related Equipment\n     Action: Passed Motion 2026-143 authorizing the purchase of four (4) 2026 Chevrolet Tahoe\n     4wd marked police vehicles from Michael Hohl Chevrolet for $269,056.20; police vehicle\n     electronics, equipment, and installation from Lehr for $133,392.51 under a cooperative\n     purchasing agreement, four patrol car radios and related equipment from Silke Communications\n     for $24,680.34, using existing budget appropriations for a total not to exceed\n     $427,129.05 and authorizing the City Manager to execute the corresponding Purchase Orders.\n\n5.   Acceptance of Funding from California Office of Traffic Safety Enforcement Grant FY 26-27\n     Action: Passed Resolution 2026-091 authorizing and directing the Mayor to execute agreement,\n     budget, and reimbursement of grant award by California Office of Traffic Safety (C-293-2026) in\n     amount up to $43,000.00 to facilitate extra enforcement for traffic-related issues for Federal fiscal\n     year 2026/2027, effective October 1, 2026, and ending September 30, 2027.\n     Public comment was heard from the following person:\n        1. Ed Mosur\n\n6.   Fiscal Year 2025-2026 Budgeted Funds Re-Appropriation\n     Action: Passed Motion 2026-144 approving re-appropriation of Fiscal Year 2025-2026 budget\n     for purchases and services with unfinished scope of work to Fiscal Year 2026-2027.\n\n7.   HOME Grant Acceptance, Budget Appropriation, and Resolution for Sugar Pine\n     Village Affordable Housing Project Phase 2B\n     Action: 1) Passed Resolution 2026-092 including the HOME NOFA Amended and Restated\n"
+  },
+  {
+   "page_number": 3,
+   "text": "     date of February 24, 2022, and 2) Passed Resolution 2026-093 accepting and authorizing the\n     receipt of HOME grant funds for Sugar Pine Village Phase 2B, appropriating funds, and\n     authorizing and directing the City Manager to execute the Standard Agreement with HCD.\n\n8.   Waiver of Second Reading and Adoption of Ordinance Amending South Lake Tahoe City\n     Code Title 6, Chapter 6.40 (Signs and Advertising Structures), Article III (General\n     Provisions), Section 6.40.080 (Signs and Activities Not Requiring Permits) (Second\n     Reading)\n     Action: Passed Motion 2026-145 to waive Second Reading and adopt Ordinance 2026-1210\n     amending South Lake Tahoe City Code Title 6, Chapter 6.40 (Signs Advertising Structures),\n     Article III (General Provisions), Section 6.40.080 (Signs and Activities Not Requiring Permits)\n     Public comment was heard from the following people:\n         1. Ed Mosur\n         2. John Messina\n\n9.   Establish Procedure for Real Property Acquisitions by Negotiated Purchase\n     Note: This item was pulled from the Consent Agenda by Councilmember Jinkens.\n     Action: Moved/Seconded: Horgan/Jinkens\n     Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n     Action: Passed Resolution 2026-094 establishing procedures for real property acquisitions by\n     negotiated purchase.\n\n10. Amendment No. 1 to Agreement between CDM Smith, Inc. and the City of South Lake\n    Tahoe for the Us Highway 50/State Route 89 Multimodal Mainstreet Corridor Plan and\n    Engineering Services Agreement\n    Action: Passed Motion 2026-146 authorizing and directing the Mayor to execute Amendment No.\n    1 to the Professional Services Agreement with CDM Smith, Inc. (C-294-2026) to allow an\n    additional six months to complete the Scope of Work extending the termination date to June\n    30, 2027.\n\n11. Agreement between TJKM and the City of South Lake Tahoe for Planning and\n    Design Feasibility Services for the Stateline Complete Streets Project Phase 2\n    Action: Passed Motion 2026-147 authorizing the Mayor to Execute an Agreement between TJKM\n    (C-295-2026) and the City of South Lake Tahoe for Planning and Design Feasibility Services for the\n    Stateline Complete Streets Project, Phase 2, in the amount of $249,618.28 and authorizing the\n    Director of Public Works to execute amendments to the agreement up to a cumulative amount of\n    $39,381.00 for a total contract amount not-to-exceed of $289,000.\n    Public comment was heard from the following people:\n        1. Ed Mosur\n\n12. Adopt Resolution Regarding Use of Glyphosate and Approve Letters to U.S. President,\n    U.S. Senators, U.S. Representatives, U.S. Forest Service, and Tahoe Regional Planning\n    Agency\n    Action: Passed Resolution 2026-095 regarding the use of glyphosate and approving letters to\n    U.S. President, U.S. Senators, U.S. Representatives, U.S. Forest Service, and Tahoe Regional\n    Planning Agency.\n    Public comment was heard from the following people:\n       1. Melissa Soderston\n       2. Kristen Wilson\n       3. Reid Reichardt\n       4. Alex Gosselin\n       5. Tara Thorton\n       6. Al Miller\n    Written public comment was received from the following people:\n       1. Gabrielle Myers\n       2. Reid Reichardt\n"
+  },
+  {
+   "page_number": 4,
+   "text": "13. Resolution Increasing City Treasurer Compensation\n    Action: Passed Resolution 2026-096 increasing City Treasurer compensation to $1,537.43 per\n    month, effective January 23, 2027.\n\nRegular-Unfinished Business\n14. Waive First Reading and Introduction of Ordinance Increasing City Council\n    Compensation (First Reading)\n    Action: Moved/Seconded: Jinkens/Robbins\n    Yes: Bass, Roberts, Robbins, Jinkens\n    Abstain: Horgan\n    Action: Passed Motion 2026-152 to waive first reading, read by title only, an ordinance increasing\n    City Council compensation from $1,394.49 to $1,537.43 (effective January 23, 2027), and refer to\n    second reading and adoption at the November 17, 2026, meeting.\n    Public comment was heard from the following people:\n        1. Ed Mosur\n        2. Melissa Soderston\n        3. Kenny Curtzwiler\n    Written public comment was received from the following people:\n        1. Dan May\n\nRegular-New Business\n15. Introduction and Waiver of Reading of Ordinance Amending Section 4.70.230 of the\n     South Lake Tahoe City Code to ‘Walk your Wheels’ (First Reading)\n    Action: Moved/Seconded: Jinkens/Roberts\n    Yes: Bass, Roberts, Jinkens, Horgan\n    No: Robbins\n    Action: Passed Motion 2026-148 to waive the first reading of an Ordinance to Amend Section\n    4.70.230 of the South Lake Tahoe City Code to ‘Walk your Wheels’ and refer to second reading\n    and adoption to the November 17, 2026 City Council Meeting.\n    Action: Moved/Seconded: Jinkens/Horgan\n    Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n    Action: Passed Motion 2026- directing staff to analyze the bike paths and infrastructure through the\n    Highway 50 corridor to address the safety concerns that have been discussed and to work with the\n    South Lake Tahoe Recreation Facilities JPA, Bicycle Advisory Committee, and CalTrans to provide\n    recommendations and report back to council. Added language to include appropriate safety signage\n    regarding the “Walk Your Wheels” Ordinance as well as directing people through the corridor.\n    Public comment was heard from the following people:\n        1. Melissa Soderston\n        2. Ed Mosur\n        3. Danny Scott, Azul/Base Camp Pizza\n        4. Dyna Boen\n        5. Dreu Murin, Heavenly Village Events Coordinator\n        6. Savannah Dayberry, Poe Rava Gem Company\n        7. Kenny Curtzwiler\n        8. Rory Lepore, TRPA\n        9. Nick Speal\n\n16. Introduction and Waiver of Reading Ordinance Adding of Article XI to Chapter 6.10,\n    Land Use Development Standards of the South Lake Tahoe City Code for the\n    designation of Heavenly Village as an Entertainment Zone (First Reading)\n    Note: Mayor Pro Tem Roberts recused himself due to business involvement in the proposed zone.\n     Action: Moved/Seconded: Robbins/Jinkins\n     Yes: Bass, Robbins, Jinkens, Horgan\n     Recused: Roberts\n     Action: Passed Motion 2026-150 waiving reading and introducing by title an Ordinance Adding\n     Article XI to Chapter 6.10, Land Use Development Standards of the South Lake Tahoe City Code\n     for the designation of Heavenly Village as an Entertainment Zone, and adding that all trash cans\n"
+  },
+  {
+   "page_number": 5,
+   "text": "     in the Heavenly Village Entertainment Zone shall be bear-proof containers by the time of the first\n     annual review under Section 6.10.570, and shall refer second reading and adoption to the\n     November 17 meeting.\n     Public comment was heard from the following people:\n          1. Danny Scott, Azul/Base Camp Pizza\n          2. Kacee Colter, Fire + Ice\n          3. Melissa Soderston\n          4. Dreu Murin- Heavenly Village Events Coordinator\n          5. Heather Cade-Bauer\n          6. Kathy Zollinger, Bear League\n          7. John Evans, Cold Stone Creamery, Rocket Fizz\n          8. Nick Speal\n     Written public comment was received from the following people:\n          1. Heather Cade-Bauer\n\n17. Potential Termination of Ice Arena Concessionaire Agreement with Tahoe Sports &\n    Entertainment (TSE); Authorize Disposal of Surplus Zamboni\n    Note: Councilmember Jinkens left the meeting at 1:31pm.\n     Action: Moved/Seconded: Roberts/Robbins\n     Yes: Bass, Roberts, Robbins, Horgan\n     Absent: Jinkens\n    Action: Passed Motion 2026-151 directing staff to seek termination of the agreement with TSE,\n    and directing staff to review and bring back to Council opportunities for future running of the\n    facility.\n    The following people addressed the council:\n         1. Mark Martel, attorney for TSE\n         2. Parley Oleson, CEO\n         3. Michael Lewis , CFO\n    Public comment was heard from the following people:\n        1. Rob Swain *written comment submitted\n        2. Cooper Townsend\n        3. Vaughn Moonan\n        4. Kevin Hubbert *written comment submitted\n        5. Joe Rogie\n        6. Chad Gerkin\n        7. Jacob Seamon\n        8. Jameson Orland\n        9. Jerem Sutherland\n        10. Jacob Schaper\n        11. Rob Guyott\n     Written public comment was received from the following people:\n         1. Cristi Creegan\n\nAgenda Planning Calendar\n18. Agenda Planning Calendar\n       1. El Dorado County is planning on certifying election by November 30, new\n          councilmembers will be sworn in at the December 1 meeting.\n\nUpdates and Announcements (City Attorney, City Clerk, City Manager)\nCity Clerk Carpenter\n         1. Proclamation request from Lake Tahoe Historical Society celebrating the restoration of the\n            Osgood Tollhouse, city council provided consensus\n\nCity Manager Roverud\n        1. Thanked attendees at Ribbon Cutting Ceremony for Pioneer Trail Pedestrian Improvement\n           Project\n        2. City sponsored Restaurant Week announcement; occurring November 6-15\n        3. Attended International City Manager Association conference\n"
+  },
+  {
+   "page_number": 6,
+   "text": "    Councilmember Reports and Comments - Assignments to Boards, Committees, and\n    Commissions\n    Councilmember Horgan\n           1. Attended Community Action Council\n           2. Senior Nutrition Program moved to recreation center\n           3. Volunteer opportunity to drive meals to seniors\n           4. Restaurant Week begins on November 6, encouraged attendance\n    Councilmember Robbins\n           1. Upcoming Tahoe Transportation District meeting\n\n    Mayor Pro Tem Roberts\n           1. Attended South Tahoe Transit JPA\n\n    Mayor Bass\n           1. Issued key to the city to Howie Nave\n           2. Encouraged voting on Election Day\n\n    Adjournment\n    Mayor Bass adjourned the meeting at 2:13 p.m.\n\nApproved by:\n\n___________________________\nKeith j roberts (Nov 18, 2026 11:34:35 PST)\n                                                                              Nov 18, 2026\n                                                                        Date:___________________\nKeith Roberts , Mayor Pro Tem\n\n\nAttest:\n\n\n_________________________________\nSusan Carpenter (Nov 18, 2026 10:27:57 PST)\nSusan Carpenter, City Clerk\n\n\nThe presence of electronic signature certifies that the foregoing is a true and correct copy as approved by the\nSouth Lake Tahoe City Council.\n"
+  }
+ ]
+}

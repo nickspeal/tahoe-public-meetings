@@ -17,7 +17,7 @@ from .catalog import agency_catalog_path, followed_agencies
 from .one_offs import load_one_offs
 from .duration_ops import detect_from_minutes, duration_report, format_report, set_duration
 from . import (ai_topics, alerts, backfill, coverage, evaluate_topics, hand_built, item_summaries, notices, participation, short_titles,
-               planning_calendars, previews, scheduled, staff_reports)
+               planning_calendars, previews, scheduled, staff_reports, votes)
 from . import retired_warnings
 from .schedules import DEFAULT_FORECAST_DAYS, describe, learn_schedules_report, write_schedules
 
@@ -138,6 +138,23 @@ def _parser() -> argparse.ArgumentParser:
     calendars.add_argument("--max-cost", type=float, default=ai_topics.DEFAULT_MAX_RUN_COST, help="USD limit for subject tags this run")
     calendars.add_argument("--monthly-budget", type=float, default=ai_topics.DEFAULT_MONTHLY_BUDGET,
                            help="USD; refuse to run once month-to-date AI spend reaches it")
+    read_votes = sub.add_parser("read-votes", help="Read attendance, motions, and votes from minutes (registry votes blocks; "
+                                "IDEA-021); parsers first, Claude only for blocks they cannot read")
+    read_votes.add_argument("--since", type=_iso_date, help="Only meetings on or after this date (YYYY-MM-DD), e.g. a backfill")
+    read_votes.add_argument("--agency", help="Only this agency ID (any agency with a votes block)")
+    read_votes.add_argument("--meeting", help="Only this meeting ID")
+    read_votes.add_argument("--max-documents", type=int, help="Download at most this many minutes documents (default: no limit)")
+    read_votes.add_argument("--force", action="store_true", help="Read every stored document again from its stored text; "
+                            "no downloads")
+    read_votes.add_argument("--dry-run", action="store_true", help="List minutes that would be read; no downloads, writes, or API calls")
+    read_votes.add_argument("--delay", type=float, default=1.0, help="Seconds between downloads")
+    read_votes.add_argument("--max-cost", type=float, default=votes.DEFAULT_MAX_RUN_COST, help="USD limit for Claude this run")
+    read_votes.add_argument("--monthly-budget", type=float, default=ai_topics.DEFAULT_MONTHLY_BUDGET,
+                            help="USD; refuse to call Claude once month-to-date AI spend reaches it")
+    vote_exc = sub.add_parser("vote-exceptions", help="List minutes passages the vote parsers could not read, grouped by "
+                              "format and reason")
+    vote_exc.add_argument("--all", action="store_true", help="Include closed exceptions")
+    vote_exc.add_argument("--json", action="store_true", help="Print JSON instead of a table")
     subjects = sub.add_parser("classify-subjects", help="Tag preview subjects not yet classified with Claude (Haiku, then Sonnet); "
                               "rule tags remain the fallback")
     subjects.add_argument("--force", action="store_true", help="Classify every current subject again")
@@ -195,6 +212,10 @@ def _parser() -> argparse.ArgumentParser:
                                help="Meetings scanned for staff reports this run (0 disables)")
     scheduled_run.add_argument("--max-calendars", type=int, default=planning_calendars.DEFAULT_MAX_CALENDARS,
                                help="Planning calendar PDFs downloaded this run (0 disables the step)")
+    scheduled_run.add_argument("--votes-max-cost", type=float, default=votes.DEFAULT_MAX_RUN_COST,
+                               help="USD limit for Claude reading minutes passages the vote parsers cannot read (0: parsers only)")
+    scheduled_run.add_argument("--votes-documents", type=int, default=votes.DEFAULT_MAX_DOCUMENTS,
+                               help="Minutes documents downloaded for votes this run (0 disables the step)")
     scheduled_run.add_argument("--claude-time-budget", type=float, default=scheduled.DEFAULT_CLAUDE_TIME_BUDGET, metavar="SECONDS",
                                help="Seconds from the run's start after which Claude steps, staff reports, and planning calendars "
                                     "start no new work, so export and publish finish inside the job timeout (0 disables)")
@@ -316,6 +337,16 @@ def main(argv=None) -> int:
                                                             dry_run=args.dry_run)
             print(json.dumps(report, indent=2, default=str))
             return 0
+        if args.command == "read-votes":
+            init_db(conn)
+            print(json.dumps(votes.read_votes(
+                conn, agency=args.agency, meeting=args.meeting, since=args.since, dry_run=args.dry_run, force=args.force,
+                max_documents=args.max_documents, max_cost=args.max_cost, monthly_budget=args.monthly_budget,
+                today=datetime.now(scheduled.PACIFIC).date(), delay=args.delay), indent=2, default=str))
+            return 0
+        if args.command == "vote-exceptions":
+            init_db(conn)
+            return _vote_exceptions(conn, args)
         if args.command == "classify-subjects":
             init_db(conn)
             print(json.dumps(previews.classify_subjects(
@@ -467,7 +498,8 @@ def _run_scheduled(conn, args) -> int:
         min_meetings=args.min_meetings, max_cost=args.max_cost, monthly_budget=args.monthly_budget,
         summary_max_cost=args.summary_max_cost, short_title_max_cost=args.short_title_max_cost,
         staff_report_meetings=args.staff_report_meetings,
-        max_calendars=args.max_calendars, claude_time_budget=args.claude_time_budget, out=args.out,
+        max_calendars=args.max_calendars, votes_max_cost=args.votes_max_cost, votes_documents=args.votes_documents,
+        claude_time_budget=args.claude_time_budget, out=args.out,
         skip_discovery=args.skip_discovery, publish=not args.no_publish)
     summary = scheduled.run_scheduled(conn, options, fetch=lambda url: download_extract(url))
     summary["alerts"] = alerts.alert_on_summary(summary)
@@ -521,6 +553,23 @@ def _meeting_records(conn, args) -> int:
         conn.commit()
     print(json.dumps(report, indent=2, default=str))
     return 1 if report.get("feeds", {}).get("errors") else 0
+
+
+def _vote_exceptions(conn, args) -> int:
+    listing = votes.list_exceptions(conn, include_closed=args.all)
+    if args.json:
+        print(json.dumps(listing, indent=2, default=str))
+        return 0
+    if not listing["groups"]:
+        print("No open vote exceptions" if not args.all else "No vote exceptions")
+        return 0
+    for group in listing["groups"]:
+        print(f"{group['format']}: {group['reason']} ({group['count']}; Claude accepted {group['claudeAccepted']})")
+        for exc in group["exceptions"]:
+            claude = "accepted" if exc["accepted"] else ("rejected" if exc["claudeCalled"] else "not called")
+            print(f"    #{exc['id']} {exc['meeting']} {exc['block']} p.{exc['page'] or '?'} [{exc['status']}, "
+                  f"{exc['parserVersion']}, Claude {claude}] {exc['reason']}")
+    return 0
 
 
 def _publish_export(conn, args) -> int:

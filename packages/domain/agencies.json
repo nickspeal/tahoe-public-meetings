@@ -150,6 +150,9 @@
         }
       }
     },
+    "votes": {
+      "format": "slt-action-minutes"
+    },
     "duration": {
       "mode": "estimated",
       "baseMinutes": 120,
@@ -196,6 +199,9 @@
     "staffReports": {
       "rule": "slt-commission-report",
       "body": "Planning Commission"
+    },
+    "votes": {
+      "format": "slt-action-minutes"
     },
     "schedule": {
       "source": "learned",

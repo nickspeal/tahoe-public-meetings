@@ -57,7 +57,7 @@ def agency_catalog_path() -> Path:
 
 # Every key an agency entry may have, in the order the registry file keeps them (`registry_text`).
 AGENCY_KEYS = ("id", "name", "shortName", "page", "aliases", "extends", "follow", "meetingHost", "officialUrl", "sourceUrl", "coverageNote", "participation",
-               "participationTypes", "discovery", "agenda", "staffReports", "itemScope", "planningCalendar", "topicHints", "schedule", "duration", "legacy")
+               "participationTypes", "discovery", "agenda", "staffReports", "itemScope", "planningCalendar", "votes", "topicHints", "schedule", "duration", "legacy")
 # What an entry says about its own body, never inherited through `extends`: its identity and public page, the decision to follow it,
 # what this website cannot show for it, how readers take part, when and how long it meets, and its research record. The rest describes the publisher's
 # website and document formats, which sibling bodies share.
@@ -169,6 +169,8 @@ def agency_catalog() -> tuple[dict, ...]:
         item_scope.check_config(agency)
         from . import planning_calendar_rules  # likewise: format modules load only with the registry
         planning_calendar_rules.check_config(agency)
+        from . import vote_formats  # likewise
+        vote_formats.check_config(agency)
         from urllib.parse import urlparse
         for key in ("officialUrl", "sourceUrl"):
             if agency.get(key) is not None:

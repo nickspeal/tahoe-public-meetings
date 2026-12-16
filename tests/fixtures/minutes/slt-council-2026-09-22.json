@@ -1,0 +1,277 @@
+{
+ "description": "South Lake Tahoe minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page as extracted, except the e-signature audit report page appended after the minutes.",
+ "meeting": {
+  "id": "slt:2330",
+  "agency_id": "slt",
+  "source_id": "2330",
+  "title": "09 22 2026 City Council",
+  "local_date": "2026-09-22",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2330",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2330&doc_id=57df807f-c999-11f1-89ef-005056a84798",
+  "minutes_status": "approved"
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2330&doc_id=57df807f-c999-11f1-89ef-005056a84798",
+ "sha256": "63d949f51b4cf6c5756ef7c69f59166f40024368fdabeaed4dfeb4b1e0fb2b69",
+ "page_count": 5,
+ "agenda_items": [
+  {
+   "id": "slt:2330:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt:2330:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt:2330:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Closed Session Report",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt:2330:unnumbered-4",
+   "source_key": "unnumbered-4",
+   "number": "",
+   "title": "Public Communications",
+   "full_title": null,
+   "section": "Public Communications",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt:2330:unnumbered-5",
+   "source_key": "unnumbered-5",
+   "number": "",
+   "title": "City Commission Reports",
+   "full_title": null,
+   "section": "City Commission Reports",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt:2330:unnumbered-6",
+   "source_key": "unnumbered-6",
+   "number": "",
+   "title": "Consent Agenda",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt:2330:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "City Council Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt:2330:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Fiscal Year 2025-2026 Quarterly Financial Status Report - Quarter Ending June 2026",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt:2330:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Investment Portfolio Report - June 30, 2026",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt:2330:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Agreement for Collection Services with Cedars Business Services, LLC",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt:2330:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Agreement and Donation from Public Health Institute for the CivicSpark Program for 2026 – 2027,",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "slt:2330:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "Amendment No. 3 to Agreement with Trella Tahoe, Inc. for Snow Removal Operations",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "slt:2330:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "Amendment No. 3 to Agreement with Building Services of CA and NV, LLC, for Custodial Services for Bellamy Garage and City Hall/Airport Terminal",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "slt:2330:unnumbered-14",
+   "source_key": "unnumbered-14",
+   "number": "",
+   "title": "Regular-Unfinished Business",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "slt:2330:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "Waiver of First Reading and Introduction of Ordinance Amending Chapter 4.60 of the South Lake Tahoe City Code (Nuisances Consisting of Abandoned or Substantially Damaged Nondwelling Structures) to Expressly Authorize Daily Citations and Establish a Process for Referral of Uncorrected Nuisance Conditions to the City Attorney for Evaluation of Further Enforcement Action",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "slt:2330:unnumbered-16",
+   "source_key": "unnumbered-16",
+   "number": "",
+   "title": "Regular-New Business",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "slt:2330:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Consider Approval of Lease Agreement with the Tahoe Basin Senior Citizens Center, Inc. to operate the Senior Center for a three-year term.",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "slt:2330:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Appointment of a Parks and Recreation Commissioner to Fill an Unexpired Term",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "slt:2330:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Selection of League of California Cities Annual Conference Voting Delegate and Alternate",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "slt:2330:unnumbered-20",
+   "source_key": "unnumbered-20",
+   "number": "",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "slt:2330:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "slt:2330:unnumbered-22",
+   "source_key": "unnumbered-22",
+   "number": "",
+   "title": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "full_title": null,
+   "section": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "slt:2330:unnumbered-23",
+   "source_key": "unnumbered-23",
+   "number": "",
+   "title": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "full_title": null,
+   "section": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "slt:2330:unnumbered-24",
+   "source_key": "unnumbered-24",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": "Adjournment",
+   "item_order": 24,
+   "order": 24
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                 City of South Lake Tahoe\n                                        City Council\n                              Meeting Minutes\n                   Tuesday, September 22, 2026 at 5:30 pm\n   City Hall - Council Chambers - 1901 Lisa Maloff Way, South Lake Tahoe\n\n   NOTE: The Meeting Minutes represent actions taken during the meeting of the City Council. Complete Council\n   member discussions on Regular Session meeting items can be viewed in archived video recordings on the\n   City’s website at http://www.cityofslt.us Public submittals on items are retained in the administrative record and\n   can be viewed in the City Clerk’s repository at http://www.cityofslt.us\n\nLand Acknowledgement\nMayor Pro Tem Roberts read the Land Acknowledgment.\n\nCall to Order/Pledge of Allegiance\n\nMayor Pro Tem Roberts called the meeting to order at 5:39 p.m.\n\nRoll Call\nPresent were Councilmembers Robbins, Jinkens, and Horgan. Mayor Pro Tem Roberts was present\nover Zoom.\nMayor Bass was absent.\n\nAlso present were City Clerk Carpenter, Interim City Attorney Rudin, and City Manager Roverud\n\nClosed Session Report\nClosed Session Meeting of September 22, 2026\n1. Conference with Labor Negotiator - Government Code section 54957.6(a) Designated\n   representatives:\n   Patrick Clark, Chief Labor Negotiator\n   Hilary Roverud, City Manager\n   Dan Bardzell, Assistant City Attorney\n   Olga Tikhomirova, Director of Finance\n   Ember Buckman, Human Resources Manager\n\n  Employee Organizations:\n  Stationary Engineers Local 39 (General and Public Works)\n  Stationary Engineers Local 39 (Administrative & Confidential Association)\n  Police Employees Association\n  Police Supervisors Committee\n  Fire Fighters’ Association\n  Police Officers’ Association\n  Action: No reportable action.\n"
+  },
+  {
+   "page_number": 2,
+   "text": "Public Communications\nGeneral public comment was heard from the following people:\n1. Angie Reagan- Mayor Bass conduct, City’s response protocol to ADA accommodation requests\n2. Brandon Contreras- Support of live music at The Hangar\n3. John Messina- Too high of decibel levels from The Hangar live music\n4. No name provided- Shuttle service for the Senior Center\n5. Kenney Curtzweiler- Request to be notified if there are any proposed changes to the Children’s\n   Memorial Park\n6. Ed Abodaca- Opposed to any proposed roundabouts in the City limits\nWritten public comment was received from the following people:\n1. Scott Loberg (2)- City response to Mayor Bass incarceration, microplastics in the lake\n2. Koren Pollitt- Support of live music at The Hangar\n3. Nick Speal- Support of live music at The Hangar\nCity Commission Reports\nNone\nConsent Agenda\nAction: Moved/Seconded: Horgan/Jinkens\nYes: Roberts, Robbins, Jinkens, Horgan\nAbsent: Bass\n\n1. City Council Meeting Minutes\n   Action: Passed Motion 2026-125 approving the minutes from the of September 8, 2026, Regular\n   City Council meeting.\n\n2. Fiscal Year 2025-2026 Quarterly Financial Status Report - Quarter Ending June 2026\n   Action: Received and filed.\n\n3. Investment Portfolio Report - June 30, 2026\n   Action: Received and filed.\n4. Agreement for Collection Services with Cedars Business Services, LLC\n   Action: Passed Motion 2026-126 authorizing and directing the Mayor to execute a Professional\n   Services Agreement with Cedars Business Services, LLC (C-261-2026) for Collection Services,\n   with no guaranteed minimum compensation or expenditure by the City, and with compensation\n   limited to 18% of amounts actually collected and retained on referred accounts for standard\n   collection efforts and 34% for litigation or other legal proceedings specifically authorized by the\n   City.\n5. Agreement and Donation from Public Health Institute for the CivicSpark Program for 2026 –\n   2027, 11-month term\n   Action: Passed Motion 2026-127 authorizing and directing the Mayor to execute a Professional\n   Services Agreement with the Public Health Institute (C-262-2026) for $37,500 and an in-kind\n   donation of $25,000 for an 11-month fellowship for the CivicSpark Program.\n\n6. Amendment No. 3 to Agreement with Trella Tahoe, Inc. for Snow Removal Operations\n   Action: Passed Motion 2026-128 authorizing and directing the Mayor to execute Amendment\n   No. 3 to Agreement with Trella Tahoe, Inc.(C-263-2026) for snow removal services at the Airport,\n   Fire Department, Police Department, Fire Rescue Facility, Library, New Recreational Center and\n   sidewalks not maintained by City Park forces, plus on-call service as needed for a term of\n   November 1, 2026 to April 30, 2027 in an amount not to exceed $463,959.00.\n"
+  },
+  {
+   "page_number": 3,
+   "text": "7. Amendment No. 3 to Agreement with Building Services of CA and NV, LLC, for\n   Custodial Services for Bellamy Garage and City Hall/Airport Terminal\n   Action: Passed Motion 2026-129 authorizing and directing the Mayor to execute Amendment No.\n   3 to Agreement with Building Services of CA and NV, LLC (dba Sunwest), for Custodial Services for\n   Bellamy Garage and City Hall/Airport Terminal, (C-264-2026) extending the Agreement for one year\n   for an amount not to exceed $115,820.00, including $5,000.00 contingency.\n\nRegular-Unfinished Business\n8. Waiver of First Reading and Introduction of Ordinance Amending Chapter 4.60 of the South\n   Lake Tahoe City Code (Nuisances Consisting of Abandoned or Substantially Damaged\n   Nondwelling Structures) to Expressly Authorize Daily Citations and Establish a Process for\n   Referral of Uncorrected Nuisance Conditions to the City Attorney for Evaluation of Further\n   Enforcement Action\n   Action: Moved/Seconded: Robbins/Jinkens\n   Yes: Roberts, Robbins, Jinkens, Horgan\n   Absent: Bass\n   Action: Passed Motion 2026-130 to waive first reading, and introduce by title only an Ordinance\n   amending Chapter 4.60 of the South Lake Tahoe City Code (Nuisances Consisting of Abandoned\n   or Substantially Damaged Nondwelling Structures) to expressly authorize daily citations and\n   establish a process for referral of uncorrected nuisance conditions to the City Attorney for\n   evaluation of further enforcement action, and refer second reading and adoption to the October 6,\n   2026 meeting.\n   Public comment was heard from the following people:\n   1.      Mike Phillips\n   2.      Judi Allen\n\n\nRegular-New Business\n9. Consider Approval of Lease Agreement with the Tahoe Basin Senior Citizens Center,\n   Inc. to operate the Senior Center for a three-year term.\n   Action: Moved/Seconded: Jinkens/Horgan\n   Yes: Roberts, Robbins, Jinkens, Horgan\n   Absent: Bass\n   Requested Action / Suggested Motions: Passed Motion 2026-131 authorizing the City to enter\n   into a lease agreement with The Tahoe Basin Senior Citizens Center, Inc. (C-265-2026) to\n   operate the Senior Center for a three-year term and authorize the City Manager to insert an\n   exclusive use date once the City is updated by the County of moving County programming to\n   the Rec Center.\n   Public comment was heard from the following people:\n   1.      Trudith Morgan, Tahoe Basin Senior Citizens Center\n   2.      Gary Maggiore, Tahoe Basin Senior Citizens Center\n   3.      John Messina\n   4.      Melissa Soderston\n   5.      Jeff Miner *written material distributed\n\n10. Appointment of a Parks and Recreation Commissioner to Fill an Unexpired Term\n    Action: Moved/Seconded: Horgan/Jinkens\n    Yes: Roberts, Robbins, Jinkens, Horgan\n    Absent: Bass\n    Action: Passed Motion 2026-132 appointing Heather Cade-Bauer to fill the unexpired term on the\n    Parks and Recreation Commission through February 2028.\n\n11. Selection of League of California Cities Annual Conference Voting Delegate and Alternate\n    Action: Moved/Seconded: Horgan/Robbins\n    Yes: Roberts, Robbins, Jinkens, Horgan\n    Absent: Bass\n    Action: Passed Motion 2026-133 selecting David Jinkens as the voting delegate for the League\n    of California Cities Annual Conference General Assembly (Anaheim, CA, September 23-25).\n"
+  },
+  {
+   "page_number": 4,
+   "text": "Agenda Planning Calendar\n12. Agenda Planning Calendar\n    Action: City Manager Roverud noted there will be a Special City Council meeting on October 13\n    on the use of glyphosate within City limits and that the Geothermal Feasibility Study was added\n    to the October 6 meeting.\nUpdates and Announcements (City Attorney, City Clerk, City Manager)\nCity Clerk Carpenter\n1. Proclamation request from Vista Rise Collective recognizing October as Domestic Violence\n    Awareness Month (Council provided consensus)\n\nCity Manager Roverud\n1. Successful Multicultural Festival event\n2. In response to the Governor’s Executive order, the City is preparing for what is anticipated to be a\n    large Winter\n\nCouncilmember Reports and Comments - Assignments to Boards, Committees,\nand Commissions\nCouncilmember Robbins\n1. Attended Tahoe Transportation District Board meeting\n\nCouncilmember Jinkens\n1. Thank you to City staff for responding to the deteriorating house on Harvard Avenue\n2. Attended the Multicultural Festival\n3. Guest speaker at the California Association for Local Economic Development\n4. Raised concern over the City’s ineligibility in participating in the USDA Farmer’s\n   Fund\n\nCouncilmember Horgan\n1. Request for a discussion item or a report for the Winter plan of the boilers at the\n   Recreation Center. City Manager Roverud confirmed this item will be brought\n   forward October 6.\n2. Request for a report on the CSO activity regarding vacation home rentals in\n   residential areas over the Summer. City Manager Roverud stated this report is\n   tentatively scheduled to come forward in January\n\nMayor Pro Tem Roberts\n1. Attended California Tahoe Conservancy meeting\nAdjournment\nMayor Pro Tem Roberts adjourned the meeting at 7:50 p.m.\n\nApproved by:\n\n Cody Bass                                                       Oct 15, 2026\n_____________________\nCody Bass (Oct 15, 2026 14:27:30 PDT)                      Date:___________________\nCody Bass , Mayor\n\n\n________________________\nSusan Carpenter (Oct 7, 2026 10:18:43 PDT)\n\nSusan Carpenter, City Clerk\n"
+  }
+ ]
+}

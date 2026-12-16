@@ -1,0 +1,365 @@
+{
+ "description": "South Lake Tahoe minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page as extracted, except the e-signature audit report page appended after the minutes.",
+ "meeting": {
+  "id": "slt:2507",
+  "agency_id": "slt",
+  "source_id": "2507",
+  "title": "11 17 2026 City Council",
+  "local_date": "2026-11-17",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2507",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2507&doc_id=dcb4a072-f25d-11f1-ae93-005056a84798",
+  "minutes_status": "approved"
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2507&doc_id=dcb4a072-f25d-11f1-ae93-005056a84798",
+ "sha256": "6031350fe59c271de07036e0b98029ad8c5b06610701e8542ed65d73d55d9748",
+ "page_count": 7,
+ "agenda_items": [
+  {
+   "id": "slt:2507:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt:2507:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt:2507:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Closed Session Report",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt:2507:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Proclamation Recognizing the Renovation and Reopening of the Osgood Tollhouse",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt:2507:unnumbered-5",
+   "source_key": "unnumbered-5",
+   "number": "",
+   "title": "Public Communications",
+   "full_title": null,
+   "section": "Public Communications",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt:2507:unnumbered-6",
+   "source_key": "unnumbered-6",
+   "number": "",
+   "title": "City Commission Reports",
+   "full_title": null,
+   "section": "City Commission Reports",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt:2507:unnumbered-7",
+   "source_key": "unnumbered-7",
+   "number": "",
+   "title": "Consent Agenda",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt:2507:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "City Council Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt:2507:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Annual Police Advisory Commission Report",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt:2507:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Annual Planning Commission and Airport Land Use Commission Report to City Council",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt:2507:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Annual Parks & Recreation Commission; Arts, Culture, & Tourism Commission; and, Independent Citizens' Oversight Committee Reports",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "slt:2507:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "Adopt Ordinance Amending Section 4.70.230 of the South Lake Tahoe City Code to ‘Walk your Wheels’ (Second Reading), and Adoption of Resolution Adding Fine to Master Fee Schedule",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "slt:2507:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "Adopt Ordinance Adding Section XI to Chapter 6.10 Land Use Development Standard of the South Lake Tahoe City Code for the designation of Heavenly Village as an Entertainment Zone (Second Reading)",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "slt:2507:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "Adopt Ordinance Increasing City Council Compensation (Second Reading)",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "slt:2507:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Boating Safety and Enforcement Financial Aid Program Application - State FY 27/28",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "slt:2507:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Amendment to Runway 18 NAVAID Facility Professional Service Agreement with Safe Flight",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "slt:2507:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Professional Service Agreement with Lumos & Associates for On-Call Professional Land Surveying Services.",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "slt:2507:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Two year Extension of Reimbursement Agreement with Barton Health for Opioid Use Disorder Services",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "slt:2507:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Lake Tahoe Restoration Act Funding Project Priority List Participation",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "slt:2507:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Agreements with BPR Consulting Group, 4Leaf Inc., TRB and Associates and Urban 37 for Plan Review, Permit Technician and Inspection Services",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "slt:2507:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Establishment of No Overnight Parking in all Municipal Off-Street Parking Lots",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "slt:2507:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "City Code of Ethics Update",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "slt:2507:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "Amendment #1 to Professional Services Agreement with Best Best & Krieger LLP to Provide Interim City Attorney Services",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "slt:2507:18",
+   "source_key": "18",
+   "number": "18",
+   "title": "City Community Benefit and Enhancement Grant Awards and Resolution Allocating an Additional $14,315.49",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "slt:2507:unnumbered-25",
+   "source_key": "unnumbered-25",
+   "number": "",
+   "title": "Regular-New Business",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "slt:2507:19",
+   "source_key": "19",
+   "number": "19",
+   "title": "Review and Extension of City's Reduced Cannabis Business and Professions Tax Rate",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 26,
+   "order": 26
+  },
+  {
+   "id": "slt:2507:20",
+   "source_key": "20",
+   "number": "20",
+   "title": "Update on Use of Plastic Materials Underground",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 27,
+   "order": 27
+  },
+  {
+   "id": "slt:2507:unnumbered-28",
+   "source_key": "unnumbered-28",
+   "number": "",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 28,
+   "order": 28
+  },
+  {
+   "id": "slt:2507:21",
+   "source_key": "21",
+   "number": "21",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 29,
+   "order": 29
+  },
+  {
+   "id": "slt:2507:unnumbered-30",
+   "source_key": "unnumbered-30",
+   "number": "",
+   "title": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "full_title": null,
+   "section": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "item_order": 30,
+   "order": 30
+  },
+  {
+   "id": "slt:2507:unnumbered-31",
+   "source_key": "unnumbered-31",
+   "number": "",
+   "title": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "full_title": null,
+   "section": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "item_order": 31,
+   "order": 31
+  },
+  {
+   "id": "slt:2507:unnumbered-32",
+   "source_key": "unnumbered-32",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": "Adjournment",
+   "item_order": 32,
+   "order": 32
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                  City of South Lake Tahoe\n                                         City Council\n                             Meeting Minutes\n                  Tuesday, November 17, 2026 at 5:30 pm\n  City Hall - Council Chambers - 1901 Lisa Maloff Way, South Lake Tahoe\n   NOTE: The Meeting Minutes represent actions taken during the meeting of the City Council. Complete Council member\n      discussions on Regular Session meeting items can be viewed in archived video recordings on the City’s website at\n   http://www.cityofslt.us Public submittals on items are retained in the administrative record and can be viewed in the City\n                                           Clerk’s repository at http://www.cityofslt.us\n\nLand Acknowledgement\n   Mayor Pro Tem Roberts read the land acknowledgement.\nCall to Order/Pledge of Allegiance\n   Mayor Pro Tem Roberts called the meeting to order at 5:32 p.m., and led the Pledge of\n   Allegiance.\n\nRoll Call\nPresent were Mayor Pro Tem Roberts, and Councilmembers Robbins, Jinkens, and Horgan.\nMayor Bass was absent.\n\nAlso present were Assistant City Clerk Davis, City Clerk Carpenter, Legal Counsel Mollenkopf, and\nCity Manager Roverud.\n\nClosed Session Report- November 6, 2026\n   1. Public Employment Appointment - Government Code section 54957(b) Title: City Attorney\n      Action: No reportable action\n\nClosed Session Report- November 17, 2026\n   1. Conference with Labor Negotiator - Government Code section 54957.6(a)\n      Action: No reportable action\n\nProclamation\n1. Proclamation Recognizing the Renovation and Reopening of the Osgood Tollhouse\n    Action: Issued a Proclamation to the Lake Tahoe Historical Society recognizing the renovation\n    and reopening of the Osgood Tollhouse.\nPublic Communications\nGeneral public comment was heard from the following people:\n   1. Kenny Curtzwiler – Heavenly Village Christmas tree ceremony\n   2. Scott Loberg – Noise levels at the Hangar\n   3. Melissa Soderston –Heavenly Village Christmas tree ceremony\nGeneral written public comment was received from the following people:\n   1. Alan Miller – Glyphosate use by US Forest Services\n"
+  },
+  {
+   "page_number": 2,
+   "text": "     2. Tobi Tyler, Sierra Club Vice Chair – Glyphosate use by Tahoe Regional Planning Agency\n         (TRPA)\n     3. Zachary Aldrich – Support of music at the Hangar\n     4. Toby Schwindt – Support of music at the Hangar\n     5. D’Lisa Crain – Support of music at the Hangar\n     6. Dru Blair – Support of music at the Hangar\n     7. Terry Lilienfield – Support of music at the Hangar\n     8. Amy Grodzienski – Support of music at the Hangar\n     9. Tamsin Edwards – Support of music at the Hangar\n     10. Leslie Schultz – Support of music at the Hangar\n     11. Mike Barra – Support of music at the Hangar\n\nCity Commission Reports\n    1. Stacy Ballard, Arts, Culture, and Tourism Commission – provided verbal report\n    2. Heather Cade-Bauer, Parks and Recreation Commission – provided verbal report\n    3. John Messina, El Dorado County Commission on Aging – provided written report\n    4. Robert Erlich, TRPA Advisory Planning Commission – provided written report\n\nConsent Agenda\nNote: Item 7 was pulled from the Consent Agenda by Councilmember Robbins\nAction: Moved/Seconded: Horgan/Jinkens\nYes: Roberts, Robbins, Jinkens, and Horgan\nNo: Robbins (item 6)\nRecused: Horgan (item 12)\nAbsent: Bass\nAction: Passed the Consent Agenda, excluding item 7\n\n2.    City Council Meeting Minutes\n      Action: Passed Motion 2026-153 approving the minutes of the November 3, 2026, Regular\n      City Council meeting.\n3.    Annual Police Advisory Commission Report\n      Action: Received and Filed\n4.    Annual Planning Commission and Airport Land Use Commission Report to City Council\n      Action: Received and Filed\n5.    Annual Parks & Recreation Commission; Arts, Culture, & Tourism Commission; and,\n      Independent Citizens' Oversight Committee Reports\n      Action: Received and Filed\n6.    Adopt Ordinance Amending Section 4.70.230 of the South Lake Tahoe City Code to ‘Walk\n      your Wheels’ (Second Reading), and Adoption of Resolution Adding Fine to Master Fee\n      Schedule\n      Note: Councilmember Robbins voted no on this item.\n      Action: 1) Passed Ordinance 2026-1211 Amending Section 4.70.230 of the South Lake Tahoe\n      City Code to ‘Walk your Wheels’; and, 2) Passed Resolution 2026-098 adding $100 Fine to the\n      Master Fee Schedule.\n7.    Adopt Ordinance Adding Section XI to Chapter 6.10 Land Use Development Standard of\n      the South Lake Tahoe City Code for the designation of Heavenly Village as an\n      Entertainment Zone (Second Reading)\n      Note: This item was pulled from the consent agenda by Councilmember Robbins.\n      Action: Moved/Seconded: Robbins/Jinkens\n      Yes: Robbins, Jinkens, Horgan\n      Recused: Roberts\n"
+  },
+  {
+   "page_number": 3,
+   "text": "     Absent: Bass\n     Action: Passed Ordinance 2026-1212 adding Article XI to Chapter 6.10 of the South Lake\n     Tahoe City Code, Land Use Development Standards of the South Lake Tahoe City Code for the\n     designation of Heavenly Village as an Entertainment Zone with an amendment to section\n     6.10.55.0 section B replacing the word “plastic” with “non-glass, non-metal”.\n     Public comment was heard from the following people:\n        1. Scott Loberg\n        2. Heather Cade-Bauer\n        3. Dreu Murin, Heavenly Village Events Coordinator\n        4. Melissa Soderston\n        5. John Messina\n     Written public comment was received from the following person:\n        1. Carl Ribaudo\n\n8.   Adopt Ordinance Increasing City Council Compensation (Second Reading)\n     Action: Waived second reading, and passed Ordinance 2026-1213 increasing City Council\n     compensation from $1,394.49 to $1,537.43 (effective January 23, 2027).\n     Public comment was heard from the following person:\n       1. Scott Loberg\n9.   Boating Safety and Enforcement Financial Aid Program Application - State FY 27/28\n     Action: Passed Resolution 2026-099 authorizing the Police Chief to sign the application and\n     agreement for financial aid through the CA Division of Boating and Waterways for 2027/28\n     Police Boat Operations and committing 100 percent of the estimated $69,853.00 from El\n     Dorado County vessel property taxes to the program.\n10. Amendment to Runway 18 NAVAID Facility Professional Service Agreement with Safe Flight\n    Action: Passed Motion 2026-154 authorizing and directing the Mayor to execute Amendment\n    No. 1 to contract extension with Safe Flight Instrument Landing Systems (C-302-2026) for\n    Runway 18 NAVAID Facility maintenance in the amount of $35,000.00 per year, with an\n    optional $5,000 allocation for work deemed necessary by the City, in an amount not to exceed\n    $40,000.00\n\n11. Professional Service Agreement with Lumos & Associates for On-Call Professional Land\n    Surveying Services\n    Action: Passed Motion 2026-155 authorizing and directing the Mayor to execute the\n    Professional Services Agreement with Lumos & Associates (C-303-2026) for on-call\n    professional land surveying services in an amount not to exceed $300,000.\n12. Two-year Extension of Reimbursement Agreement with Barton Health for Opioid Use\n    Disorder Services\n    Action: Passed Motion 2026-156 authorizing and directing the Mayor to execute a two-year\n    extension to the 2023 Reimbursement Agreement with Barton Health (C-304-2026) to provide\n    opioid remediation services using previously budgeted Opioid Settlement Agreement Funds in\n    an amount not to exceed existing fund balance.\n    Public comment was heard from the following person:\n        1. Dr. Elizabeth McNamara, MD – written material distributed\n13. Lake Tahoe Restoration Act Funding Project Priority List Participation\n    Action: Passed Resolution 2026-100 authorizing staff to participate in the Lake Tahoe\n    Restoration Act (LTRA) project prioritization in the water quality and watershed restoration\n    working groups based on City Council approved Capital Improvement Project (CIP) list and\n    strategic priorities.\n"
+  },
+  {
+   "page_number": 4,
+   "text": "     Public comment was heard from the following person:\n        1. Melissa Soderston\n14. Agreements with BPR Consulting Group, 4Leaf Inc., TRB and Associates and Urban 37\n    for Plan Review, Permit Technician and Inspection Services\n    Action: Passed Motion 2026-157 authorizing and directing the mayor to execute Professional\n    Service Agreement with BPR Consulting Group (C-305-2026), 4Leaf Inc. (C-306-2026), TRB and\n    Associates (C-307-2026), and Urban 37 (C-309-2026) for Plan Review Services, Permits\n    Technician Services, and Inspection Services for a cumulative total amount not to exceed\n    $1,000,000 over a three-year term.\n15. Establishment of No Overnight Parking in all Municipal Off-Street Parking Lots\n    Action: Passed Resolution 2026-101 establishing No Parking from 11 pm to 6 am with tow-\n    away authority for all municipal off-street parking lots.\n16. City Code of Ethics Update\n    Action: Passed Resolution 2026-102 amending and restating The City's Code of Ethics\n    and superseding Resolution Nos.1992-49 and 2010-101.\n    Written public comment was received from the following person:\n        1. Alan Miller\n\n17. Amendment #1 to Professional Services Agreement with Best Best & Krieger LLP to Provide\n    Interim City Attorney Services\n    Action: Passed Motion 2026-158 authorizing and directing the Mayor to execute Amendment\n    #1 to the Professional Services Agreement with Best Best Krieger LLP (C-308-2026) for\n    Interim City Attorney Services.\n18. City Community Benefit and Enhancement Grant Awards and Resolution Allocating an\n    Additional $14,315.49\n    Action: Passed Resolution 2026-103 appropriating an additional allocation of $14,315.49 of\n    Cannabis Program Revenue toward the 2026 Community Benefit and Enhancement Grant\n    Program for a total amount of $386,315.49 and approving the grant awards list of projects\n    recommended by the grant application review committee.\n    Public comment was heard from the following people:\n        1. Gary Maggiore, President of Tahoe Basin Senior Citizens Center\n        2. Trudi Morgan, Executive Director of South Lake Tahoe Senior Center\n        3. John Messina\nRegular-New Business\n19. Review and Extension of City's Reduced Cannabis Business and Professions Tax Rate\n     Action: Moved/Seconded: Robbins/Horgan\n     Yes: Roberts, Robbins, Jinkens, and Horgan\n     Absent: Bass\n     Action: Passed Resolution 2026-104 extending the reduced Cannabis Business and\n    Professions Tax rate of 3 Percent of Gross Receipts and Exempting Tax for Medical Cannabis,\n    and modifying section 4 in the resolution to say “shall take effect immediately” and section 5 to\n    remove the expiration date.\n     Public comment was heard from the following people:\n       1. Melissa Soderston\n       2. Scott Loberg\n       3. David Turner, owner of Tahoe Green\n       4. Stacy Ballard\n       5. Angie Reagan\n"
+  },
+  {
+   "page_number": 5,
+   "text": "     Written public comment was received from the following person:\n        1. Martha Schoenfeld\n\n20. Update on Use of Plastic Materials Underground\n     Action: Moved/Seconded: Robbins/Jinkens\n     Yes: Roberts, Robbins, Jinkens, and Horgan\n     Absent: Bass\n    Action: Passed Motion 2026-159 directing staff to establish a policy to provide guidelines for staff to\n    evaluate materials that are used in City operations and projects, to minimize to the extent feasible\n    use of plastics, and to formalize an evaluation process to conduct that analysis. The policy will\n    include guidelines for evaluating when use of plastic materials will be brought to the Planning\n    Commission or City Council. The policy will prohibit geotextiles. Provided direction to staff to\n    maintain informational table regarding the use of plastics.\n     Public comment was heard from the following people:\n        1. Scott Loberg\n        2. Melissa Soderston\n        3. Angie Reagan\n        4. Alan Miller *written comment submitted\nAgenda Planning Calendar\n21. Agenda Planning Calendar\n     1. Request from Trent Pool, General Manager of Heavenly, to come before Council to\n         present on resort’s Winter plans; looking at December 15 meeting\n     2. Request for discussion item how to work with TRPA on their new monopine ordinance\n         (Jinkens/Horgan)\n\nUpdates and Announcements (City Attorney, City Clerk, City Manager)\nCity Manager Roverud\n      1. All letters regarding glyphosate delivered to appropriate entities - City Manager will follow\n         up for response or acknowledgement of receipt\n\nAssistant City Clerk Davis\n      1. Council representative applications are due on November 24, 2026, City Commission\n          applications are due January 4, 2027\n\nCouncilmember Reports and Comments - Assignments to Boards, Committees, and Commissions\nCouncilmember Jinkens\n      1. Attended American Legion Veteran’s Day Event\n\nCouncilmember Horgan\n      1. Attended the Community Play Consortium JPA\n\nAdjournment\nMayor Pro Tem Roberts adjourned the meeting at 9:26 p.m.\n"
+  },
+  {
+   "page_number": 6,
+   "text": "Approved by:\n                                                                               12/04/2026\n___________________________\nKeith Roberts (Dec 4, 2026 16:19:53 PST)                                 Date:___________________\nKeith Roberts, Mayor\n\n\nAttest:\n\n\n_________________________________\nMichelle Davis (Dec 2, 2026 10:35:56 PST)\n\nMichelle Davis, City Clerk\n\n\n\n\nThe presence of electronic signature certifies that the foregoing is a true and correct copy as\napproved by the South Lake Tahoe City Council.\n"
+  }
+ ]
+}

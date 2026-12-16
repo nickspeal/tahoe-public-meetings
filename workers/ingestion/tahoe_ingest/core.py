@@ -898,6 +898,8 @@ def export_public(conn, *, mode="live", forecast_days: int = 0, today: date | No
     headlines = Headlines(conn)  # short headlines for long titles, by agenda text hash (decision 0035; operator overrides applied)
     supporting = Supporting(conn)  # each item's staff report, its summary, and its attachments (IDEA-013, IDEA-016)
     current_previews = preview_store.current_previews(conn)  # one query (IDEA-018 R8)
+    from .votes import public_actions
+    minutes_actions = public_actions(conn)  # what the minutes record under each item, four queries (IDEA-021)
     local_today = today or stamp.astimezone(ZoneInfo(PACIFIC)).date()
     page_text = {(version, p["number"]): p["text"] for version, pages in pages_by_version.items() for p in pages}
     meetings = []
@@ -944,6 +946,8 @@ def export_public(conn, *, mode="live", forecast_days: int = 0, today: date | No
                 items[-1]["staffReport"] = staff_report
             if attachments := supporting.attachments(i["id"]):
                 items[-1]["attachments"] = attachments
+            if recorded := minutes_actions.get(i["id"]):
+                items[-1]["minutesActions"] = recorded  # absent for items whose minutes record nothing (or are unread)
         stored_docs, docs = docs, one_per_url(docs, {c["documentId"] for i in items for c in [*i["citations"], *((i["summary"] or {}).get("citations") or [])]})
         timed = time_certain(docs, items)
         for item in items:

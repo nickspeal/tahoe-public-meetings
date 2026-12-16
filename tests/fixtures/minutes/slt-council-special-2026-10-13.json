@@ -1,0 +1,139 @@
+{
+ "description": "South Lake Tahoe minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page as extracted, except the e-signature audit report page appended after the minutes.",
+ "meeting": {
+  "id": "slt:2351",
+  "agency_id": "slt",
+  "source_id": "2351",
+  "title": "10 13 2026 Special City Council ",
+  "local_date": "2026-10-13",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2351",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2351&doc_id=14aa61c0-dd5f-11f1-9c50-005056a84798",
+  "minutes_status": "approved"
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2351&doc_id=14aa61c0-dd5f-11f1-9c50-005056a84798",
+ "sha256": "55ef7d37b19d89b54f6f6f6f141d68a98800628bbb81b3473305f9dfdece072c",
+ "page_count": 3,
+ "agenda_items": [
+  {
+   "id": "slt:2351:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order / Pledge of Allegiance",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt:2351:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt:2351:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Closed Session",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt:2351:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Public Employment Appointment - Government Code section 54957(b) Title: City Attorney",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt:2351:unnumbered-5",
+   "source_key": "unnumbered-5",
+   "number": "",
+   "title": "Closed Session Report",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt:2351:unnumbered-6",
+   "source_key": "unnumbered-6",
+   "number": "",
+   "title": "Consent",
+   "full_title": null,
+   "section": "Consent",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt:2351:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Medical Insurance Side Letters with Police Officers' Association, Police Employees’ Association, Police Supervisors' Committee, Firefighters’ Association, and Unrepresented Employees",
+   "full_title": null,
+   "section": "Consent",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt:2351:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Resolution in Opposition to The El Dorado County Emergency Preparedness, Healthcare Access, and Wildfire Prevention Initiative (Measure S)",
+   "full_title": null,
+   "section": "Consent",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt:2351:unnumbered-9",
+   "source_key": "unnumbered-9",
+   "number": "",
+   "title": "New Business",
+   "full_title": null,
+   "section": "New Business",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt:2351:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Informational Report Regarding the City’s Regulatory Authority Regarding the use of Glyphosate; Adoption of Resolution Regarding use of Glyphosate",
+   "full_title": null,
+   "section": "New Business",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt:2351:unnumbered-11",
+   "source_key": "unnumbered-11",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": "Adjournment",
+   "item_order": 11,
+   "order": 11
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                  City of South Lake Tahoe\n                                    Special City Council\n                                Meeting Minutes\n                     Tuesday, October 13, 2026 at 10:00 am\n     City Hall - Council Chambers - 1901 Lisa Maloff Way, South Lake Tahoe\n\nNOTE: The Meeting Minutes represent actions taken during the meeting of the City Council. Complete Council member\n   discussions on Regular Session meeting items can be viewed in archived video recordings on the City’s website at\nhttp://www.cityofslt.us Public submittals on items are retained in the administrative record and can be viewed in the City\n                                        Clerk’s repository at http://www.cityofslt.us\n\n\n\nCall to Order / Pledge of Allegiance\nMayor Bass called the meeting to order at 10:03 a.m., and then led the pledge of allegiance.\nRoll Call\nPresent were Mayor Bass, Mayor Pro Tem Roberts, and Councilmembers Robbins, Jinkens, and\nHorgan\n\nAlso present were City Clerk Carpenter, Interim City Attorney Rudin, and City Manager Roverud.\n\nClosed Session\n1. Public Employment Appointment - Government Code section 54957(b) Title: City Attorney\n    Action: No reportable action.\n\nConsent\nAction: Moved/Seconded: Jinkens/Robbins\nYes: Bass, Roberts, Robbins, Jinkens, Horgan\nAction: Passed the Consent Agenda.\n\n2.     Medical Insurance Side Letters with Police Officers' Association, Police\n       Employees’ Association, Police Supervisors' Committee, Firefighters’ Association,\n       and Unrepresented Employees\n       Action: Passed Resolution 2026-088 authorizing and directing the Mayor to execute Side\n       Letters to the Memoranda of Understanding with the Police Officers' Association (C-278-\n       2026), Police Employees' Association (C-279-2026), Police Supervisors' Committee (C-\n       280-2026), and Firefighters' Association (C-281-2026); and approving amendment to 2023-\n       2026 Unrepresented Employees Compensation and Benefit Package.\n3.     Resolution in Opposition to The El Dorado County Emergency Preparedness,\n       Healthcare Access, and Wildfire Prevention Initiative (Measure S)\n       Action: Passed Resolution 2026-089 in Opposition to The El Dorado County\n       Emergency Preparedness, Healthcare Access, and Wildfire Prevention Initiative\n       (Measure S)\n       Public comment was heard from the following people:\n       1. Kara Sather, Marshal Hospital\n       2. Robert Erlich\n       3. Laurel Mary Brent Brumb\n       4. Maia Schneider, El Dorado Ready\n"
+  },
+  {
+   "page_number": 2,
+   "text": "          5. Erick Asbury\n          6. Mindy Danovaro, Executive Director of Philanthropy, Marshal Hospital\n          7. Heather Cade-Bauer\n          8. Martin Entwistle, Chief Executive Officer, Marshal Hospital\n          9. Melissa Soderston\n          10. John Messina\n          11. Bobby Gonzales\n\n    New Business\n    4. Informational Report Regarding the City’s Regulatory Authority Regarding the\n        use of Glyphosate; Adoption of Resolution Regarding use of Glyphosate\n        Action: Moved/Seconded: Robbins/Horgan\n        Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n        Action: Passed Motion 2026-141 directing staff to draft letters to our Federal and Regional\n        representatives, as indicated in discussion, as well as to bring back a Resolution on the\n        regulation and use of glyphosate, including the amendments discussed, on the consent\n        agenda of the next regularly scheduled City Council meeting.\n        Public comment was heard from the following people:\n        1. Reid Reichard *written comment submitted\n        2. Bobby Gonzales\n        3. Chad Hayes *written material distributed\n        4. Alex Gosselin\n        5. Renee Lockland\n        6. Melissa Soderston\n        7. Adrian Shepard\n        8. Alan Miller *written comment submitted\n        9. Tara Thorton, Protect Tahoe *written comment submitted\n        10. Gantt Miller\n        11. Craig Thomas, Sierra Forest Legacy *written comment submitted\n        12. Heather Cade-Bauer\n        13. Bethany Nelms\n        14. JL iPhone 15\n        15. Lauralynn Vineyard\n        16. Zoom User\n        17. Nadia\n        18. Jess Carlson\n        Written public comment was received from the following people:\n        1. Peggy Cooley\n        2. Tobi Tyler, Sierra Club Tahoe Area Group\n    Adjournment\n    Mayor Bass adjourned the meeting at 1:43 p.m.\n\nApproved by:\n\n\n                                                                     11/10/26\n___________________________\nCody Bass (Nov 10, 2026 15:25:47 PST)                           Date:___________________\nCody Bass, Mayor\n\n\nAttest:\n\n\n_________________________________\nSusan Carpenter (Nov 3, 2026 15:16:02 PST)\nSusan Carpenter, City Clerk\n"
+  }
+ ]
+}

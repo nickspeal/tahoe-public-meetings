@@ -457,6 +457,7 @@ class AgendaItems:
       out of agenda order keep their numbers);
     - otherwise, a title that agrees with exactly one numbered agenda item is that item: a heading with no number (the
       maintainer's decision of 2026-12-17), or one printed with a stale or wrong number;
+    - when several agree, the one whose whole title is the printed title, if only one is;
     - otherwise nothing: no agenda item, or several, agree.
     """
 
@@ -481,6 +482,12 @@ class AgendaItems:
         if printed and printed in self.items and title_agrees(self.titles(printed), title):
             return printed, None
         found = self.by_title(title)
+        if len(found) > 1:
+            # "APPROVAL OF AGENDA" shares its one distinctive word with "Items pulled from the consent agenda": an item
+            # whose whole title is the printed one is the item meant, when only one is.
+            from ..participation import loose
+            exact = [n for n in found if any(loose(t) == loose(title or "") for t in self.titles(n))]
+            found = exact if len(exact) == 1 else found
         if len(found) == 1:
             return found[0], (f"item printed as {number} matched to agenda item {found[0]} by its title" if printed
                               else None)

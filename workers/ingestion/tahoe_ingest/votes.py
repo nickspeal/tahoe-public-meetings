@@ -74,7 +74,7 @@ DRAFT_RECHECK_WINDOW_DAYS = 120
 NOTE_PREFIX = "Minutes votes"
 PACKET_NOTE = re.compile(r"(?i)\bagenda packet, page \d+")
 PACKET_URL = re.compile(r"^(?P<url>[^#]+)#page=(?P<page>\d+)$")
-MAX_PACKET_PAGES = 15
+MAX_PACKET_PAGES = 40  # Douglas County transcribes its meetings: a draft runs to 21 pages
 # "adjourned" anywhere, or an ADJOURNMENT heading with its time ("ADJOURNMENT: 3:46 p.m."; South Tahoe PUD prints no
 # "adjourned"). "ADJOURN TO CLOSED SESSION" matches neither.
 ADJOURNED = re.compile(r"(?i)\badjourned\b|^\s*(?:\d{1,2}\.\s*)?ADJOURNMENT\s*:\s*\d", re.M)

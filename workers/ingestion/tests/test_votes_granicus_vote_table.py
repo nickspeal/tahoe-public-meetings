@@ -22,8 +22,7 @@ SHERIFF = "'Dan Coverley' votes but is not on the COMMISSIONERS roll call (liste
 EXPECTED = {
     (NOV5, BOARD): ((5, 7, 35, 27), {}),
     (OCT1, BOARD): ((5, 6, 30, 17), {"item:7": SHERIFF}),
-    (OCT15, BOARD): ((5, 4, 20, 22), {
-        "title:APPROVAL OF AGENDA": "heading 'APPROVAL OF AGENDA' agrees with more than one agenda item (4, 10, 14)",
+    (OCT15, BOARD): ((5, 5, 25, 23), {
         "item:7.1": SHERIFF, "item:7.2": SHERIFF,
         "item:13": "Wesley Rice was present but is not named in the vote table on page 63"}),
     (NOV19, BOARD): ((5, 5, 25, 15), {"item:7": SHERIFF}),
@@ -161,11 +160,13 @@ def test_a_member_who_stepped_out_without_a_note_is_an_exception():
     assert not motions(result, "13") and not any(a["itemNumber"] == "13" for a in result["actions"])
 
 
-def test_an_unnumbered_approval_of_the_agenda_that_agrees_with_several_items_is_logged_not_stored():
+def test_an_unnumbered_approval_of_the_agenda_is_stored_under_the_item_whose_whole_title_it_prints():
+    # "APPROVAL OF AGENDA" also agrees with items 10 ("pulled from the consent agenda") and 14; only item 4 is titled
+    # exactly so, which tells them apart.
     result = check(load(OCT15))
-    exception = next(e for e in result["exceptions"] if e["block"] == "title:APPROVAL OF AGENDA")
-    assert exception["kind"] == "region"
-    assert not motions(result, "4")
+    assert not any(e["block"] == "title:APPROVAL OF AGENDA" for e in result["exceptions"])
+    (motion,) = motions(result, "4")
+    assert motion["mover"]["name"] == "Nathan E Tolbert" and len(motion["votes"]) == 5
 
 
 # ---- the Planning Commission -----------------------------------------------------------------------------------------

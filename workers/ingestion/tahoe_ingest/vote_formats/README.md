@@ -49,7 +49,8 @@ placed before or after the motion. Otherwise the motion keeps its outcome and no
 
 A block that fails is an exception: nothing of it is stored. `tahoe_ingest.votes` sends the roll call, the consent
 agenda, or an item that failed to Claude; an answer is kept only if every quote is verbatim in the block and it passes
-the same checks. A passage outside any agenda item that looks like a vote is logged and never sent. That includes a
+the same checks. A block the format marks `noClaude` (a voter outside the roll call, whom Claude could only drop) is
+logged and never sent. A passage outside any agenda item that looks like a vote is logged and never sent. That includes a
 vote under a heading that matches no single agenda item: a procedural heading such as "Approval of the Agenda" or
 "Approval of Minutes" that the agenda does not list, a title that agrees with several items, or two headings matched to
 one item. Such votes are not stored (the maintainer's decision of 2026-12-17). When the agenda does list the item

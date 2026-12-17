@@ -230,7 +230,8 @@ def check(parsed: dict, agenda: list[dict], *, replacements: dict | None = None,
 
     def exception(index: int, block: dict, reason: str, kind: str | None = None) -> None:
         result["exceptions"].append({"block": block["key"], "kind": kind or block["kind"], "page": block["page"],
-                                     "text": block["text"], "reason": reason, "index": index})
+                                     "text": block["text"], "reason": reason, "index": index,
+                                     "noClaude": bool(block.get("noClaude"))})
 
     for index, block in enumerate(blocks):
         motions = replacements.get(block["key"], block["motions"])

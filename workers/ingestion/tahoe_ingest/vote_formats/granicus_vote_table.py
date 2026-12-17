@@ -41,7 +41,8 @@ roll call: ``granicus-vote-table`` reads the unqualified ``COMMISSIONERS`` list 
 Board's motions in a joint meeting stored for the RTC, or the reverse) is that body's and is left out with a note; so
 is a result without a vote ("PRESENTATION HELD") under an item where this body did not vote. A motion naming anyone on
 neither list is an exception: the Sheriff votes on Liquor Board items but is listed only under ``STAFF PRESENT``, and
-his vote is never dropped or guessed into the Board's roll call.
+his vote is never dropped or guessed into the Board's roll call, and the block is marked ``noClaude`` so it is logged
+and never sent to Claude (whose only way to pass validation would be to drop his vote).
 
 Items: a numbered line ("4.    APPROVAL OF AGENDA", "11.1 For presentation only. …") starts an item only when its
 number is a stored agenda item's and its title agrees with that item's, so the transcript's numbered sentences never
@@ -82,8 +83,8 @@ from . import (
     vote_names,
 )
 
-VERSION = "granicus-vote-table-1"
-RTC_VERSION = "granicus-vote-table-rtc-1"
+VERSION = "granicus-vote-table-2"
+RTC_VERSION = "granicus-vote-table-rtc-2"
 BOARD = "COMMISSIONERS"
 RTC = "REGIONAL TRANSPORTATION COMMISSIONERS"
 
@@ -618,6 +619,7 @@ def parse(pages: list[dict], *, agenda: list[dict], body: str = BOARD) -> dict:
             listed = [n for n in strangers if match_member(n, staff)]
             fail(f"{strangers[0]!r} votes but is not on the {body} roll call"
                  + (" (listed under STAFF PRESENT)" if listed and listed[0] == strangers[0] else ""))
+            block["noClaude"] = True  # Claude could only drop his vote, which would misstate the tally
             continue
         block["voteLike"] = True
         if differs := next((n for n in names if not _same_person(n, ours[match_member(n, ours)]["name"])), None):

@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from tahoe_ingest import vote_check
+from tahoe_ingest import votes as votes_step
 from tahoe_ingest.vote_formats import REGISTRY, check_config, granicus_vote_table
 
 FIXTURES = Path(__file__).resolve().parents[3] / "tests/fixtures/minutes"
@@ -151,6 +152,19 @@ def test_the_sheriff_voting_on_the_liquor_board_is_an_exception_not_a_dropped_vo
     assert exceptions(result) == {"item:7": SHERIFF}
     assert not motions(result, "7") and not any(a["itemNumber"] == "7" for a in result["actions"])
     assert "Dan Coverley" not in {v["name"] for m in result["motions"] for v in m["votes"]}
+
+
+def test_the_sheriffs_vote_is_never_sent_to_claude():
+    # Claude's only way to make the motion validate would be to drop his vote, which would misstate the tally (it did,
+    # once, in production on 2026-12-17).
+    class NoClaude:
+        def __getattr__(self, name):
+            raise AssertionError("a voter outside the roll call is never sent to Claude")
+    data = load(OCT1)
+    parsed = REGISTRY[BOARD].parse(data["pages"], agenda=data["agenda_items"])
+    read = votes_step.read_document(parsed, data["agenda_items"], claude=NoClaude(),
+                               meeting={"id": data["meeting"]["id"], "local_date": None}, body="Board")
+    assert [(e["block"], e["claudeCalled"], e["accepted"]) for e in read["exceptions"]] == [("item:7", False, False)]
 
 
 def test_a_member_who_stepped_out_without_a_note_is_an_exception():

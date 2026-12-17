@@ -310,7 +310,9 @@ def read_document(parsed: dict, agenda: list[dict], *, claude: _Claude | None, m
         for exc in result["exceptions"]:
             logged.setdefault(exc["block"], {**exc, "claudeCalled": False, "model": None, "accepted": False,
                                              "aiReason": None})
-        todo = [e for e in result["exceptions"] if e["kind"] in AI_KINDS and e["block"] not in tried]
+        # A format marks a block Claude cannot fix (``noClaude``): a voter outside the roll call can only be dropped.
+        todo = [e for e in result["exceptions"] if e["kind"] in AI_KINDS and not e.get("noClaude")
+                and e["block"] not in tried]
         if not todo or claude is None:
             break
         exc = todo[0]

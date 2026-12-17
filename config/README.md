@@ -115,7 +115,7 @@ No source then stores a minutes link for its meetings: not a listing, a feed, or
 
 ### Votes from minutes
 
-An entry's optional `votes` block names the format that reads attendance, motions, and each member's vote from its minutes (IDEA-021, phase 1: collected, not yet shown):
+An entry's optional `votes` block names the format that reads attendance, motions, and each member's vote from its minutes (IDEA-021; shown under past agenda items); the formats and the bodies using each are listed in the [vote formats README](../workers/ingestion/tahoe_ingest/vote_formats/README.md):
 
 ```json
 "votes": {"format": "slt-action-minutes"}

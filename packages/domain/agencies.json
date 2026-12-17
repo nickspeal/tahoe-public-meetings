@@ -261,6 +261,9 @@
     "staffReports": {
       "packetName": "APC(?:\\s+Meeting)?"
     },
+    "votes": {
+      "format": "trpa-ayes-nays"
+    },
     "legacy": {
       "sourceFile": "agencies-to-follow.csv",
       "sourceRow": 6,
@@ -303,6 +306,9 @@
     "staffReports": {
       "rule": "trpa-meeting-materials",
       "packetName": "Governing\\s+Board"
+    },
+    "votes": {
+      "format": "trpa-ayes-nays"
     },
     "schedule": {
       "source": "configured",
@@ -366,6 +372,9 @@
     "staffReports": {
       "rule": "douglas-packet"
     },
+    "votes": {
+      "format": "granicus-vote-table"
+    },
     "schedule": {
       "source": "learned",
       "rules": [
@@ -427,6 +436,9 @@
       "layouts": [
         "douglas-county-planning"
       ]
+    },
+    "votes": {
+      "format": "granicus-vote-table"
     },
     "schedule": {
       "source": "learned",
@@ -509,6 +521,9 @@
     },
     "staffReports": {
       "rule": "douglas-packet"
+    },
+    "votes": {
+      "format": "granicus-vote-table-rtc"
     },
     "legacy": {
       "sourceFile": "agencies-to-follow.csv",
@@ -1144,6 +1159,9 @@
     "staffReports": {
       "rule": "civicclerk-packet"
     },
+    "votes": {
+      "format": "ivgid-yeas-nays"
+    },
     "legacy": {
       "sourceFile": "agencies-to-follow.csv",
       "sourceRow": 24,
@@ -1657,6 +1675,9 @@
     "staffReports": {
       "rule": "stpud-packet"
     },
+    "votes": {
+      "format": "stpud-slash-votes"
+    },
     "legacy": {
       "sourceFile": "agencies-to-follow.csv",
       "sourceRow": 37,
@@ -2043,6 +2064,9 @@
     "staffReports": {
       "rule": "slt-commission-report",
       "body": "Parks and Recreation Commission"
+    },
+    "votes": {
+      "format": "slt-commission-action-minutes"
     },
     "schedule": {
       "source": "configured",
@@ -2540,6 +2564,9 @@
     "staffReports": {
       "rule": "agenda-item-memo-links"
     },
+    "votes": {
+      "format": "upon-motion-ayes-noes"
+    },
     "schedule": {
       "source": "configured",
       "note": "From the district's board agendas page (checked 2026-11-13): 2026 regular meetings are at 3:00 PM on the fourth Tuesday, except May (third Tuesday), November (first Tuesday), and December (second Tuesday), at Station 51, 222 Fairway Drive, Tahoe City.",
@@ -2634,6 +2661,9 @@
     "staffReports": {
       "published": true,
       "note": "The agenda packet is a 200-page meeting book that opens each item's materials with an agenda item cover sheet; no rule reads it yet."
+    },
+    "votes": {
+      "format": "ayes-noes-lists"
     },
     "schedule": {
       "source": "configured",
@@ -2864,6 +2894,9 @@
     },
     "staffReports": {
       "rule": "item-memo-packet"
+    },
+    "votes": {
+      "format": "ayes-noes-lists"
     },
     "schedule": {
       "source": "configured",

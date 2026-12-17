@@ -10,6 +10,13 @@ a format by name in its registry entry, never the other way around:
 | Format | Module | Used by | Reads |
 | --- | --- | --- | --- |
 | `slt-action-minutes` | `slt_action.py` | `slt`, `slt-planning` | "Roll Call" sentences (also one whose period was left off before "Mayor Bass was present …"), `Moved/Seconded:` and `Yes:`/`No:`/`Abstain:`/`Recused:`/`Absent (Recused):`/`Absent:` lines, consent exceptions such as `No: Robbins (item 6)`, `Action:` results |
+| `slt-commission-action-minutes` | `slt_action.py` | `slt-parks-recreation-commission` | `Present:`/`Absent:` roll-call lines without a period, `Vote: Yes:` lines, no result line (the outcome is inferred), an item added to the minutes that renumbers the rest (matched by title) |
+| `ayes-noes-lists` | `ayes_noes.py` | `tdpud`, `tfhd` | `Directors Present:`/`Absent:` or `Board in Attendance:` roll calls, `ACTION: Motion made by … seconded by …` or `MOTION by …, SECOND by …`, `AYES`/`NOES`/`ABSTAIN`/`ABSENT` lists or one line per member (`Director Brown – AYE`), recusal notes naming items |
+| `upon-motion-ayes-noes` | `ayes_noes.py` | `north-tahoe-fire` | a roll call naming only those present (an `Absent:` vote list names the absent), late arrivals left unplaced, "The vote was four in favor" checked against the `Ayes` names |
+| `granicus-vote-table`, `granicus-vote-table-rtc` | `granicus_vote_table.py` | `douglas-commissioners`, `douglas-planning`; `douglas-transportation` | transcribed minutes with `MOTION TO`/`RESULT`/`MOVER`/`SECONDER`/`AYES`/`NAYES`/`ABSTAIN` tables (`RESULT` decides the outcome); the `-rtc` variant takes the "REGIONAL TRANSPORTATION COMMISSIONERS PRESENT" list as the roll call and leaves out the Board's motions at a joint meeting; a voter outside the roll call (the Sheriff on the Liquor Board) is an exception |
+| `trpa-ayes-nays` | `trpa.py` | `trpa-governing`, `trpa-advisory` | `Members present:`/`Members absent:` with alternates `(for Mr. X)` and unplaced arrivals, motion and seconder sentences, `Ayes`/`Nays`/`Abstentions`/`Absent` lists, voice votes as actions without votes, the TMPO consent calendar apart from TRPA's |
+| `ivgid-yeas-nays` | `ivgid.py` | `ivgid` | roll-call sentences (late arrivals placed by their item note), `Moved By`/`Seconded By` blocks with `YEAS`/`NAYS`/`ABSTAIN` lists and counts, consent motions naming their items, renumbered items ("Formerly H.3"); stops at `ADJOURNMENT` (written comment is appended) |
+| `stpud-slash-votes` | `stpud.py` | `stpud` | `ROLL CALL: Board of Directors:` and `Absent:` lines, `Moved X/Second Y/<Name> Yes/…` chains (no result line), consent items pulled to another item; reads drafts in later packets, since the approved copies are scans |
 
 ## How a format works
 
@@ -73,8 +80,8 @@ reason so it is not downloaded again (`keptDraft` in the scan's report and in th
 1. Find the failures: `python3 scripts/project.py worker vote-exceptions` lists open exceptions by format and reason,
    with the passage, whether Claude was called, and whether its answer was accepted. Accepted answers show what the
    parser should learn.
-2. Change the module and add a fixture under `tests/fixtures/minutes/` (page text from the project's own PDF extraction;
-   leave out signature audit pages and the names of members of the public) with a test in `tests/test_votes.py`.
+2. Change the module and add a fixture under `tests/fixtures/minutes/` (page text from the project's own PDF extraction,
+   as published: leave out only e-signature audit pages and pages appended after the minutes) with tests in the format's own `tests/test_votes_<module>.py`.
 3. Bump the module's `VERSION`. The next run reads minutes that left exceptions again from their stored text, with no
    download; `read-votes --force` reads every stored document again.
 

@@ -314,11 +314,12 @@ def test_member_keys_and_name_resolution():
 
 # ---- registry -----------------------------------------------------------------------------------------------------------
 
-def test_registry_names_the_format_for_both_south_lake_tahoe_bodies():
-    formats = agency_formats()
-    assert {aid: f.format for aid, f in formats.items()} == {"slt": "slt-action-minutes",
-                                                             "slt-planning": "slt-action-minutes"}
-    assert "slt-action-minutes" in REGISTRY
+def test_registry_names_a_registered_format_for_each_body_with_votes():
+    formats = {aid: f.format for aid, f in agency_formats().items()}
+    assert formats["slt"] == formats["slt-planning"] == "slt-action-minutes"
+    assert formats["slt-parks-recreation-commission"] == "slt-commission-action-minutes"
+    assert set(formats.values()) <= set(REGISTRY)
+    assert "ttsa" not in formats  # its agenda repeats item numbers per section, which matching cannot tell apart yet
 
 
 def test_registry_rejects_unknown_formats_and_keys():

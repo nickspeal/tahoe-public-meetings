@@ -75,7 +75,9 @@ NOTE_PREFIX = "Minutes votes"
 PACKET_NOTE = re.compile(r"(?i)\bagenda packet, page \d+")
 PACKET_URL = re.compile(r"^(?P<url>[^#]+)#page=(?P<page>\d+)$")
 MAX_PACKET_PAGES = 15
-ADJOURNED = re.compile(r"(?i)\badjourned\b")
+# "adjourned" anywhere, or an ADJOURNMENT heading with its time ("ADJOURNMENT: 3:46 p.m."; South Tahoe PUD prints no
+# "adjourned"). "ADJOURN TO CLOSED SESSION" matches neither.
+ADJOURNED = re.compile(r"(?i)\badjourned\b|^\s*(?:\d{1,2}\.\s*)?ADJOURNMENT\s*:\s*\d", re.M)
 AI_KINDS = ("roll-call", "consent", "item")
 MIN_TEXT_LETTERS = 200  # fewer letters than this in a whole minutes document: a scan with no text layer
 

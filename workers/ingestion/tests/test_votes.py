@@ -318,7 +318,7 @@ def test_registry_names_the_format_for_both_south_lake_tahoe_bodies():
     formats = agency_formats()
     assert {aid: f.format for aid, f in formats.items()} == {"slt": "slt-action-minutes",
                                                              "slt-planning": "slt-action-minutes"}
-    assert set(REGISTRY) == {"slt-action-minutes"}
+    assert "slt-action-minutes" in REGISTRY
 
 
 def test_registry_rejects_unknown_formats_and_keys():

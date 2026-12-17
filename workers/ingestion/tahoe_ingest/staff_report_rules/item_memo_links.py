@@ -17,14 +17,15 @@ the "#") followed by at least ``MIN_TITLE_OVERLAP`` of the item title's distinct
 (report side). The memo's "Date:" is when it was written, so it is not checked against
 the meeting. Finance and department reports under a numbered heading (13.1, 14.3) link
 files numbered without the dot ("131-...", "143-...") that print no such SUBJECT line, and
-lettered parts of an item (9.a, 9.b) share their item's memo, so these stay unmapped.
+lettered parts of an item (9.a, 9.b) share their item's memo, so these stay unmapped. A minutes item's one link,
+named for its number and saying minutes, is listed as its attachment for ``draft_minutes``.
 """
 from __future__ import annotations
 
 import re
 import urllib.parse
 
-from ..staff_reports import (MIN_TITLE_OVERLAP, Context, Mapping, Uncertain, linked_reports, norm_number, pdf_agenda,
+from ..staff_reports import (MIN_TITLE_OVERLAP, Attachments, Context, Mapping, Uncertain, linked_reports, norm_number, pdf_agenda,
                              title_overlap)
 
 _FILE = re.compile(r"^(\d{1,2})-[^/]*\.pdf$", re.I)
@@ -45,6 +46,15 @@ def map_item_memo_links(ctx: Context) -> list[Mapping]:
         named = _FILE.match(file_name(link["url"]))
         if named and urllib.parse.urlparse(link["url"]).scheme == "https":
             links.setdefault(named.group(1), set()).add(link["url"])
+
+    for item in ctx.minutes_items():
+        # A minutes item's one link named for its number and saying minutes ("7-CL-Approval-of-MinutesOctober-2026.pdf")
+        # is listed as its attachment for draft_minutes; nothing is downloaded.
+        found = links.get(norm_number(item.number), set())
+        if len(found) == 1 and re.search(r"minutes", file_name(next(iter(found))), re.I):
+            url = next(iter(found))
+            ctx.attachments.append(Attachments(item.id, item.fingerprint, [{"url": url, "name": file_name(url), "label": file_name(url)}],
+                                               {"agendaLink": file_name(url)}))
 
     def verify(item, report):
         first = report["pages"][0]["text"] if report["pages"] else ""

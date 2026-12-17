@@ -99,6 +99,7 @@ still check the report's own heading.
 | --- | --- |
 | `ctx.meeting` | `Meeting(id, agency_id, title, local_date, items, documents, official_url)`. Items have `number`, `title`, `citations` `[{documentId, page, quote}]`. Documents are the current captured versions. For an agency with an `itemScope` block, `items` holds only the items in scope (config README); the rest never reach the rule. |
 | `ctx.numbered()` | Non-procedural items with a unique number. Procedural and repeated-number items are skipped with a reason. Unnumbered items are left out silently. |
+| `ctx.minutes_items()` | Numbered items that present earlier meetings' minutes, as `draft_minutes` reads them. `numbered()` skips them as procedural. A rule that can see the files linked under them appends `Attachments(item.id, item.fingerprint, files, evidence)` to `ctx.attachments` with no download, so `draft_minutes` can link the minutes file; the agenda must tie each file to the item (the row's link, its printed attachment list, or a file named for the item number). |
 | `ctx.by_title(texts, items=None, *, floor=0.8)` | `{item id: key}` from `texts` (`{key: printed link text or heading}`), unique both ways. Unmatched items are skipped. |
 | `ctx.stored_pages(version_id)` | Stored page texts `{page: text}` of a captured document. No download. |
 | `ctx.pages(document, needed=fn)` | Stored pages, or the PDF downloaded once (and its hash checked) when `needed(stored)` is false. |

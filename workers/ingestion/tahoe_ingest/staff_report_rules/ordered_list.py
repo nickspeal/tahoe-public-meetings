@@ -13,7 +13,8 @@ the item number after the ``heading`` label ("EXHIBIT: F-2, 13 Pages"; ``{n}`` s
 the number), shares the item title's words, and its "MEETING DATE: October 27, 2026", when
 printed, is the meeting's. Check registers, financial statements, outside agencies'
 summaries, and draft minutes linked under consent and informational items print an exhibit
-label but no board report header, and stay unmapped.
+label but no board report header, and stay unmapped. A minutes item lists the PDFs its entry links and names for
+the item as its attachments, for ``draft_minutes``.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ import re
 import urllib.parse
 
 from ..html_ordered_list import agenda_rows
-from ..staff_reports import (MIN_TITLE_OVERLAP, Context, Mapping, Regex, Uncertain, linked_reports, norm_number,
+from ..staff_reports import (MIN_TITLE_OVERLAP, Attachments, Context, Mapping, Regex, Uncertain, linked_reports, norm_number,
                              printed_meeting_dates, title_overlap)
 
 DEFAULT_HEADER = r"^\s*BOARD REPORT\s*$"  # a line of the report's first page
@@ -72,6 +73,18 @@ def map_ordered_list(ctx: Context, *, header: Regex = DEFAULT_HEADER, heading: R
         candidates[number] = {pdfs[0]}
         links[item.id] = name
         items.append(item)
+
+    for item in ctx.minutes_items():
+        # Minutes items list the PDFs their own entry links and names for the item ("E-1_2026-09-29_Regular
+        # MeetingMinutes_DRAFT.pdf"), so draft_minutes can link the minutes file; nothing is downloaded.
+        number = norm_number(item.number)
+        row = by_number.get(number)
+        if row is None or title_overlap(item.title, row["title"]) < SAME_TITLE or title_overlap(row["title"], item.title) < SAME_TITLE:
+            continue
+        files = [{"url": u, "name": _file_name(u), "label": _file_name(u)} for u in row["links"]
+                 if urllib.parse.urlparse(u).path.lower().endswith(".pdf") and re.match(rf"{re.escape(number)}(?!\d)", _file_name(u).upper())]
+        if files:
+            ctx.attachments.append(Attachments(item.id, item.fingerprint, files, {"agendaLinks": [f["name"] for f in files]}))
 
     def verify(item, report):
         first = report["pages"][0]["text"] if report["pages"] else ""

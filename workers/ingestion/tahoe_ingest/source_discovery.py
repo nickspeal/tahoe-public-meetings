@@ -528,10 +528,23 @@ def page_links(agency, body, day, markup, base):
 
     Returns links for the page's own date, and records-only entries for minutes of
     earlier meetings ("Draft September 23, 2026 Governing Board Minutes" on the
-    October page). Labels must name the body and a date; minutes must say final or draft.
+    October page). Labels must name the body and a date; minutes must say final or draft. A link labelled only
+    "Minutes" is read from its file name instead, for an earlier meeting only.
     """
     own,earlier={},[]
+    words=re.findall(r'[A-Za-z]+',body.pattern)
+    initials=''.join(w[0] for w in words).upper() if re.fullmatch(r'[A-Za-z ]+',body.pattern) and len(words)>1 else None
     for target,label in anchors(markup,base):
+        if re.fullmatch(r'\s*minutes\s*',label,re.I):
+            # A bare "Minutes" link (the May 13 APC page): the file name gives the body, date, and draft or final,
+            # "DRAFT-March-11-2026-APC-Minutes.pdf"; the body's initials count as its name there.
+            name=re.sub(r'[-_+]+',' ',urllib.parse.unquote_plus(urllib.parse.urlparse(target).path.rsplit('/',1)[-1]))
+            name=re.sub(r'\.pdf$','',name,flags=re.I)
+            named=date_in(name)
+            if (body.search(name) or (initials and re.search(rf'\b{initials}\b',name))) and named and named<day \
+                    and re.search(r'\b(?:final|draft)\b',name,re.I):
+                earlier.append(records_entry(agency,named,name,listing_minutes(target,name)))
+            continue
         if not body.search(label):continue
         named=date_in(label)
         if re.search(r'\bminutes\b',label,re.I) and re.match(r'\s*(?:final|draft)\b',label,re.I):

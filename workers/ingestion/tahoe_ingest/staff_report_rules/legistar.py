@@ -47,7 +47,7 @@ from pathlib import Path
 from typing import Literal
 
 from ..http import EndpointSkipped
-from ..staff_reports import (MAX_PAGE_CHARS, MIN_TITLE_OVERLAP, Context, FetchFailed, Item, Mapping, TooLarge, Uncertain,
+from ..staff_reports import (MAX_PAGE_CHARS, MIN_TITLE_OVERLAP, Attachments, Context, FetchFailed, Item, Mapping, TooLarge, Uncertain,
                              clean_text, leading, long_date, norm_number, title_overlap)
 
 API = "https://webapi.legistar.com/v1"
@@ -529,6 +529,33 @@ _REPORTS = {"legislation-text": text_report, "planning-attachment": planning_att
             "staff-report": staff_report_attachment, "agenda-item": agenda_item_report}
 
 
+# --- Minutes items ----------------------------------------------------------------------
+
+def minutes_attachments(ctx: Context, items: list[Item], rows: dict, blocks: dict) -> list[Attachments]:
+    """The files under each minutes item ("Approval of minutes ... of August 25, 2026"), for ``draft_minutes``.
+
+    Two signals, as for reports: the item's Legistar row (its title agreeing with the agenda's) attaches the file,
+    and the agenda's printed "Attachments:" list under the item names it. Nothing is downloaded.
+    """
+    found = []
+    for item in items:
+        number = norm_number(item.number)
+        row, block = rows.get(number), blocks.get(number)
+        if row is None or title_overlap(item.title, row.get("EventItemTitle") or "") < MIN_TITLE_OVERLAP:
+            continue
+        listed = listed_attachments(block)
+        files = [{"url": a["MatterAttachmentHyperlink"], "name": " ".join(a["MatterAttachmentName"].split()),
+                  "label": " ".join(a["MatterAttachmentName"].split())}
+                 for a in row.get("EventItemMatterAttachments") or []
+                 if (a.get("MatterAttachmentName") or "").strip() and (a.get("MatterAttachmentHyperlink") or "").startswith("https://")
+                 and " ".join(a["MatterAttachmentName"].split()) in listed]
+        if files:
+            found.append(Attachments(item.id, item.fingerprint, files,
+                                     {"agendaPage": block["page"], "fileNumber": row.get("EventItemMatterFile"),
+                                      "listedUnderItem": True}))
+    return found
+
+
 # --- Rule ------------------------------------------------------------------------------
 
 def map_legistar(ctx: Context, *, client: str, body: str,
@@ -543,12 +570,14 @@ def map_legistar(ctx: Context, *, client: str, body: str,
             raise Uncertain("the meeting's Legistar agenda PDF was not captured")
         raise Uncertain("the agenda is not a Legistar agenda (meetings before Legistar are not in its API)")
     items = ctx.numbered()
-    if not items or not ctx.meeting.local_date:
+    minutes = ctx.minutes_items()
+    if not (items or minutes) or not ctx.meeting.local_date:
         return []
     blocks = agenda_blocks(ctx, agendas)
     api = _Api(ctx, client)
     event = find_event(api, agendas, ctx, body)
     rows = agenda_rows(api.get(f"Events/{event['EventId']}/EventItems?AgendaNote=1&MinutesNote=1&Attachments=1"))
+    ctx.attachments.extend(minutes_attachments(ctx, minutes, rows, blocks))
     run = _Run(ctx, client, api, blocks)
     check = _REPORTS[report]
     mappings = []

@@ -64,6 +64,31 @@ Depends on `minutes_url` being set, so votes arrive when minutes do: about two w
 ## Acceptance criteria
 Fixtures built from the six sampled documents produce the expected attendance, motions, and votes, including a consent motion with per-item exceptions, a pulled item, an item with two motions, a recusal, and an absent member, with no model call. The roster after those fixtures holds each member once. A fixture with "carried unanimously" yields derived votes for the members present, and none when an unplaced departure is noted. A document with a name outside the roll call, or a tally that does not add up, records an exception; with a stubbed model, a valid answer is stored as `ai` and an invalid one stores nothing and leaves a review note. Re-running stores nothing new and calls no model. The export's query count does not grow with the archive.
 
+## Next steps
+As of 2026-12-17. The branch holds the phase 3 survey, the shared validation changes, and the minutes link fixes; none is deployed.
+
+**1. Deploy what is built** (operator, in order; commands in the [deployment runbook](../operations/deployment.md)):
+1. Merge to `main`, build the image, and move both jobs to it. The first scheduled run applies `init-db` (adds `minutes_motions.outcome_inferred`).
+2. `tahoe-ingest clean-unpublished-minutes`, then with `--apply`: clears the stored minutes links of Tahoe RCD and the State Lands Commission (about 6 meetings).
+3. `tahoe-ingest rescan-minutes-items`, then with `--apply`: marks about 15 later meetings so `staff-reports` lists the files under their minutes items over about three runs; `draft-minutes` then replaces the agenda-item links. A dry run a day later should list only meetings whose rule found no file.
+4. `read-votes --since 2026-01-01 --force` once on the `tahoe-backfill` job: re-reads South Lake Tahoe's stored minutes text (no downloads) so the September 22 consent motion gets its inferred outcome.
+5. Check the run summaries and `tahoe-ingest vote-exceptions`.
+
+**2. Add formats, one publishing style per change, in the [survey's build order](../research/minutes-vote-formats-2026-12-17.md#ranking).** The first three need no new way of fetching minutes:
+1. SLT Parks and Recreation Commission: a variant in `slt_action.py` (bump its `VERSION`; South Lake Tahoe minutes with open exceptions are re-read from stored text).
+2. `ayes-noes-lists`: TDPUD, TTSA, TFHD (draft minutes already in stored packet text), then the Town of Truckee once its Laserfiche page text can be fetched; North Tahoe Fire as a variant if it fits.
+3. `legistar-minutes` (El Dorado Supervisors and Planning), then `granicus-vote-table` (Douglas), `trpa-ayes-nays`, `ivgid-yeas-nays`, `stpud-slash-votes` (drafts from packets).
+4. The rest of the named formats, then the ten derived-only ones. Those needing a new fetch path (Truckee's Laserfiche text, LTUSD's Simbli minutes API, the airport's TAB files once linked) come when their turn does.
+
+**For each format:**
+1. Write the module in `vote_formats/` using the shared helpers (`read_lists`, `match_member`, `AgendaItems`); give item numbers as printed (or none) and let `vote_check` match them.
+2. Add fixtures under `tests/fixtures/minutes/` from two to six real documents (start from the report's excerpts; replace members of the public; leave out signature audit pages) and tests for the hard cases the agency's report names. No model calls in tests.
+3. Add `"votes": {"format": "..."}` to each agency in `packages/domain/agencies.json`.
+4. Deploy, then run `read-votes --since 2026-01-01 --agency <id>` on the `tahoe-backfill` job for the new agencies. It downloads each minutes document once (at most `--max-documents` per run, so a long backlog takes a few runs; each continues where the last stopped) and reads packet drafts from stored text. Running it again repeats nothing: unchanged minutes are skipped, and only minutes with open exceptions are re-read, from stored text, when the parser version changes.
+5. Hand-check stored votes against the PDFs for a few meetings, including every split vote, recusal, and consent exception, as was done for South Lake Tahoe; then review `vote-exceptions` and record the result under Links and updates.
+
+Phase 2's display needs no change per agency: any agency with stored motions shows them under past items.
+
 ## Open questions
 None open. The phase 3 survey's six questions were decided on 2026-12-17 (see the update below).
 
@@ -114,3 +139,9 @@ None open. The phase 3 survey's six questions were decided on 2026-12-17 (see th
   - **Procedural votes (decided).** A vote under an unnumbered procedural heading that the agenda does not list stays logged and unstored, as before; when the agenda lists the item ("Approval of Minutes of the November 4 Meeting") and the title agrees with it alone, the vote is stored under it. Tests cover both.
   - **Approved copies (decided).** An approved copy at a new URL keeps the draft's rows when it has fewer than 200 letters of text, or when the parser alone (before any Claude call) reads fewer motions from it than the draft stored, or cannot read its roll call where the draft's was read. These thresholds are proposed defaults. The draft's rows, page text, and links stay: the export links them to the draft and labels them draft. The scan records the approved copy's URL and hash with the reason (`keptDraft`), the run summary lists it, and the copy is not downloaded again unless the minutes link changes. Proposed: a parser version change does not re-try a copy set aside this way.
   - **Shared helpers (proposed).** `vote_formats.read_lists` reads labelled name lists (wrapped lines, several labels on one line, titles, courtesy titles, remote markers, semicolons, "None"). `match_member` maps printed names to roll-call members: surnames against full names and the reverse, two-word and hyphenated surnames, first-name variants, and a one-letter misspelling of a surname. It never chooses between two members with the same surname unless the first name or initial tells them apart. South Lake Tahoe's parser now reads its vote lines with `read_lists`; every fixture gives the same parse as before, so its version stays `slt-action-minutes-2`.
+- 2026-12-17: the links that open an agenda item instead of the minutes were investigated and fixed on a branch, not yet deployed ([decision 0025 update](../decisions/0025-minutes-and-recording-links.md#update-2026-12-17-minutes-files-attached-to-agenda-items)). Every such link came from the agenda-item fallback in `draft_minutes`, which never read the files attached under the minutes item. Built:
+  - `draft_minutes` links the attached minutes file, chosen by the date its name writes (or as the item's only minutes file when it presents one meeting), with the note "Attached to item … on the … agenda". It ranks with the agenda-item link, so stored fallback links are replaced on the next run. The South Lake Tahoe City Council's December 1 minutes, already listed under the December 15 item, are fixed by this alone.
+  - The Legistar (Washoe), airport, Olympic Valley PSD, TRPA, and North Tahoe Fire staff report rules list the files under minutes items. `tahoe-ingest rescan-minutes-items --apply` marks only the meetings that need a rescan for it; the scheduled step does them within its per-run limit.
+  - The South Lake Tahoe Planning Commission rule reads the clip's HTML agenda when the stored event URL is gone, which reaches the October 15 minutes file.
+  - `votes.minutes_source` returns "not minutes" for any agenda-item link, so the votes step never downloads an agenda page.
+  - Tahoe RCD and the State Lands Commission are marked `"minutes": {"published": false}`: no minutes link is stored for them, and `tahoe-ingest clean-unpublished-minutes --apply` clears the six stored. No State Lands voting-record link is added (the maintainer's call).

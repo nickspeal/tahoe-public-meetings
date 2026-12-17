@@ -12,6 +12,9 @@ Three sources fill `meetings.minutes_url` and `meetings.recording_url`:
    minutes folders matched by the date in the document name.
 3. Draft minutes in a later agenda (`draft_minutes.py`).
 
+An agency whose registry entry says ``"minutes": {"published": false}`` publishes no
+minutes, so no source's minutes link is stored for it (`offered`).
+
 A run that lacks a link never removes one. A link is replaced only by an equal
 or better one: approved minutes, then draft minutes posted on the listing, then
 draft minutes found through a later agenda; and YouTube before any other host.
@@ -145,9 +148,39 @@ def links_of(row: dict) -> dict:
     return {key: row.get(key) for key in FIELDS if row.get(key)}
 
 
+def minutes_unpublished() -> frozenset[str]:
+    """Agency IDs whose registry entry says ``"minutes": {"published": false}``: the body publishes no minutes."""
+    from .catalog import agency_catalog
+    return frozenset(a["id"] for a in agency_catalog() if a.get("minutes", {}).get("published") is False)
+
+
+def offered(agency_id: str | None, links: dict) -> dict:
+    """``links`` without the minutes fields when the agency publishes no minutes (what an agenda item or a later
+    agenda points at is then not its minutes)."""
+    if agency_id not in minutes_unpublished():
+        return links
+    return {key: value for key, value in links.items() if not key.startswith("minutes_")}
+
+
+def clean_unpublished_minutes(conn, *, dry_run: bool = True) -> dict:
+    """Clear the minutes link of every meeting whose agency publishes no minutes (``offered``), stored before the
+    registry said so. One read, and with ``dry_run`` False one update; running it again changes nothing."""
+    agencies = sorted(minutes_unpublished())
+    rows = conn.execute("""SELECT id,agency_id,minutes_url,minutes_status,minutes_note FROM meetings
+        WHERE agency_id=ANY(%s) AND (minutes_url IS NOT NULL OR minutes_status IS NOT NULL OR minutes_note IS NOT NULL)
+        ORDER BY id""", (agencies,)).fetchall()
+    report = {"dryRun": dry_run, "agencies": agencies, "meetings": [dict(r) for r in rows], "cleared": 0}
+    if rows and not dry_run:
+        conn.execute("""UPDATE meetings SET minutes_url=NULL,minutes_status=NULL,minutes_note=NULL,updated_at=clock_timestamp()
+            WHERE id=ANY(%s)""", ([r["id"] for r in rows],))
+        conn.commit()
+        report["cleared"] = len(rows)
+    return report
+
+
 def apply_links(conn, meeting: dict, new: dict) -> bool:
     """Offer links to one stored meeting (a row with the FIELDS); update it only when something changes."""
-    result = merged(meeting, new)
+    result = merged(meeting, offered(meeting.get("agency_id"), new))
     if all(result[key] == meeting.get(key) for key in FIELDS):
         return False
     conn.execute("""UPDATE meetings SET minutes_url=%s,minutes_status=%s,minutes_note=%s,recording_url=%s,

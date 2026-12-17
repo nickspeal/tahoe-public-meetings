@@ -406,6 +406,18 @@ class Context:
                 chosen.append(item)
         return chosen
 
+    def minutes_items(self) -> list[Item]:
+        """Numbered items that present earlier meetings' minutes ("Approval of Minutes of June 3, 2026"), as
+        ``draft_minutes`` reads them, with a unique number in this meeting. ``numbered`` leaves them out as
+        procedural; a rule lists the files attached to them (``Attachments``) so ``draft_minutes`` can link the
+        minutes file itself. The rule still needs its own signal that a file belongs to the item."""
+        from .draft_minutes import MINUTES_ITEM, SPEAKING_TIME
+        counts: dict[str, int] = {}
+        for item in self.meeting.items:
+            counts[norm_number(item.number)] = counts.get(norm_number(item.number), 0) + 1
+        return [item for item in self.meeting.items if item.number.strip() and counts[norm_number(item.number)] == 1
+                and MINUTES_ITEM.search(item.title) and not SPEAKING_TIME.search(item.title)]
+
     def by_title(self, texts: dict[str, str], items: list[Item] | None = None, *,
                  floor: float = TITLE_MATCH_FLOOR) -> dict[str, str]:
         """``{item id: key}`` pairing items with the one candidate whose printed text names them, for rules with no number.

@@ -27,6 +27,9 @@ AND 6.C"); each of them maps to it.
    reproduce the stored agenda. A page stamped with another number, or a mis-encoded
    text layer, maps nothing.
 
+Minutes items are not reports: each lists the minutes file its agenda row links (else the one meeting-page link
+naming its date) as the item's attachment, so ``draft_minutes`` can link it.
+
 Downloads per meeting: the agenda (for its links), the meeting page, at most
 ``MAX_REPORTS`` report files (first pages only), and the packet only when an item still
 needs it and it is not stored.
@@ -42,6 +45,7 @@ from ..staff_reports import (LEADING_PAGES, Attachments, Context, Document, Fetc
 from .slt import attachment_label
 
 MAX_REPORTS = 15  # report files read per meeting; a meeting has a handful
+MINUTES_LINK_OVERLAP = 0.8  # a meeting-page minutes link's share of the minutes item's title words
 MIN_AGENDA_OVERLAP = 0.9  # word Jaccard of each agenda page against the packet's page; measured 0.97-1.00
 _HOST = re.compile(r"^https://www\.trpa\.gov/", re.I)
 _MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -63,18 +67,23 @@ _ATTACHMENT = re.compile(r"^(?:attachment|exhibit)\b", re.I)
 
 def map_trpa(ctx: Context, *, packet_name: Regex) -> list[Mapping]:
     items = []
+    minutes = {i.id: i for i in ctx.minutes_items()}
     for item in ctx.numbered():
-        if re.search(r"\bminutes$", item.title.strip(), re.I) or re.search(r"minutes", item.section or "", re.I):
+        if item.id in minutes or re.search(r"\bminutes$", item.title.strip(), re.I) or re.search(r"minutes", item.section or "", re.I):
             ctx.skip(item, "minutes, not a staff report")
         else:
             items.append(item)
-    if not items:
+    if not items and not minutes:
         return []
-    agenda = _cited_agenda(ctx, items)
+    agenda = _cited_agenda(ctx, items or list(minutes.values()))
     fetched = ctx.read(agenda.url, links=True)
     if fetched["sha256"] != agenda.sha256:
         raise Uncertain("the agenda PDF changed since it was captured")
     page_links = _merged(ctx.html_links(ctx.meeting.official_url)) if ctx.meeting.official_url else []
+    minutes_files = _minutes_attachments(ctx, list(minutes.values()), fetched, page_links)
+    if not items:
+        ctx.attachments = minutes_files
+        return []
     reasons: dict[str, str] = {}
     chosen = _choose_reports(ctx, items, fetched, page_links, reasons)
     reports = _read_reports(ctx, chosen, reasons)
@@ -99,7 +108,7 @@ def map_trpa(ctx: Context, *, packet_name: Regex) -> list[Mapping]:
         evidence |= {"footer": footer, "pages": f"1-{report['page_count']}", "titleOverlap": round(title_overlap(item.title, first), 2)}
         mappings.append(Mapping(item.id, item.fingerprint, "staff-report", "Staff report", link["url"], 1, report["page_count"],
                                 report["page_count"], report["sha256"], evidence, leading(pages, 1, report["page_count"])))
-    ctx.attachments = attachments
+    ctx.attachments = attachments + minutes_files
     mapped = {m.item_id for m in mappings}
     rest = [i for i in items if i.id not in mapped and not reasons.get(i.id, "").startswith("uncertain:")]
     wanted = {}
@@ -115,6 +124,36 @@ def map_trpa(ctx: Context, *, packet_name: Regex) -> list[Mapping]:
         if item.id not in mapped:
             ctx.skip(item, reasons.get(item.id, "no staff report found").removeprefix("uncertain: "))
     return mappings
+
+
+# --- Minutes items -------------------------------------------------------------------------
+
+def _minutes_attachments(ctx: Context, items: list[Item], fetched: dict, page_links: list[dict]) -> list[Attachments]:
+    """The minutes file each minutes item ("5.A September 23, 2026 Governing Board Minutes") links, for ``draft_minutes``.
+
+    The agenda row's own PDF link (``_row_link``), else the one meeting-page link whose text says minutes and writes a
+    date the item's title writes and shares the title's words (so a committee's minutes of the same day are not
+    taken). Nothing is downloaded.
+    """
+    from ..records import dates_in
+    found = []
+    for item in items:
+        row = _row_link(ctx, item, fetched)
+        if row and _HOST.match(row["url"]):
+            link = {"url": row["url"], "name": row["text"], "label": row["text"]}
+            evidence = {"agendaLink": row["text"], "agendaPage": row["page"]}
+        else:
+            days = set(dates_in(item.title))
+            named = {entry["url"]: entry["text"] for entry in page_links
+                     if _HOST.match(entry["url"]) and re.search(r"\.pdf$", entry["url"], re.I)
+                     and re.search(r"\bminutes\b", entry["text"], re.I) and days & set(dates_in(entry["text"]))
+                     and title_overlap(item.title, entry["text"]) >= MINUTES_LINK_OVERLAP}
+            if not days or len(named) != 1:
+                continue
+            url, text = next(iter(named.items()))
+            link, evidence = {"url": url, "name": text, "label": text}, {"meetingPageLink": text}
+        found.append(Attachments(item.id, item.fingerprint, [link], evidence))
+    return found
 
 
 # --- The item's own report file ----------------------------------------------------------

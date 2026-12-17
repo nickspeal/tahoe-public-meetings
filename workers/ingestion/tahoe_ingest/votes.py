@@ -423,6 +423,9 @@ def minutes_source(row: dict) -> tuple[str, int] | None | bool:
     """``(packet URL, first page)`` for draft minutes inside a stored agenda packet, True for a minutes document of
     its own, False for a link that is not the minutes' own pages (an agenda item)."""
     url = row["minutes_url"] or ""
+    from .draft_minutes import agenda_item_link  # an agenda item, even an HTML page with no "#page=", is not minutes
+    if agenda_item_link(row):
+        return False
     if "#" not in url:
         return True
     m = PACKET_URL.match(url)

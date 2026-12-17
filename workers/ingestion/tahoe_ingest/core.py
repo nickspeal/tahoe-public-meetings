@@ -23,7 +23,7 @@ from .start_times import agenda_start_time
 from .history import HISTORY_SQL, document_history
 from .participation import annotated_join_url, merged as merged_participation
 from .schedules import PACIFIC, forecast_meetings
-from .records import links_of, merged as merged_links
+from .records import links_of, merged as merged_links, offered as offered_links
 from .http import skipped_endpoint
 from .outline import NOT_PLACEHOLDER_SQL, is_placeholder
 
@@ -432,7 +432,7 @@ def _ingest_meeting(conn, row, aid, source_id, meeting_id, mode, captured_at=Non
     if aid in per_record_host_agencies() and not host:
         raise ValueError(f"meetings under {aid} need a host")
     # A capture without a link never removes one; see tahoe_ingest.records for precedence.
-    links = merged_links(dict(old) if old else {}, links_of(row))
+    links = merged_links(dict(old) if old else {}, offered_links(aid, links_of(row)))
     # Warnings are shown to residents as written; review notes (parser outcomes for the operator) are not (decision 0041).
     # Like warnings, a row's review notes replace the stored ones.
     meeting_warnings = list(row.get("warnings", []))

@@ -1,0 +1,306 @@
+{
+ "description": "North Tahoe Fire Protection District approved minutes PDF (ntfire.net), page text from staff_reports.read_pdf(url, columns=False) (public agency document, for tests). agenda_items are the meeting's stored active agenda items.",
+ "text_scope": "Every page as extracted.",
+ "meeting": {
+  "id": "north-tahoe-fire:6a344e158484fe248488cc31",
+  "agency_id": "north-tahoe-fire",
+  "source_id": "6a344e158484fe248488cc31",
+  "title": "North Tahoe Fire Board of Directors Meeting",
+  "local_date": "2026-06-23",
+  "official_url": "https://www.ntfire.net/board-minutes/regular-meeting-10-2024-eh4b6-h6edy-hnfwj-rljjp-eyhxn-h336c-66m9w",
+  "minutes_url": "https://www.ntfire.net/s/10-MinutesJune-2026approved-082526.pdf",
+  "minutes_status": "approved",
+  "minutes_note": null
+ },
+ "url": "https://www.ntfire.net/s/10-MinutesJune-2026approved-082526.pdf",
+ "sha256": "4e2b7125f9d3551acf0224f557585668e9ed723acaf06e2840961f5ce58a0efe",
+ "page_count": 6,
+ "agenda_items": [
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Call to Order/Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Additions to Agenda/Approval of Agenda",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Public Comment",
+   "full_title": null,
+   "section": null,
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Approval of Minutes from the regular Board meeting held May 19, 2026",
+   "full_title": null,
+   "section": null,
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "Correspondence",
+   "full_title": null,
+   "section": null,
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "Preliminary Budget for Fiscal Year 2026/2027",
+   "full_title": null,
+   "section": null,
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "Annual Signature Authorization Verification to Placer County",
+   "full_title": null,
+   "section": null,
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Consider Resolution 10-2026 Authorizing Check Signers to the Plumas Bank Accounts",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Consider Resolution 11-2026 to Approve the Department of Forestry and Fire Protection - (CAL FIRE) Agreement #2CA07775 for Dispatch Services",
+   "full_title": null,
+   "section": null,
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Consider Approving the New Contract for the Prehospital Advanced Life Support Services and Dispatch Services between the County of El Dorado and the District",
+   "full_title": null,
+   "section": null,
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:12.1",
+   "source_key": "12.1",
+   "number": "12.1",
+   "title": "Purchases Journal",
+   "full_title": null,
+   "section": "Finance Reports",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:12.2",
+   "source_key": "12.2",
+   "number": "12.2",
+   "title": "CalCard Report",
+   "full_title": null,
+   "section": "Finance Reports",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:12.3",
+   "source_key": "12.3",
+   "number": "12.3",
+   "title": "Gross Payroll Report",
+   "full_title": null,
+   "section": "Finance Reports",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:12.4",
+   "source_key": "12.4",
+   "number": "12.4",
+   "title": "Account Detail Report",
+   "full_title": null,
+   "section": "Finance Reports",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:13.1",
+   "source_key": "13.1",
+   "number": "13.1",
+   "title": "Fire Chief",
+   "full_title": null,
+   "section": "Staff Reports",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:13.2",
+   "source_key": "13.2",
+   "number": "13.2",
+   "title": "Division Chief - Operations / Training",
+   "full_title": null,
+   "section": "Staff Reports",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:13.3",
+   "source_key": "13.3",
+   "number": "13.3",
+   "title": "Division Chief - Fire Marshal / Forest Fuels / Facilities",
+   "full_title": null,
+   "section": "Staff Reports",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:13.4",
+   "source_key": "13.4",
+   "number": "13.4",
+   "title": "A Shift Battalion Chief - Emergency Medical Services",
+   "full_title": null,
+   "section": "Staff Reports",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:13.5",
+   "source_key": "13.5",
+   "number": "13.5",
+   "title": "B Shift Battalion Chief - Logistics",
+   "full_title": null,
+   "section": "Staff Reports",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:13.6",
+   "source_key": "13.6",
+   "number": "13.6",
+   "title": "C Shift Battalion Chief - Safety",
+   "full_title": null,
+   "section": "Staff Reports",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Next Board Meeting and Other Important Dates",
+   "full_title": null,
+   "section": null,
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Board Comments/Information Items",
+   "full_title": null,
+   "section": null,
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:16.a",
+   "source_key": "16.a",
+   "number": "16.a",
+   "title": "Pursuant to Government Code Section 54956.9(d)(2), conference with Legal Counsel - exposure to litigation, one case",
+   "full_title": null,
+   "section": "Closed Session Items",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "Report from Closed Session",
+   "full_title": null,
+   "section": null,
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "north-tahoe-fire:6a344e158484fe248488cc31:18",
+   "source_key": "18",
+   "number": "18",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": null,
+   "item_order": 26,
+   "order": 26
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                   NORTH TAHOE FIRE PROTECTION DISTRICT\n                       Regular Meeting of the Board of Directors\n                        NTFPD Station 51 Public Safety Center\n                                 222 Fairway Drive\n                                Tahoe City, California\n\n                                              Tuesday\n                                      June 23, 2026 – 3:00 p.m.\n\n\n                                                 MINUTES\n\n1.      Call to Order - The meeting was called to order at 3:00 p.m. by President Baffone.\n\n        Roll Call\n\n              Attending:\n              Board Present\n              Directors Baffone, Doyle, Fielding, Kromydas, and Ragan. A quorum was\n              established.\n\n              Staff Present\n              Legal Counsel Steve Gross\n              Division Chief Alan Whisler (arrived at 3:21 p.m.)\n              Division Chief Brent Armstrong\n              Director of Finance and Administration Kim Eason\n              Battalion Chief Jeremiah Meadows (arrived at 3:34 p.m.)\n              Forest Fuels Manager April Shackelford\n              Administrative Assistant II/Clerk of the Board Melissa Betty\n\n              Public\n              None\n\n2.      Additions to Agenda/Approval of Agenda\n\n        The agenda was approved as presented. There was no public comment.\n\n3.      Pledge of Allegiance – Administrative Assistant II Betty led the pledge of allegiance.\n\n4.      Public Comment – There was no public comment.\n\n5.      Approval of Minutes from the regular Board meeting held May 19, 2026\n\nNo changes were requested from the Board. There was no comment from the public.\n\n\n\n\nNorth Tahoe Fire Protection District – June 23, 2026 Minutes                                 Page 1\n"
+  },
+  {
+   "page_number": 2,
+   "text": "        Upon motion by Director Doyle, seconded by Director Fielding, the Board approved the\n        Minutes from the Regular Board meetings held May 19, 2026. A roll call vote was taken.\n        The vote was five in favor:\n\n        Ayes:             Directors Baffone, Doyle, Fielding, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           None\n\n 6.     Correspondence\n\nDirector of Finance and Administration Eason went over the thank you note from North Lake\nTahoe Fire Protection District.\n\n 7.     Preliminary Budget for Fiscal Year 2026/2027\n\nDirector of Finance and Administration Eason presented this item to the Board. Each year, the\nDistrict must adopt a preliminary budget by June 30 before the start of the new fiscal year on\nJuly 1. A preliminary budget provides the District with the spending authority needed to continue\nthe day-to-day business of the District until the final figures are available. The final budget will\nbe adopted prior to October 1, 2026.\nThis year’s preliminary budget includes a significant number of estimates due to the early\nfinalization date. Placer County did use a 5.3% property tax estimate, which was incorporated\ninto the preliminary budget. Director of Finance and Administration Eason will get the actuals\naround the end of August, beginning of September, and will update the final budget accordingly.\nThe only non-estimated costs in the preliminary budget were CalPERS Unfunded Accrued\nLiability (UAL) and contribution rates, and the 5% MOU salary increase.\nDirector of Finance and Administration Eason noted this year, CalPERS started combining the\nCalPERS actuarial reports to include all safety tiers into one report and all miscellaneous tiers\ninto one report. In the past, there were six reports, and the UALs were broken out by each safety\nand miscellaneous Tier. In prior year budgets, those UALs were included in each Tiers total cost\non the budget spreadsheet. Now there is a separate line item for the combined safety UAL and\nthe combined miscellaneous UAL. Concerns were raised about the accuracy of the CalPERS\ncalculator, particularly for Tier 1 safety, with the estimate appearing much lower than the actuals\ncompared to previous years. Hopefully, CalPERS will get the calculator working correctly, and if\nDirector of Finance and Administration Eason can go back to the old way where the report\nshows each UAL by tier, she will.\n\nThere was a discussion between Board and staff. There was no public comment.\n        Upon motion by Director Ragan, seconded by Director Fielding, the Board adopted the\n        Preliminary Budget for Fiscal Year 2026–2027 in the amount of $26,298,202. A roll call\n        vote was taken. The vote was five in favor:\n\n        Ayes:             Directors Baffone, Doyle, Fielding, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           None\n\n\nNorth Tahoe Fire Protection District – June 23, 2026 Minutes                                  Page 2\n"
+  },
+  {
+   "page_number": 3,
+   "text": " 8.     Annual Signature Authorization Verification to Placer County\n\nDirector of Finance and Administration Eason presented this item to the Board. This is a\nhousekeeping item. Director of Finance and Administration Eason explained that Placer\nCounty requires us to provide this form to them annually, even if there are no changes. There\nwere no changes made from fiscal year 2025-2026 to 2026-2027.\n\nThere was a discussion between Board and staff. There was no public comment.\n\n        Upon motion by Director Kromydas, seconded by Director Doyle, the Board authorized\n        the Fire Chief, Board President, and Director of Finance and Administration to sign the\n        annual signature authorization verification. A roll call vote was taken. The vote was five\n        in favor:\n\n        Ayes:             Directors Baffone, Doyle, Fielding, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           None\n\n 9.      Consider Resolution 10-2026 Authorizing Check Signers with Plumas Bank\n\nDirector of Finance and Administration Eason presented this item to the Board. The North\nTahoe Fire Protection District currently utilizes Plumas Bank as its financial institution in\nconjunction with the Placer County Treasury. In accordance with the District’s Investment\nPolicy, the District maintains both an operating account and a recently established external\ninterest-bearing account at Plumas Bank.\n\nResolutions identifying authorized signers are typically presented to the Board only when\nthere is a change in the individuals authorized to sign checks. In this instance, the District’s\nauthorized signers remain unchanged. However, this resolution is being brought forward to\nupdate the existing authorization to include the District’s new interest-bearing account, which\nwas established following the recent update to the District’s Investment Policy. Approval of\nthe updated resolution will ensure that the District’s banking authorizations accurately reflect\nall current accounts maintained at Plumas Bank.\n\nThere was a discussion between Board and staff. There was no public comment.\n\n        Upon motion by Director Fieldling, seconded by Director Doyle, the Board adopted\n        Resolution 10-2026 designating and authorizing the check signers on the Plumas Bank\n        account. A roll call vote was taken. The vote was five in favor:\n\n        Ayes:             Directors Baffone, Doyle, Fielding, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           None\n\n\n\n\nNorth Tahoe Fire Protection District – June 23, 2026 Minutes                                    Page 3\n"
+  },
+  {
+   "page_number": 4,
+   "text": " 10.    Consider Resolution 11-2026 to Approve the Department of Forestry and Fire\n        Protection - (CAL FIRE) Agreement #2CA07775 for Dispatch Services From July 1,\n        2026 to June 30, 2029\n\nChief Whisler presented this item to the board. The Department of Forestry and Fire Protection -\n(CAL FIRE) provides emergency services and administrative support services. Said Cooperative\nFire Protection Agreement expires on June 30, 2026. It is desired to continue to maintain a\nCooperative Fire Protection Agreement with CAL FIRE as authorized by Government Code\nSection 20811 and Public Resources Code Section 4142 without any interruption of services.\nThe contract is a renewal with no changes to the services provided.\n\nThere was a discussion between Board and staff. There was no public comment.\n\n        Upon motion by Director Ragan, seconded by Director Fielding, the Board adopted\n        Resolution 11-2026 approving the Department of Forestry and Fire Protection - (CAL\n        FIRE) Agreement #2CA07775; and authorized the Fire Chief to sign the Agreement. A\n        roll call vote was taken. The vote was five in favor:\n\n        Ayes:             Directors Baffone, Doyle, Fielding, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           None\n\n 11.    Consider Approving the New Contract for the Prehospital Advanced Life Support\n        Services and Dispatch Services between the County of El Dorado and the District\n        From July 1, 2026 to June 30, 2029\n\nChief Whisler presented this item to the board. Consideration of the new long-standing, multi-\nyear contract to provide emergency medical and dispatch services to the West Shore of Lake\nTahoe in El Dorado County, which has no substantial changes from the previous contract. The\nBoard was handed an updated contract at the meeting, as El Dorado County had made a small\nlast-minute update to the previous contract that was posted. The update was for a language\nchange on Article XI, Section L.\n\nThere was a discussion between Board and staff. There was no public comment.\n\n        Upon motion by Director Ragan, seconded by Director Fielding, the Board approved the\n        new contract for the Prehospital Advanced Life Support Services and Dispatch Services\n        between the County of El Dorado and the District from July 1, 2026 to June 30, 2029;\n        and authorized the Board President to sign the new contract. A roll call vote was taken.\n        The vote was five in favor:\n\n        Ayes:             Directors Baffone, Doyle, Fielding, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           None\n\n 12.    Finance Reports\n\n\nNorth Tahoe Fire Protection District – June 23, 2026 Minutes                               Page 4\n"
+  },
+  {
+   "page_number": 5,
+   "text": "         12.1    Purchase Journal\n         12.2    CalCard Report\n         12.3    Gross Payroll Report\n         12.4    Account Detail Report\n\nDirector of Finance and Administration Eason presented the finance report to the Board. There\nwere some new changes this month to the finance report due to the establishment of the new\nPlumas Bank interest-bearing account at the end of May, resulting in a zero balance and no\ntransfers until the first week of June. The El Dorado County check was received in June, slightly\nlater than expected. The investment policy, which requires quarterly reporting, will now be\nincluded monthly to avoid special agenda additions. All three accounts and their interest rates are\nlisted, with caveats confirming they align with the investment policy. This approach is\npermissible as the statute allows for more frequent reporting than quarterly.\n\nThere was a discussion between Board and staff. There was no public comment.\n\n        Upon motion by Director Baffone, seconded by Director Ragan, the Board approved the\n        finance report dated June 23, 2026, and the supporting items 12.1-12.4, as presented. A\n        roll call vote was taken. The vote was five in favor:\n\n        Ayes:             Directors Baffone, Doyle, Fielding, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           None\n\n 13.    Staff Reports\n        13.1 Fire Chief\n        13.2 Division Chief - Operations / Training\n        13.3 Division Chief - Fire Marshal / Forest Fuels / Facilities\n        13.4 A Shift Battalion Chief - Emergency Medical Services\n        13.5 B Shift Battalion Chief - Logistics\n        13.6 C Shift Battalion Chief - Safety\n\nDuring his staff report, Chief Armstrong discussed the resolution the North Tahoe Fire\nProtection District (NTFPD) Board approved at last month’s board meeting regarding the MOU\nwith Olympic Valley Public Service District (OVPSD) for prevention services performed by\nNTFPD in the OVPSD. He reported due to larger ongoing discussions happening with\nannexation, it was collectively decided by both agencies to pause the MOU. The OVSPD Board\ndid not sign the MOU, and no further action is required from the NTFPD Board.\n\nCorrespondence from Olympic Valley Fire Department’s (OVFD) Chief Chisholm was\nmentioned, expressing his appreciation for the collaboration and partnership that NTFPD is\nwilling to provide. OVFD will handle prevention services internally, with Chief Chisholm to\nrepresent the Fire Marshal capacity. NTFPD’s engagement in discussions about large\ndevelopments in Olympic Valley was highlighted, and it was noted that Chief Chisholm agreed\nto afford NTFPD’s continued participation in these conversations, especially with the prospect of\nannexation.\n\n\n\nNorth Tahoe Fire Protection District – June 23, 2026 Minutes                                 Page 5\n"
+  },
+  {
+   "page_number": 6,
+   "text": "Staff reports were reviewed, and no action was taken. There was a discussion between Board and\nstaff.\n\n 14.    Next Board Meeting and Other Important Dates\n\n        ➢ July 9, 2026 – 85th Anniversary BBQ\n        ➢ July 13, 2026 – candidate filing begins (Doyle, Kromydas, and Ragan)\n        ➢ August 7, 2026 – close of regular candidate filing period (Doyle, Kromydas, and\n          Ragan)\n        ➢ August 12, 2026 – close of extended filing period - incumbents only (Doyle,\n          Kromydas, and Ragan)\n        ➢ August 25, 2026 – regular Board meeting\n        ➢ September 22, 2026 – regular Board meeting\n\nThere was no Board or public comment.\n\n 15.    Board Comments/Information Items\n\nThere were no board comments or information items.\n\nClosed session began at 4:09 p.m.\n\n 16.    CLOSED SESSION\n\n        a. Pursuant to Government Code Section 54956.9(d)(2), conference with Legal Counsel\n           - exposure to litigation, one case\n\nClosed session ended at 4:19 p.m., and the open session was re-opened.\n\n 17.    Report of action taken in closed session\n\nThere was no reportable action taken in closed session.\n\n 18.    Adjournment\n\nThere being no further business to come before the Board, the meeting was adjourned by\nPresident Baffone at 4:20 p.m.\n\n\n\n\nNorth Tahoe Fire Protection District – June 23, 2026 Minutes                             Page 6\n"
+  }
+ ]
+}

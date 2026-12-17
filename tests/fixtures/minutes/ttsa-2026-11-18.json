@@ -1,0 +1,174 @@
+{
+ "description": "Tahoe-Truckee Sanitation Agency draft minutes printed in the next meeting's CivicClerk agenda packet, with a diagonal DRAFT watermark whose letters land in the text, page text as the packet's stored page text keeps it (public agency document, for tests). agenda_items are the meeting's stored active agenda items.",
+ "text_scope": "The packet pages from the first page of the minutes through the page that records the adjournment, as the votes step reads them from the stored packet text.",
+ "meeting": {
+  "id": "ttsa:287",
+  "agency_id": "ttsa",
+  "source_id": "287",
+  "title": "Board of Directors Meeting",
+  "local_date": "2026-11-18",
+  "official_url": "https://ttsa.portal.civicclerk.com/event/287/overview",
+  "minutes_url": "https://ttsa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8754,plainText=false)#page=6",
+  "minutes_status": "draft",
+  "minutes_note": "In the December 16, 2026 agenda packet, page 6"
+ },
+ "url": "https://ttsa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8754,plainText=false)#page=6",
+ "sha256": "ed1a7e9ac9772a195138cf1bdf73499f0704f9a85c8389e85ab01313fd760c3e",
+ "page_count": 3,
+ "agenda_items": [
+  {
+   "id": "ttsa:287:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Review and Adopt Agenda.",
+   "full_title": null,
+   "section": "Review And Adopt Agenda",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "ttsa:287:1@2",
+   "source_key": "1@2",
+   "number": "1",
+   "title": "Professional Achievements: New Employee and Anniversaries.",
+   "full_title": null,
+   "section": "Professional Achievements, Awards, Anniversaries, And Staff Acknowledgments",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "ttsa:287:1@3",
+   "source_key": "1@3",
+   "number": "1",
+   "title": "Review and Approval of the Regular Board Meeting Minutes from the Previous Month.",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "ttsa:287:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Ratification of the Payment of General Fund Warrants.",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "ttsa:287:1@5",
+   "source_key": "1@5",
+   "number": "1",
+   "title": "Review and Approval to Update the Capital Improvement Budget for Fiscal Year 2027 (FY27).",
+   "full_title": null,
+   "section": "Regular Agenda",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "ttsa:287:2@6",
+   "source_key": "2@6",
+   "number": "2",
+   "title": "Call for Nominations for Placer County LAFCo Alternate Special District Representative.",
+   "full_title": null,
+   "section": "Regular Agenda",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "ttsa:287:1@7",
+   "source_key": "1@7",
+   "number": "1",
+   "title": "Operations Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "ttsa:287:2@8",
+   "source_key": "2@8",
+   "number": "2",
+   "title": "Maintenance Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "ttsa:287:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Technical Services Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "ttsa:287:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Administration Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "ttsa:287:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "General Manager's Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "ttsa:287:1@12",
+   "source_key": "1@12",
+   "number": "1",
+   "title": "Closed Session Conference with Legal Counsel for Existing Litigation (GC 54956.9(a) and (d)(1); Aaron Carlsson v. Tahoe -Truckee Sanitation Agency; California Civil Rights Department Case No. 202512- 32427401.",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "ttsa:287:2@13",
+   "source_key": "2@13",
+   "number": "2",
+   "title": "Report from Closed Session.",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "ttsa:287:unnumbered-14",
+   "source_key": "unnumbered-14",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 14,
+   "order": 14
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 6,
+   "text": "TAHOE-TRUCKEE SANITATION AGENCY                                     Board Directors\n                                         Mailing: P.O. Box 669, Truckee, CA 96160                    Scott Wilson - President\n                                                                                                     Albert Clement - Vice President\n                                    Physical: 13720 Butterfield Drive, Truckee, CA 96161             Dan Wilkins\n                                       Phone: (530) 587-2525 • Web: www.ttsa.ca.gov                  Catherine Hansford\n                                                                                                     Joshua Toub\n                                                                                                     General Manager\n                                                                                                     Jason Hays\n\n\n\n\n                                          REGULAR MEETING MINUTES\n                                             NOVEMBER 18, 2026\n\n\nI.     CALL TO ORDER\n       President Wilson called the Regular meeting of the Board of Directors to order at 9:00 AM. Roll Call and Pledge of\n       Allegiance followed.\n\n       Directors Present:         President Wilson\n                                  Director Clement (via teleconference)\n                                  Director Hansford\n\n\n\n\n                                                              T\n                                  Director Toub\n       Directors Absent:          Director Wilkins\n       Staff Present:             Jason Hays, General Manager\n                                  Roshelle Chavez, Executive Assistant/Board Clerk\n                                  Michael Peak, Operations Manager\n                            AF    Scott Fleming, Technical Services Manager\n                                  Luke Swann, IT Supervisor\n                                  Lucas Talbot, IT Specialist\n                                  Michelle Mackey-Adams, Accounting Supervisor\n                                  Dawn Davis, Accounting Analyst-Human Resources\n                                  Ryan Naylor, Accounting Analyst\n                                  Tanner McGinnis, Maintenance Supervisor\n                                  Mark Messerschmidt, Maintenance Mechanic\n                                  Anthony Salinas, Maintenance Mechanic\n                                  Dan Underwood, Operations\n                                  Charlie Newcomb, Engineering\n\n\nII.    PUBLIC COMMENT\n R\n       There was no Public Comment. No action was taken by the Board.\n\nIII.   REVIEW AND ADOPT AGENDA\n\n       1.    Review and Adopt Agenda.\n             MOTION by Director Toub, SECOND by Director Hansford, to approve the agenda as presented;\nD\n\n             unanimously approved.\n\n             The Board approved the motion by the following roll call vote:\n\n             AYES: Director Clement, Director Hansford, Director Toub, and President Wilson\n             NOES: None\n             ABSENT: Director Wilkins\n             ABSTAIN: None\n\n             Motion approved.\n\n\n\n\n                                                                                                                    Page 1 of 3\n                                                                                                            November 18, 2026\n                                                                                                          Board Meeting Minutes\n                                                          Page 6 of 169"
+  },
+  {
+   "page_number": 7,
+   "text": "IV.   PROFESSIONAL ACHIEVEMENTS, AWARDS, ANNIVERSARIES, AND STAFF ACKNOWLEDGMENTS\n      1.   Professional Achievements: New Employee and Anniversaries.\n           Mrs.Dawn Davis presented the monthly Professional Achievements, acknowledging new employee\n           Charlie, Assistant Engineer, and employee anniversaries including Mark Messerschmidt (20 years),\n           Celeste Woods (20 years), and Dan Underwood (5 years). The Board welcomed the new employee and\n           congratulated staff on their service milestones.\n\nV.    CONSENT CALENDAR\n      1.   Review and Approval of the Regular Board Meeting Minutes from the Previous Month.\n      2.   Ratification of the Payment of General Fund Warrants.\n           MOTION by Director Hansford, SECOND by Director Toub, to Motion to Approve the Consent Calendar;\n           unanimously approved.\n           The Board approved the motion by the following roll call vote:\n           AYES: Director Clement, Director Hansford, Director Toub, and President Wilson\n           NOES: None\n           ABSENT: Director Wilkins\n           ABSTAIN: None\n\n\n\n\n                                                           T\n           Motion approved.\n\nVI.   REGULAR AGENDA\n      1.   Review and Approval to Update the Capital Improvement Budget for Fiscal Year 2027 (FY27).\n                         AF\n           Staff presented the quarterly financial plan update and recommended carrying forward $1.7 million of\n           unspent FY26 capital project funding into FY27. Discussion included revenue projections, operating\n           expenses, capital project timing, reserves, and participation in the Finance Committee.\n\n           MOTION by Director Toub, SECOND by Director Hansford, to approve the update to the Capital\n           Improvement Budget for Fiscal Year 2027 (FY27); unanimously approved.\n           The Board approved the motion by the following roll call vote:\n           AYES: Director Clement, Director Hansford, Director Toub, and President Wilson\n           NOES: None\n           ABSENT: Director Wilson\n           ABSTAIN: None\n R\n           Motion approved.\n\n      2.   Call for Nominations for Placer County LAFCo Alternate Special District Representative.\n           The Board reviewed candidate materials and discussed the value of regional representation by Richard\n           Koffler (Tahoe area representative) for the Alternate Special District Representative position.\nD\n\n           MOTION by Director Toub, SECOND by Director Hansford, to Recommend Richard Koffler for\n           Nomination of the Placer County LAFCo Alternate Special District Representative; unanimously .\n           The Board approved the motion by the following roll call vote:\n           AYES: Director Clement, Director Hansford, Director Toub, and President Wilson\n           NOES: None\n           ABSENT: Director Wilkins\n           ABSTAIN: None\n\n           Motion approved.\n\n\n\n\n                                                                                                               Page 2 of 3\n                                                                                                       November 18, 2026\n                                                                                                     Board Meeting Minutes\n\n\n                                                       Page 7 of 169"
+  },
+  {
+   "page_number": 8,
+   "text": "VII.   DEPARTMENT REPORTS\n       Mr. Peak provided an update on the Operations department.\n       Mr. McGinnis provided an update on the Maintenance department.\n       Mr. Fleming provided an update on the Technical Services department.\n       Mrs. Mackey-Adams provided an update on the Administration department.\n       No action was taken by the Board.\n       Mr. Hays provided an update on the status of various ongoing projects, none of which required\n       additional action by the Board.\n\n\nVIII. BOARD OF DIRECTORS COMMENTS\n      Board members discussed cybersecurity reporting and succession planning for information technology\n      functions. Agency Counsel advised that cybersecurity briefings may be conducted in closed session as\n      permitted under the Brown Act.\n       No formal action was taken by the Board.\n       The Board went into Closed Session at 9:45 am.\n\n\n\n\n                                                            T\nIX.    CLOSED SESSION\n       1.   Closed Session Conference with Legal Counsel for Existing Litigation (GC 54956.9(a) and (d)(1);\n            Aaron Carlsson v. Tahoe-Truckee Sanitation Agency; California Civil Rights Department Case No.\n                           AF\n            202512-32427401.\n            The Board returned to Open Session at 9:58 am.\n\n\n       2.   Report from Closed Session.\n            The Board adjourned to Closed Session to discuss existing litigation as listed on the agenda. No reportable\n            action was announced during the open-session portion of the meeting. No formal action was taken by the\n            Board.\n\n\nX.     ADJOURNMENT\n R\n       There being no further business, the meeting was adjourned at 9:58 am. The next Regular Board Meeting is\n       scheduled for December 16, 2026, at 9:00 am.\nD\n\nBy:\n\nJason Hays, General Manager\nDate Approved:\n\n\n\n\n                                                                                                                 Page 3 of 3\n                                                                                                         November 18, 2026\n                                                                                                       Board Meeting Minutes\n\n\n                                                        Page 8 of 169"
+  }
+ ]
+}

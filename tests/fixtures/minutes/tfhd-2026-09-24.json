@@ -1,0 +1,364 @@
+{
+ "description": "Tahoe Forest Hospital District draft minutes printed in the next regular meeting's agenda packet (tfhd.com), page text from pdftotext -layout as the packet's stored page text keeps it (public agency document, for tests). agenda_items are the meeting's stored active agenda items.",
+ "text_scope": "The packet pages from the first page of the minutes through the page that records the adjournment, as the votes step reads them from the stored packet text.",
+ "meeting": {
+  "id": "tfhd:2026-09-24-special",
+  "agency_id": "tfhd",
+  "source_id": "2026-09-24-special",
+  "title": "TFHD Board of Directors Meeting",
+  "local_date": "2026-09-24",
+  "official_url": "https://www.tfhd.com/about/minutes-agendas/",
+  "minutes_url": "https://www.tfhd.com/wp-content/uploads/2026/10/2026-10-22-REGULAR-Meeting-of-the-Board-of-Directions-OPEN-SESSION-Agenda-Packet.pdf#page=56",
+  "minutes_status": "draft",
+  "minutes_note": "In the October 22, 2026 agenda packet, page 56"
+ },
+ "url": "https://www.tfhd.com/wp-content/uploads/2026/10/2026-10-22-REGULAR-Meeting-of-the-Board-of-Directions-OPEN-SESSION-Agenda-Packet.pdf#page=56",
+ "sha256": "8b5a9bd362f90ba394311f122b1e39718dfa83633402d06550b9e9ccdc7d2126",
+ "page_count": 3,
+ "agenda_items": [
+  {
+   "id": "tfhd:2026-09-24-special:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "tfhd:2026-09-24-special:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "ROLL CALL",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "tfhd:2026-09-24-special:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "DELETIONS/CORRECTIONS TO THE POSTED AGENDA",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "tfhd:2026-09-24-special:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "INPUT – AUDIENCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "tfhd:2026-09-24-special:5.1",
+   "source_key": "5.1",
+   "number": "5.1",
+   "title": "Hearing (Health & Safety Code § 32155)",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "tfhd:2026-09-24-special:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "OPEN SESSION – CALL TO ORDER (IMMEDIATELY FOLLOWING CLOSED SESSION)",
+   "full_title": null,
+   "section": null,
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "tfhd:2026-09-24-special:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "REPORT OF ACTIONS TAKEN IN CLOSED SESSION",
+   "full_title": null,
+   "section": null,
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "tfhd:2026-09-24-special:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "DELETIONS/CORRECTIONS TO THE POSTED AGENDA",
+   "full_title": null,
+   "section": null,
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "tfhd:2026-09-24-special:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "INPUT – AUDIENCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "tfhd:2026-09-24-special:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "INPUT FROM EMPLOYEE ASSOCIATIONS",
+   "full_title": null,
+   "section": null,
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.1",
+   "source_key": "11.1",
+   "number": "11.1",
+   "title": "Medical Executive Committee (MEC) Meeting Consent Agenda",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.2",
+   "source_key": "11.2",
+   "number": "11.2",
+   "title": "Outpatient Procedure Consent",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.3",
+   "source_key": "11.3",
+   "number": "11.3",
+   "title": "DED-2 – Admission of Emergency Department Patients",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.4",
+   "source_key": "11.4",
+   "number": "11.4",
+   "title": "DED-11 – Fall Prevention",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.5",
+   "source_key": "11.5",
+   "number": "11.5",
+   "title": "DED-12 – Family Presence During Invasive Procedures",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.6",
+   "source_key": "11.6",
+   "number": "11.6",
+   "title": "DED-13 – Laboratory Results Culture Screening, DED-13",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.7",
+   "source_key": "11.7",
+   "number": "11.7",
+   "title": "DED-19 – Multi-Casualty Incidents",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.8",
+   "source_key": "11.8",
+   "number": "11.8",
+   "title": "DED-1801 – Standardized Procedure – Ordering and Performing Guideline for EKG in",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.9",
+   "source_key": "11.9",
+   "number": "11.9",
+   "title": "DED-1806 – Standardized Procedure for Administration of Acetaminophen/Ibuprofen",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.10",
+   "source_key": "11.10",
+   "number": "11.10",
+   "title": "AIPC-1501 – Transmission Based-Isolation-Precautions",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.11",
+   "source_key": "11.11",
+   "number": "11.11",
+   "title": "AIPC-109 – Rodent Management",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.12",
+   "source_key": "11.12",
+   "number": "11.12",
+   "title": "AIPC-95 – Pest Control",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.13",
+   "source_key": "11.13",
+   "number": "11.13",
+   "title": "AIPC-59 – Infection Control Risk Assessment",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.14",
+   "source_key": "11.14",
+   "number": "11.14",
+   "title": "DED-30 – Sexual Assault Victim",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.15",
+   "source_key": "11.15",
+   "number": "11.15",
+   "title": "DED-229 - Nitrous Oxide Use",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.16",
+   "source_key": "11.16",
+   "number": "11.16",
+   "title": "DED-34 Students: EMT, AEMT, Paramedic Guidelines",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 26,
+   "order": 26
+  },
+  {
+   "id": "tfhd:2026-09-24-special:11.17",
+   "source_key": "11.17",
+   "number": "11.17",
+   "title": "DED-25 – Rabies Series Vaccination – VOTE TO RETIRE",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 27,
+   "order": 27
+  },
+  {
+   "id": "tfhd:2026-09-24-special:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "DISCUSSION OF CONSENT CALENDAR ITEMS PULLED, IF NECESSARY",
+   "full_title": null,
+   "section": null,
+   "item_order": 28,
+   "order": 28
+  },
+  {
+   "id": "tfhd:2026-09-24-special:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "BOARD MEMBERS’ REPORTS / CLOSING REMARKS",
+   "full_title": null,
+   "section": null,
+   "item_order": 29,
+   "order": 29
+  },
+  {
+   "id": "tfhd:2026-09-24-special:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "CLOSED SESSION CONTINUED, IF NECESSARY",
+   "full_title": null,
+   "section": null,
+   "item_order": 30,
+   "order": 30
+  },
+  {
+   "id": "tfhd:2026-09-24-special:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "OPEN SESSION",
+   "full_title": null,
+   "section": null,
+   "item_order": 31,
+   "order": 31
+  },
+  {
+   "id": "tfhd:2026-09-24-special:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "REPORT OF ACTIONS TAKEN IN CLOSED SESSION, IF NECESSARY",
+   "full_title": null,
+   "section": null,
+   "item_order": 32,
+   "order": 32
+  },
+  {
+   "id": "tfhd:2026-09-24-special:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "ADJOURN",
+   "full_title": null,
+   "section": null,
+   "item_order": 33,
+   "order": 33
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 56,
+   "text": "REGULAR MEETING OF THE\n                                                                  BOARD OF DIRECTORS\n                                                                       DRAFT MINUTES\n                                          THURSDAY, SEPTEMBER 24, 2026, AT 4:00 PM\n                          Everline Resort & Spa Lake Tahoe - Granite Chief Event Room,\n                                             400 Resort Road, Olympic Valley, CA 96146\n\n\n1. CALL TO ORDER\nMeeting was called to order at 4:00 p.m.\n\nThe Regular Meeting was held concurrently with the Special Meeting. Both meetings were called\nto order at 4:00 p.m.\n\n2. ROLL CALL\nBoard in Attendance: Mary Brown, Treasurer; Dale Chamblin, Board Member; Alyce Wong,\nSecretary; Dr. Robert Darzynkiewicz, Vice Chair; Michael McGarry, Chair;\n\nStaff in attendance: Anna Roth, President & CEO; Crystal Felix, Chief Financial Officer, Matt Mushet,\nIn-House Counsel (zoom); Janet Van Gelder, Executive Director Quality, Regulation & Oncology\nServices (zoom); Kim McCarl, Chief Strategy Officer; Brian Evans, MD, Chief Medical Officer; Dylan\nCrosby, Interim Chief of Clinics & Facilities; Sarah Jackson, Clerk of the Board;\n\nOther: Sara Lopez, General Counsel;\n\n3. DELETIONS/CORRECTIONS TO THE POSTED AGENDA\nNone.\n\n4. INPUT AUDIENCE\nNone.\n\nOpen Session recessed at 4:04 p.m.\n\n5. CLOSED SESSION\n    5.1. TIMED ITEM – 5:30 PM - Hearing (Health & Safety Code § 32155)\nSubject Matter: Medical Staff Credentials\nDiscussion was held on a privileged item.\n\n6. OPEN SESSION – CALL TO ORDER\nOpen Session reconvened at: 4:32 p.m.\n\n7. REPORT OF ACTIONS TAKEN IN CLOSED SESSION\n-smj-\n\n                                                                                           Page 56 of 216"
+  },
+  {
+   "page_number": 57,
+   "text": "Regular Meeting of the Board of Directors of Tahoe Forest Hospital District\n                             DRAFT September 24, 2026 MINUTES – Continued\n\nGeneral Counsel reported out from Closed Session. Medical Staff Credentials, item 5.1, was\napproved with a vote of 5-0.\n\n8. DELETIONS/CORRECTIONS TO THE POSTED AGENDA\n\n9. INPUT – AUDIENCE\n    This is an opportunity for members of the public to address the Board on items which are not on the agenda. Please\n    state your name for the record. Comments are limited to three minutes. Written comments should be submitted to\n    the Board Clerk 24 hours prior to the meeting to allow for distribution. Under Government Code Section 54954.2 –\n    Brown Act, the Board cannot take action on any item not on the agenda. The Board Chair may choose to acknowledge\n    the comment or, where appropriate, briefly answer a question, refer the matter to staff, or set the item for discussion\n    at a future meeting.\nNone.\n\n10. INPUT FROM EMPLOYEE ASSOCIATIONS\n    This is an opportunity for members of the Employee Associations to address the Board on items which are not on the\n    agenda. Please state your name for the record. Comments are limited to three minutes.\nNone.\n\n11. MEDICAL STAFF EXECUTIVE COMMITTEE\n    11.1. Medical Executive Committee (MEC) Meeting Consent Agenda\n    MEC recommends the following for approval by the Board of Directors:\n       New Form\n    11.2.      Outpatient Procedure Consent\n       Policies with Changes – Summary attached\n    11.3.      DED-2 – Admission of Emergency Department Patients\n    11.4.      DED-11 – Fall Prevention\n    11.5.      DED-12 – Family Presence During Invasive Procedures\n    11.6.      DED-13 – Laboratory Results Culture Screening, DED-13\n    11.7.      DED-19 – Multi-Casualty Incidents\n    11.8.      DED-1801 – Standardized Procedure – Ordering and Performing Guideline for EKG in\n        Emergency Department\n    11.9.      DED-1806 – Standardized Procedure for Administration of\n        Acetaminophen/Ibuprofen for Fever in Pediatric Patients\n    11.10.     AIPC-1501 – Transmission Based-Isolation-Precautions\n    11.11.     AIPC-109 – Rodent Management\n    11.12.     AIPC-95 – Pest Control\n    11.13.     AIPC-59 – Infection Control Risk Assessment\n       Policies with No Changes\n    11.14.     DED-30 – Sexual Assault Victim\n    11.15.     DED-229 - Nitrous Oxide Use\n    11.16.     DED-34 Students: EMT, AEMT, Paramedic Guidelines\n       Policies to Retire\n    11.17.     DED-25 – Rabies Series Vaccination – VOTE TO RETIRE\n\n    Dr. Koch, Chief of Staff, reviewed the MEC consent agenda.\n\n-smj-\n\n\n                                                                                                            Page 57 of 216"
+  },
+  {
+   "page_number": 58,
+   "text": "Regular Meeting of the Board of Directors of Tahoe Forest Hospital District\n                          DRAFT September 24, 2026 MINUTES – Continued\n\n    Discussion was held.\n\n    ACTION: Motion made by Director Darzynkiewicz to approved the Medical Executive\n    Committee Consent Agenda as presented, seconded by Director Brown.\n    AYES: Directors Brown, Chamblin, Darzynkiewicz, Wong, McGarry.\n    Abstention: None\n    NAYS: None\n    Absent: None\n\n12. DISCUSSION OF CONSENT CALENDAR ITEMS PULLED, IF NECESSARY\nn/a\n\n13. BOARD COMMITTEE REPORTS\nDirector Wong reported on the Board Quality Committee held on 09/08/2026 and the TTHAC /\nNavigation Center meeting.\n\nChair McGarry reported on the Board Governance Committee held on 09/16/2026.\n\nDirector Brown reported on the Board Finance Committee held on 09/24/2026 and the FY 2026\naudit process.\n\nDirector Darzynkiewicz provided a report on the Board Community Engagement Committee.\n\n14. BOARD MEMBERS’ REPORTS/CLOSING REMARKS\nDirector Chamblin made a request for a future Board presentation regarding the TFHD’s physicians\nuse of AI and use of AI in charting.\n\n15. CLOSED SESSION CONTINUED\nn/a\n\n16. OPEN SESSION\nn/a\n\n17. REPORT OF ACTIONS TAKEN IN CLOSED SESSION, IF NECESSARY\nn/a\n\n18. ADJOURN\nBoth the Regular and Special meetings were adjourned at 4:56 p.m.\n\n\n\n\n-smj-\n\n\n                                                                                          Page 58 of 216"
+  }
+ ]
+}

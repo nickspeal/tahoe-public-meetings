@@ -1,0 +1,356 @@
+{
+ "description": "Tahoe Forest Hospital District draft minutes printed in the next regular meeting's agenda packet (tfhd.com), page text from pdftotext -layout as the packet's stored page text keeps it (public agency document, for tests). agenda_items are the meeting's stored active agenda items.",
+ "text_scope": "The packet pages from the first page of the minutes through the page that records the adjournment, as the votes step reads them from the stored packet text.",
+ "meeting": {
+  "id": "tfhd:2026-11-19",
+  "agency_id": "tfhd",
+  "source_id": "2026-11-19",
+  "title": "TFHD Board of Directors Meeting",
+  "local_date": "2026-11-19",
+  "official_url": "https://www.tfhd.com/about/minutes-agendas/",
+  "minutes_url": "https://www.tfhd.com/wp-content/uploads/2026/12/2026-12-17-Regular-Meeting-of-the-Board-of-Directors-OPEN-Session-Agenda-Packet-revised.pdf#page=118",
+  "minutes_status": "draft",
+  "minutes_note": "In the December 17, 2026 agenda packet, page 118"
+ },
+ "url": "https://www.tfhd.com/wp-content/uploads/2026/12/2026-12-17-Regular-Meeting-of-the-Board-of-Directors-OPEN-Session-Agenda-Packet-revised.pdf#page=118",
+ "sha256": "0466efebf55d2fc690cb4de18b3c20234d6a47453e4d0a88acceca5c55d8aa4a",
+ "page_count": 6,
+ "agenda_items": [
+  {
+   "id": "tfhd:2026-11-19:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "tfhd:2026-11-19:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "ROLL CALL",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "tfhd:2026-11-19:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "DELETIONS/CORRECTIONS TO THE POSTED AGENDA",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "tfhd:2026-11-19:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "INPUT – AUDIENCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "tfhd:2026-11-19:5.1",
+   "source_key": "5.1",
+   "number": "5.1",
+   "title": "Approval of Closed Session Minutes",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "tfhd:2026-11-19:5.2",
+   "source_key": "5.2",
+   "number": "5.2",
+   "title": "Hearing (Health & Safety Code § 32155)",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "tfhd:2026-11-19:5.3",
+   "source_key": "5.3",
+   "number": "5.3",
+   "title": "Public Employee Performance Evaluation (Government Code § 54957)",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "tfhd:2026-11-19:5.4",
+   "source_key": "5.4",
+   "number": "5.4",
+   "title": "TIMED ITEM – 5:30 PM - Hearing (Health & Safety Code § 32155)",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "tfhd:2026-11-19:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "DINNER BREAK",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "tfhd:2026-11-19:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "(APPROXIMATELY 6 P.M.) OPEN SESSION – CALL TO ORDER",
+   "full_title": null,
+   "section": null,
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "tfhd:2026-11-19:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "REPORT OF ACTIONS TAKEN IN CLOSED SESSION",
+   "full_title": null,
+   "section": null,
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "tfhd:2026-11-19:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "DELETIONS/CORRECTIONS TO THE POSTED AGENDA",
+   "full_title": null,
+   "section": null,
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "tfhd:2026-11-19:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "INPUT – AUDIENCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "tfhd:2026-11-19:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "INPUT FROM EMPLOYEE ASSOCIATIONS",
+   "full_title": null,
+   "section": null,
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "tfhd:2026-11-19:12.1",
+   "source_key": "12.1",
+   "number": "12.1",
+   "title": "Monthly Highlights",
+   "full_title": null,
+   "section": "President & CEO – Monthly Highlights",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "tfhd:2026-11-19:13.1",
+   "source_key": "13.1",
+   "number": "13.1",
+   "title": "Medical Executive Committee (MEC) Meeting Consent Agenda",
+   "full_title": null,
+   "section": "Medical Staff Executive Committee",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "tfhd:2026-11-19:14.1",
+   "source_key": "14.1",
+   "number": "14.1",
+   "title": "Approval of Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "tfhd:2026-11-19:14.2",
+   "source_key": "14.2",
+   "number": "14.2",
+   "title": "Financial Reports",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "tfhd:2026-11-19:14.3",
+   "source_key": "14.3",
+   "number": "14.3",
+   "title": "Executive Board Reports",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "tfhd:2026-11-19:14.4",
+   "source_key": "14.4",
+   "number": "14.4",
+   "title": "Approval of Policies",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "tfhd:2026-11-19:15.1",
+   "source_key": "15.1",
+   "number": "15.1",
+   "title": "TFHS AI Readiness & Governance Education",
+   "full_title": null,
+   "section": "Items For Board Discussion",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "tfhd:2026-11-19:16.1",
+   "source_key": "16.1",
+   "number": "16.1",
+   "title": "FY 2026 Audited Financial Statements",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "tfhd:2026-11-19:16.2",
+   "source_key": "16.2",
+   "number": "16.2",
+   "title": "FY 2026 President & CEO Incentive Compensation",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "tfhd:2026-11-19:16.3",
+   "source_key": "16.3",
+   "number": "16.3",
+   "title": "Placer County LAFCO Special District Representative Selection",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "tfhd:2026-11-19:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "DISCUSSION OF CONSENT CALENDAR ITEMS PULLED, IF NECESSARY",
+   "full_title": null,
+   "section": null,
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "tfhd:2026-11-19:18",
+   "source_key": "18",
+   "number": "18",
+   "title": "BOARD COMMITTEE REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 26,
+   "order": 26
+  },
+  {
+   "id": "tfhd:2026-11-19:19",
+   "source_key": "19",
+   "number": "19",
+   "title": "BOARD MEMBERS’ REPORTS / CLOSING REMARKS",
+   "full_title": null,
+   "section": null,
+   "item_order": 27,
+   "order": 27
+  },
+  {
+   "id": "tfhd:2026-11-19:20",
+   "source_key": "20",
+   "number": "20",
+   "title": "CLOSED SESSION CONTINUED, IF NECESSARY",
+   "full_title": null,
+   "section": null,
+   "item_order": 28,
+   "order": 28
+  },
+  {
+   "id": "tfhd:2026-11-19:21",
+   "source_key": "21",
+   "number": "21",
+   "title": "OPEN SESSION",
+   "full_title": null,
+   "section": null,
+   "item_order": 29,
+   "order": 29
+  },
+  {
+   "id": "tfhd:2026-11-19:22",
+   "source_key": "22",
+   "number": "22",
+   "title": "REPORT OF ACTIONS TAKEN IN CLOSED SESSION, IF NECESSARY",
+   "full_title": null,
+   "section": null,
+   "item_order": 30,
+   "order": 30
+  },
+  {
+   "id": "tfhd:2026-11-19:23",
+   "source_key": "23",
+   "number": "23",
+   "title": "ADJOURN",
+   "full_title": null,
+   "section": null,
+   "item_order": 31,
+   "order": 31
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 118,
+   "text": "REGULAR MEETING OF THE\n                                                                   BOARD OF DIRECTORS\n                                                                        DRAFT MINUTES\n                                                       THURSDAY, NOVEMBER 19, 2026, AT 4:00 PM\n                                             TAHOE FOREST HOSPITAL – ESKRIDGE CONFERENCE ROOM\n                                                            10121 PINE AVENUE, TRUCKEE, CA 96161\n\n1. CALL TO ORDER\nMeeting was called to order at 4:02 p.m.\n\n2. ROLL CALL\nBoard in Attendance: Mary Brown, Treasurer (zoom); Alyce Wong, Secretary; Dr. Robert\nDarzynkiewicz, Vice Chair; Michael McGarry, Chair; Dale Chamblin, Board Member\n\nStaff in attendance: Anna Roth, President & CEO; Crystal Felix, Chief Financial Officer, Kim McCarl,\nChief Strategy Officer; Lisa Foust, Chief Human Resources Officer (zoom); Louis Ward, Chief\nOperating Officer; Sarah Jackson, Clerk of the Board (zoom); Devon Kim, Executive Assistant;\n\nOther: David Ruderman, General Counsel (zoom);\n\n3. DELETIONS/CORRECTIONS TO THE POSTED CLOSED SESSION AGENDA\nNone.\n\n4. INPUT AUDIENCE CLOSED SESSION\nNone.\n\nOpen Session recessed at 4:05 p.m.\n\n5. CLOSED SESSION\n    5.1. Approval of Closed Session Minutes\n        5.1.1. 10/22/2026 Regular Meeting\nDiscussion was held on a privileged item.\n\n    5.2. Hearing (Health & Safety Code § 32155)\n     Subject Matter: Corporate Compliance Report Update\nDiscussion was held on a privileged item.\n\n    5.3. Public Employee Performance Evaluation (Government Code § 54957)\n         Title: President & Chief Executive Officer\nDiscussion was held on a privileged item.\n\n\n-smj-\n\n                                                                                           Page 118 of 232"
+  },
+  {
+   "page_number": 119,
+   "text": "Regular Meeting of the Board of Directors of Tahoe Forest Hospital District\n                          DRAFT November 19, 2026 MINUTES – Continued\n\n    5.5 TIMED ITEM – 5:30 PM - Hearing (Health & Safety Code § 32155)\n    Subject Matter: Medical Staff Credentials\nDiscussion was held on a privileged item.\n\n6. DINNER BREAK\n\n                                    APPROXIMATELY 6:00 P.M.\n\n7. OPEN SESSION – CALL TO ORDER\nOpen Session reconvened at 6:01 p.m.\n\n8. REPORT OF ACTIONS TAKEN IN CLOSED SESSION\nGeneral Counsel reported out from Closed Session. Items 5.1. Closed Session Minutes from\n10/22/2026 was approved with a roll call vote of 5-0. There was no action for Item 5.2 Corporate\nCompliance Report Update. There was no reportable action for item 5.3. Item 5.4 Medical Staff\nCredentials were approved with a roll call vote of 5-0.\n\n9. DELETIONS/CORRECTIONS TO THE POSTED AGENDA\nAgenda Item 15.1. was deferred until a later meeting.\n\n10. INPUT – AUDIENCE\n    This is an opportunity for members of the public to address the Board on items which are not on\n    the agenda. Please state your name for the record. Comments are limited to three minutes.\n    Written comments should be submitted to the Board Clerk 24 hours prior to the meeting to allow\n    for distribution. Under Government Code Section 54954.2 – Brown Act, the Board cannot take\n    action on any item not on the agenda. The Board Chair may choose to acknowledge the comment\n    or, where appropriate, briefly answer a question, refer the matter to staff, or set the item for\n    discussion at a future meeting.\n\nThere were seven email and online public comments submitted ahead of the meeting.\n\nVerbal public comment was received from: Julie Morgan (zoom); Sonia Henry; Randy Hood; Robin Ward;\nDerek Wogsland; Abby Thomas; Setta Montgomery-Ashley; Miroslava Milosevic (zoom).\n\n11. INPUT FROM EMPLOYEE ASSOCIATIONS\n    This is an opportunity for members of the Employee Associations to address the Board on items\n    which are not on the agenda. Please state your name for the record. Comments are limited to\n    three minutes.\nNone.\n\n12. PRESIDENT & CEO – MONTHLY HIGHLIGHTS\n    12.1. Monthly Highlights\nPresident & CEO Anna M. Roth provided an update highlighting Health Within Reach, Community\nGuided, Transformation, key developments, initiatives, and recent activities impacting the District.\n\n-smj-\n\n\n                                                                                          Page 119 of 232"
+  },
+  {
+   "page_number": 120,
+   "text": "Regular Meeting of the Board of Directors of Tahoe Forest Hospital District\n                          DRAFT November 19, 2026 MINUTES – Continued\n\nDiscussion was held.\n\n13. MEDICAL STAFF EXECUTIVE COMMITTEE\n    13.1. Medical Executive Committee (MEC) Meeting Consent Agenda\n    MEC recommends the following for approval by the Board of Directors:\n       New Privileges\n       13.1.1. Maternal Fetal Medicine Privileges\n       13.1.2. Optometrist Privileges\n       Revised Privileges\n       13.1.3. Radiology Privileges\n       13.1.4. Family Medicine Privileges\n       13.1.5. Urgent Care Privileges\n       New Consent\n       13.1.6. Consent to Treat Student-Athlete\n       13.1.7. Athletic Training Services Consent Form\n       13.1.8. Outpatient and Clinical Services: Conditions of Admission\n       New Policies\n       13.1.9. New Policy Summary\n       13.1.10. DEH-26 Quantitative Fit Testing and Checking N-95 Mask\n       13.1.11. ANS-2201 Stroke Alert Standardized Procedure\n       13.1.12. DTMSC-2104 Standardized Procedure – Electronic Medical Record In-Basket\n                 Management by the RN\n       Policies with Major Changes\n       13.1.13. Major Policy Changes Summary\n       13.1.14. ASP-2103 Nurse Refills Standardized Procedures\n       13.1.15. MSGEN-14 CME Commercial Support\n       13.1.16. MSGEN-13 – Reasonable Honoraria\n       Policies with Minor/No Changes\n       13.1.17. No Changes Policy Summary\n       13.1.18. MSGEN-1701 Computerized Physician Order Entry (CPOE) [not attached]\n       13.1.19. MSCP-9 Fellows, Residents, Medical and PA-NP Students [not attached]\n\n    Dr. Koch, Chief of Staff reviewed the MEC consent agenda.\n\n    Discussion was held.\n\n    ACTION: Motion made by Director Wong to approve the Medical Executive Committee\n    Consent Agenda as presented, seconded by Director Darzykiewicz.\n    Roll Call Vote:\n    Director Brown – AYE\n    Director Chamblin – AYE\n    Director Darzynkiewicz – AYE\n    Director Wong – AYE\n    Chair McGarry – AYE\n\n-smj-\n\n\n                                                                                         Page 120 of 232"
+  },
+  {
+   "page_number": 121,
+   "text": "Regular Meeting of the Board of Directors of Tahoe Forest Hospital District\n                          DRAFT November 19, 2026 MINUTES – Continued\n\n14. CONSENT CALENDAR\n    These items are expected to be routine and non-controversial. They will be acted upon by the\n    Board without discussion. Any Board Member, staff member or interested party may request\n    an item to be removed from the Consent Calendar for discussion prior to voting on the Consent\n    Calendar.\n    14.1. Approval of Meeting Minutes\n        14.1.1. 10/13/2026 Joint Meeting\n        14.1.2. 10/22/2026 Regular Meeting\n    14.2. Financial Reports\n        14.2.1. Financial Report – October 2026\n    14.3. Executive Board Reports\n        14.3.1. Executive Board Report – November 2026\n    14.4. Approval of Policies\n        14.4.1. ABD-15, Investment Policy\n\nDiscussion was held.\n\n    ACTION: Motion made by Director Darzynkiewicz to approve the Consent Agenda as\n    presented, seconded by Director Chamblin.\n    Roll Call Vote:\n    Director Brown – AYE\n    Director Chamblin – AYE\n    Director Darzynkiewicz – AYE\n    Director Wong – AYE\n    Chair McGarry – AYE\n\n15. ITEMS FOR BOARD DISCUSSION\n    15.1. TFHS AI Readiness & Governance Education\n    The Board of Directors will receive an educational presentation on the development of the\n    Health System’s AI Readiness and Governance model.\n\nItem was deferred until a later date.\n\n16. ITEMS FOR BOARD ACTION\n    16.1. FY 2026 Audited Financial Statements \n    The Board of Directors will review and consider approval of the Fiscal Year 2026 Audited\n    Financial Statements.\n\nCrystal Felix, CFO; Brian Conner and Justen Gomes of BakerTilly presented the FY 2026 Audited\n   Financial Statements.\n\nDiscussion was held.\n\n-smj-\n\n\n                                                                                         Page 121 of 232"
+  },
+  {
+   "page_number": 122,
+   "text": "Regular Meeting of the Board of Directors of Tahoe Forest Hospital District\n                          DRAFT November 19, 2026 MINUTES – Continued\n\n    ACTION: Motion made by Director Chamblin to approve the Fiscal Year 2025-2026 Audited\n    Financial Statements as presented, seconded by Director Wong.\n    Roll Call Vote:\n    Director Brown – AYE\n    Director Chamblin – AYE\n    Director Darzynkiewicz – AYE\n    Director Wong – AYE\n    Chair McGarry – AYE\n\n    16.2. FY 2026 President & CEO Incentive Compensation\n    The Board of Directors will review and consider approval of the Fiscal Year 2026 President &\n    CEO Incentive Compensation.\n\nLisa Foust, CHRO reviewed the overall achievement calculation and methodology for the FY 2026\nPresident & CEO Incentive Compensation. The Board Executive Compensation Committee\nreviewed its recommendation from the October 07, 2026, Committee Meeting.\n\nExtensive discussion was held.\n\n    ACTION: Motion made by Director Wong to approve the recommendation of the Executive\n    Compensation Committee to pay a Fiscal Year 2026 Incentive bonus to the President & CEO\n    in the amount of $215,409.38, which represents an achievement of 92.5% of the FY 2026\n    incentive goals approved by the TFHD Board of Directors resulting in 27.75 % out of a\n    possible 30% max of her base salary, seconded by Director Chamblin.\n    Roll Call Vote:\n    Director Brown – AYE\n    Director Chamblin – AYE\n    Director Darzynkiewicz – AYE\n    Director Wong – AYE\n    Chair McGarry – AYE\n\n    16.3. Placer County LAFCO Special District Representative Selection\n    The Board of Directors will review and consider selecting a nominated candidate for the\n    Placer County Special District Representation on LAFCO.\nTed Owens, Executive Director reviewed the candidates nominated to fill the vacant alternate\nLAFCO.\nDiscussion was held.\nCandidate Mr. Koffler provided public comment.\n    ACTION: Motion made by Director Darzynkiewicz to vote for Richard Koffler as the Placer\n    County LAFCO Alternative representative, seconded by Director Chamblin.\n\n    Roll Call Vote:\n    Director Brown – AYE\n    Director Chamblin – AYE\n-smj-\n\n\n                                                                                         Page 122 of 232"
+  },
+  {
+   "page_number": 123,
+   "text": "Regular Meeting of the Board of Directors of Tahoe Forest Hospital District\n                         DRAFT November 19, 2026 MINUTES – Continued\n\n    Director Darzynkiewicz – AYE\n    Director Wong – AYE\n    Chair McGarry – AYE\n\n17. DISCUSSION OF CONSENT CALENDAR ITEMS PULLED, IF NECESSARY\nNone.\n\n18. BOARD COMMITTEE REPORTS\nDirector Darzynkiewicz provided a report on the Board Community Engagement Community.\n\nDirector Wong reported on a recent TTHAC meeting.\n\nDirector Chamblin reported on the IVCH Foundation Board Meeting.\n\n19. BOARD MEMBERS’ REPORTS/CLOSING REMARKS\nDirector Brown provided comments and thanks.\n\nChair McGarry provided closing remarks.\n\n20. CLOSED SESSION CONTINUED\n\n21. OPEN SESSION\n\n22. REPORT OF ACTIONS TAKEN IN CLOSED SESSION, IF NECESSARY\n\n23. ADJOURN\nMeeting Adjourned at: 7:44 p.m.\n\n\n\n\n-smj-\n\n\n                                                                                        Page 123 of 232"
+  }
+ ]
+}

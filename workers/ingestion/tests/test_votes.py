@@ -846,3 +846,240 @@ def test_export_check_rejects_inconsistent_minutes_actions():
     assert minutes_action_errors({**good, "motion": {**motion, "votes": [], "counts": dict.fromkeys(motion["counts"], 0)}}, "i")
     count_only = {**motion, "votes": [], "counts": dict.fromkeys(motion["counts"], 0), "printed": {"yes": 4, "no": 1, "abstain": 0}}
     assert minutes_action_errors({**good, "motion": count_only}, "i") == []
+
+
+# ---- shared helpers for new formats (IDEA-021 phase 3) -------------------------------------------------------------------
+
+def test_labelled_lists_read_wrapped_titled_remote_and_inline_names():
+    lines = ["    AYES:      Director Bender, Vice President Randall, Ms. Finn (via Zoom), and Board President",
+             "               Murrell",
+             "    NAYS:      none",
+             "",
+             "    ABSTAIN: None.  ABSENT: Dr. Laliotis (via telephonic)",
+             "    Motion passed."]
+    lists = vote_formats.read_lists(lines)
+    assert lists.error is None and lists.end == 5
+    assert lists.lists == {"yes": ["Bender", "Randall", "Finn", "Murrell"], "no": [], "abstain": [], "absent": ["Laliotis"]}
+    assert [v["vote"] for v in lists.votes] == ["yes"] * 4 + ["absent"]
+    assert lists.quote.splitlines()[0] == "AYES: Director Bender, Vice President Randall, Ms. Finn (via Zoom), and Board President Murrell"
+    # Semicolons, a "Yeas"/"Abstentions" label, a recusal; a line that is not names ends the lists.
+    lists = vote_formats.read_lists(["Yeas: Wilkins; Cox; Toub", "Abstentions: Hansford", "Recused: Clement",
+                                     "The motion carried."])
+    assert lists.lists == {"yes": ["Wilkins", "Cox", "Toub"], "abstain": ["Hansford"], "recused": ["Clement"]}
+    assert lists.end == 3
+    # A line that only holds names continues the list before it; a stop pattern ends the lists anyway.
+    assert vote_formats.read_lists(["Ayes: Polivy, Romack", "Zabriskie"]).lists == {"yes": ["Polivy", "Romack", "Zabriskie"]}
+    assert vote_formats.read_lists(["Ayes: Polivy, Romack", "Zabriskie"], stop=re.compile("Zab")).end == 1
+    assert vote_formats.read_lists(["Motion by Director Cox"]).error == "no labelled list"
+    assert vote_formats.read_lists(["Ayes: Cox, the rest"]).error
+
+
+def test_printed_names_match_roll_call_members_by_surname_or_full_name_without_guessing():
+    def members(*names):
+        return {member_key(n): {"name": n} for n in names}
+    full = members("Maria Ramirez-Thomas", "Jane Smith", "Robert Darzynkiewicz", "Alyce Wong")
+    assert vote_formats.match_member("Ramirez Thomas", full) == "maria ramirezthomas"
+    assert vote_formats.match_member("Ramirez -Thomas", full) == member_key("Maria Ramirez-Thomas")
+    assert vote_formats.match_member("Smith", full) == "jane smith"
+    assert vote_formats.match_member("J. Smith", full) == "jane smith"
+    assert vote_formats.match_member("Darzykiewicz", full) == "robert darzynkiewicz"  # one letter off the surname
+    assert vote_formats.match_member("Wang", full) is None  # under five letters: no misspelling allowed
+    surnames = members("Smith", "Wong", "Ramirez Thomas")
+    assert vote_formats.match_member("Jane Smith", surnames) == "smith"
+    assert vote_formats.match_member("Maria Ramirez-Thomas", surnames) == "ramirez thomas"
+    # Two members with one surname: only the first name or its initial decides, never a guess.
+    twins = members("Jane Smith", "John Smith", "Alyce Wong")
+    assert vote_formats.match_member("Smith", twins) is None
+    assert vote_formats.match_member("J. Smith", twins) is None
+    assert vote_formats.match_member("John Smith", twins) == "john smith"
+    assert vote_formats.match_member("Jane  Smith", twins) == "jane smith"
+    assert vote_formats.match_member("Dave Wong", twins) == "alyce wong"  # a first-name variant of the only Wong
+    assert vote_formats.clean_name("Vice Chair Dr. Lee (via Zoom)") == "Lee"
+
+
+# ---- matching items by title, inferred outcomes, procedural votes (IDEA-021 phase 3) ------------------------------------
+
+SYNTHETIC_AGENDA = [
+    {"id": "x:2", "number": "2", "title": "Approval of Minutes of the November 4 Meeting", "full_title": None,
+     "section": "Consent Calendar", "order": 2},
+    {"id": "x:4", "number": "4", "title": "Adoption of the Fiscal Year 2027 Budget", "full_title": None,
+     "section": "Action Items", "order": 4},
+    {"id": "x:5", "number": "5", "title": "Ordinance Amending Short-Term Rental Regulations", "full_title": None,
+     "section": "Action Items", "order": 5},
+    {"id": "x:6", "number": "6", "title": "Short-Term Rental Program Annual Update", "full_title": None,
+     "section": "Action Items", "order": 6},
+]
+NO_MINUTES_ITEM = [i for i in SYNTHETIC_AGENDA if i["number"] != "2"]
+
+
+def synthetic_block(key, number, title, cast=(("Lee", "yes"), ("Park", "yes"), ("Diaz", "no")), *, result="Motion passed.",
+                    tally=None, position=10):
+    motion = {"mover": "Lee", "seconder": "Park", "votes": [{"name": n, "vote": v, "item": None} for n, v in cast],
+              "tally": tally, "result": result, "page": 1, "position": position + 1, "quote": "Motion by Lee"}
+    return {"key": key, "kind": "item", "number": number, "title": title, "page": 1, "position": position,
+            "text": f"{title}\nMotion by Lee", "motions": [motion], "pulled": [], "voteLike": True, "error": None,
+            "actions": [{"text": result, "records": [], "page": 1, "motion": 0}] if result else []}
+
+
+def synthetic(*blocks) -> dict:
+    members = [{"name": n, "title": "Director", "present": True, "remote": False, "satFor": None}
+               for n in ("Lee", "Park", "Diaz")]
+    return {"rollCall": {"page": 1, "text": "Present: Lee, Park, Diaz", "attendance": members, "error": None},
+            "presence": [], "blocks": list(blocks), "notes": []}
+
+
+def test_an_item_heading_without_a_number_is_matched_by_its_title_alone():
+    result = vote_check.check(synthetic(synthetic_block("title:budget", None, "Adoption of the FY 2027 Budget")),
+                              SYNTHETIC_AGENDA)
+    assert result["exceptions"] == []
+    assert [m["itemNumber"] for m in result["motions"]] == ["4"]
+    assert [(a["itemNumber"], a["agendaItemId"]) for a in result["actions"]] == [("4", "x:4")]
+
+
+def test_items_out_of_agenda_order_or_with_a_stale_number_match_when_the_title_agrees():
+    result = vote_check.check(synthetic(
+        synthetic_block("item:5", "5", "Ordinance Amending Short-Term Rental Regulations", position=10),
+        synthetic_block("item:4", "4", "Adoption of the Fiscal Year 2027 Budget", position=20),   # heard after item 5
+        synthetic_block("item:8", "8", "Short-Term Rental Program Annual Update", position=30)),   # printed as 8 for 6
+        SYNTHETIC_AGENDA)
+    assert result["exceptions"] == []
+    assert [m["itemNumber"] for m in result["motions"]] == ["5", "4", "6"]
+    assert result["notes"] == ["item:8: item printed as 8 matched to agenda item 6 by its title"]
+
+
+def test_a_heading_that_matches_no_single_agenda_item_stores_nothing_and_is_not_sent_to_claude():
+    ambiguous = synthetic_block("title:str", None, "Short-Term Rental", position=10)
+    procedural = synthetic_block("title:Approval of Minutes", None, "Approval of Minutes", position=20)
+    speakers = {**synthetic_block("item:3", "3", "Jane Resident, Tahoe Paradise", position=30), "motions": [],
+                "actions": [], "voteLike": False}
+    parsed = synthetic(ambiguous, procedural, speakers)
+    result = vote_check.check(parsed, NO_MINUTES_ITEM)
+    assert result["motions"] == [] and result["actions"] == []
+    assert [(e["block"], e["kind"], e["reason"]) for e in result["exceptions"]] == [
+        ("title:str", "region", "heading 'Short-Term Rental' agrees with more than one agenda item (5, 6)"),
+        ("title:Approval of Minutes", "region", "heading 'Approval of Minutes' does not match a stored agenda item")]
+
+    class NoClaude:
+        def __getattr__(self, name):
+            raise AssertionError("an unmatched heading is never sent to Claude")
+    read = votes.read_document(parsed, NO_MINUTES_ITEM, claude=NoClaude(), meeting={"id": "x", "local_date": None},
+                               body="Board")
+    assert [e["claudeCalled"] for e in read["exceptions"]] == [False, False]
+    assert votes.review_notes(read["exceptions"])[1] == (
+        "Minutes votes: a vote outside any agenda item (Approval of Minutes) was not stored; review required.")
+    # When the agenda does list the approval of minutes, its title agrees and the vote is stored under that item.
+    result = vote_check.check(synthetic(procedural), SYNTHETIC_AGENDA)
+    assert result["exceptions"] == [] and [m["itemNumber"] for m in result["motions"]] == ["2"]
+
+
+def test_two_headings_matched_to_one_agenda_item_store_neither():
+    result = vote_check.check(synthetic(synthetic_block("item:4", "4", "Adoption of the Fiscal Year 2027 Budget"),
+                                        synthetic_block("title:budget", None, "Fiscal Year 2027 Budget", position=20)),
+                              SYNTHETIC_AGENDA)
+    assert result["motions"] == [] and {e["kind"] for e in result["exceptions"]} == {"region"}
+
+
+def test_an_outcome_is_inferred_from_named_votes_only_when_no_result_is_printed():
+    def motion(**kwargs):
+        result = vote_check.check(synthetic(synthetic_block("item:4", "4", "Fiscal Year 2027 Budget", **kwargs)),
+                                  SYNTHETIC_AGENDA)
+        assert result["exceptions"] == []
+        return result["motions"][0]
+    printed = motion()
+    assert (printed["outcome"], printed["outcomeInferred"]) == ("passed", False)
+    assert (motion(result=None)["outcome"], motion(result=None)["outcomeInferred"]) == ("passed", True)
+    tie = motion(result=None, cast=(("Lee", "yes"), ("Park", "no"), ("Diaz", "abstain")))
+    assert (tie["outcome"], tie["outcomeInferred"]) == ("failed", True)
+    unanimous = motion(result=None, cast=(), tally={"unanimous": True})
+    assert unanimous["derived"] and (unanimous["outcome"], unanimous["outcomeInferred"]) == ("passed", True)
+    count_only = motion(result=None, cast=(), tally={"yes": 2, "no": 0, "abstain": 0})  # not everyone present: no votes
+    assert count_only["votes"] == [] and (count_only["outcome"], count_only["outcomeInferred"]) == (None, False)
+
+
+def test_an_inferred_outcome_is_stored_and_exported(db):
+    sep22 = load(SEP22)
+    store(db, sep22)
+    run(db, Reader([sep22]))
+    stored = db.execute("SELECT scope,outcome,outcome_inferred FROM minutes_motions WHERE outcome_inferred").fetchall()
+    assert stored == [{"scope": "consent", "outcome": "passed", "outcome_inferred": True}]  # no result line printed
+    exported = [a["motion"] for actions in votes.public_actions(db).values() for a in actions if a["motion"]]
+    inferred = [m for m in exported if m.get("outcomeInferred")]
+    assert inferred and all(m["scope"] == "consent" and m["result"] is None and m["outcome"] == "passed" for m in inferred)
+    assert all("outcomeInferred" not in m for m in exported if m["result"])
+
+
+def test_export_check_rejects_an_inferred_outcome_beside_a_printed_result():
+    from tahoe_ingest.export_check import minutes_action_errors
+    motion = {"scope": "item", "mover": "A", "seconder": "B", "result": None, "outcome": "passed", "outcomeInferred": True,
+              "method": "parser", "derived": False, "votes": [{"name": "A", "vote": "yes", "derived": False}],
+              "counts": {"yes": 1, "no": 0, "abstain": 0, "recused": 0, "absent": 0}}
+    action = {"text": None, "records": [], "page": 2, "url": "https://x.gov/m.pdf#page=2", "minutesStatus": "draft",
+              "motion": motion}
+    assert minutes_action_errors(action, "i") == []
+    assert minutes_action_errors({**action, "motion": {**motion, "result": "Passed"}}, "i")
+    assert minutes_action_errors({**action, "motion": {**motion, "outcomeInferred": False}}, "i")
+
+
+# ---- an approved copy that reads worse keeps the draft (IDEA-021 phase 3) --------------------------------------------------
+
+def draft_then(db, approved: dict):
+    """Store and read a draft of the November 3 minutes, then point the meeting at ``approved`` and read again."""
+    draft = variant(load(NOV3), "Abstain: Horgan", "No: Horgan")
+    draft["url"] = draft["url"].replace("doc_id=", "doc_id=draft-")
+    draft["meeting"] = {**draft["meeting"], "minutes_status": "draft"}
+    store(db, draft)
+    reader = Reader([draft, approved])
+    run(db, reader)
+    before = counts(db, draft["meeting"]["id"])
+    store(db, approved)
+    return draft, reader, before, run(db, reader)
+
+
+@pytest.mark.parametrize("change, reason", [
+    (lambda a: {**a, "pages": [{**p, "text": "  \f "} for p in a["pages"]], "sha256": "f" * 64},
+     "the approved copy has no text"),
+    (lambda a: variant(a, "Present were Mayor Bass,", "Present were mayor bass,"),
+     "the approved copy's roll call could not be read and the draft's was"),
+    (lambda a: variant(a, "Abstain: Horgan", "Abstain: Smith"), "the approved copy gives 6 motions where the draft gave 7"),
+])
+def test_an_approved_copy_that_reads_worse_keeps_the_draft_and_is_read_once(db, change, reason):
+    approved = change(load(NOV3))
+    draft, reader, before, report = draft_then(db, approved)
+    mid = approved["meeting"]["id"]
+    assert report["keptDraft"] == [{"meeting": mid, "url": approved["url"], "reason": reason}]
+    assert report["meetingsStored"] == 0 and report["claudeCalls"] == 0
+    assert counts(db, mid) == before and before["motions"] == 7
+    scan = db.execute("SELECT url,sha256,minutes_status,report FROM minutes_scans WHERE meeting_id=%s", (mid,)).fetchone()
+    assert (scan["url"], scan["sha256"], scan["minutes_status"]) == (approved["url"], approved["sha256"], "approved")
+    assert scan["report"]["keptDraft"]["reason"] == reason and scan["report"]["keptDraft"]["draftUrl"] == draft["url"]
+    # The draft's rows link to the draft, labelled draft.
+    actions = [a for found in votes.public_actions(db, [mid]).values() for a in found]
+    assert actions and all(a["url"].startswith(draft["url"]) and a["minutesStatus"] == "draft" for a in actions)
+    # Read once: later runs neither download the approved copy again nor change anything; a forced re-read of the
+    # stored (draft) text keeps the record.
+    calls = len(reader.calls)
+    assert run(db, reader)["unchanged"] == 1 and len(reader.calls) == calls
+    assert run(db, reader, force=True)["reread"] == 1 and len(reader.calls) == calls
+    scan = db.execute("SELECT report FROM minutes_scans WHERE meeting_id=%s", (mid,)).fetchone()
+    assert scan["report"]["keptDraft"]["reason"] == reason and counts(db, mid) == before
+
+
+def test_a_second_worse_approved_copy_still_keeps_the_first_draft_and_a_better_one_replaces_it(db):
+    blank = {**load(NOV3), "pages": [{"page_number": 1, "text": ""}], "sha256": "e" * 64}
+    draft, reader, before, report = draft_then(db, blank)
+    mid = blank["meeting"]["id"]
+    second = {**variant(load(NOV3), "Present were Mayor Bass,", "Present were mayor bass,"),
+              "url": blank["url"] + "&copy=2"}
+    store(db, second)
+    reader.documents[second["url"]] = second
+    report = run(db, reader)
+    assert [k["reason"] for k in report["keptDraft"]] == ["the approved copy's roll call could not be read and the draft's was"]
+    scan = db.execute("SELECT report FROM minutes_scans WHERE meeting_id=%s", (mid,)).fetchone()["report"]
+    assert scan["keptDraft"]["draftUrl"] == draft["url"] and counts(db, mid) == before
+    better = {**load(NOV3), "url": blank["url"] + "&copy=3"}
+    store(db, better)
+    reader.documents[better["url"]] = better
+    report = run(db, reader)
+    assert report["keptDraft"] == [] and report["meetingsStored"] == 1
+    actions = [a for found in votes.public_actions(db, [mid]).values() for a in found]
+    assert all(a["url"].startswith(better["url"]) and a["minutesStatus"] == "approved" for a in actions)

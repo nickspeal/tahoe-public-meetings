@@ -306,6 +306,8 @@ CREATE TABLE IF NOT EXISTS minutes_motions (
   parser_version text NOT NULL, minutes_sha256 text NOT NULL, page integer, quote text,
   UNIQUE(meeting_id, ordinal)
 );
+-- True when the minutes print no result line and the outcome was read from the votes (more yes than no: passed).
+ALTER TABLE minutes_motions ADD COLUMN IF NOT EXISTS outcome_inferred boolean NOT NULL DEFAULT false;
 -- Each member's vote on a motion. item_number '' is the whole motion; a consent motion's printed per-item exception
 -- ("No: Robbins (item 6)") is a row with that item's number, which replaces the member's vote for that item only.
 CREATE TABLE IF NOT EXISTS minutes_votes (

@@ -12,6 +12,13 @@ The ``votes`` step reads the minutes of each meeting whose agency names a votes 
    Draft minutes found in a later meeting's agenda packet (``draft_minutes``: "In the ... agenda packet, page N") are
    read from that packet's stored page text, from page N through the page that records the adjournment, with no
    download. A draft link to an agenda item rather than to the minutes' own pages is not read.
+
+   An approved copy at a new URL replaces the draft's rows unless it reads worse (the maintainer's decision of
+   2026-12-17): it has no text (a scan: fewer than ``MIN_TEXT_LETTERS`` letters), or the parser alone reads fewer
+   motions from it than are stored from the draft, or cannot read its roll call where the draft's was read. Then the
+   draft's rows, page text, and links stay, the scan records the approved copy's URL and hash with the reason
+   (``keptDraft`` in its report, counted in the run summary), and that copy is not downloaded again unless the
+   minutes link changes.
 2. **Stored text.** The PDF is downloaded temporarily and its page text is kept in ``minutes_pages`` (decision 0004).
    When the format's parser version changes, minutes that left exceptions are read again from that text, with no
    download; ``force`` re-reads every stored document the same way. A downloaded copy whose hash is unchanged is not
@@ -70,6 +77,7 @@ PACKET_URL = re.compile(r"^(?P<url>[^#]+)#page=(?P<page>\d+)$")
 MAX_PACKET_PAGES = 15
 ADJOURNED = re.compile(r"(?i)\badjourned\b")
 AI_KINDS = ("roll-call", "consent", "item")
+MIN_TEXT_LETTERS = 200  # fewer letters than this in a whole minutes document: a scan with no text layer
 
 
 # ---- Claude ---------------------------------------------------------------------------------------------------------
@@ -280,7 +288,8 @@ def _items_for(kind: str, block: dict | None, agenda: list[dict]) -> list[dict]:
     if kind == "consent":
         return [i for i in numbered if vote_check.CONSENT_SECTION.search(i.get("section") or "")]
     if block is not None:
-        return [i for i in numbered if norm_number(i["number"]) == block["number"]]
+        number = vote_check.AgendaItems(agenda).match(block.get("number"), block.get("title"))[0]
+        return [i for i in numbered if norm_number(i["number"]) == number]
     return []
 
 
@@ -362,7 +371,7 @@ def review_notes(exceptions: list[dict]) -> list[str]:
         elif exc["kind"] == "item":
             notes.append(f"{NOTE_PREFIX}: item {exc['block'].split(':', 1)[1]}'s vote could not be read reliably; review required.")
         else:
-            notes.append(f"{NOTE_PREFIX}: a vote outside a numbered agenda item ({exc['block'].split(':', 1)[1]}) "
+            notes.append(f"{NOTE_PREFIX}: a vote outside any agenda item ({exc['block'].split(':', 1)[1]}) "
                          "was not stored; review required.")
     return list(dict.fromkeys(notes))
 
@@ -380,7 +389,8 @@ def _rows(meeting_id: str, result: dict, *, version: str, sha256: str) -> dict:
                         "item_number": m["itemNumber"], "mover_key": (m["mover"] or {}).get("key"),
                         "mover_name": (m["mover"] or {}).get("name"), "seconder_key": (m["seconder"] or {}).get("key"),
                         "seconder_name": (m["seconder"] or {}).get("name"), "result_text": m["result"],
-                        "outcome": m["outcome"], "tally": m["tally"], "derived": m["derived"], "method": m["method"],
+                        "outcome": m["outcome"], "outcome_inferred": bool(m.get("outcomeInferred")),
+                        "tally": m["tally"], "derived": m["derived"], "method": m["method"],
                         "parser_version": version, "minutes_sha256": sha256, "page": m["page"], "quote": m["quote"]})
         for v in m["votes"]:
             votes.append({"motion_id": mid, "item_number": v["item"] or "", "member_key": v["key"], "name": v["name"],
@@ -401,7 +411,7 @@ def result_sha256(rows: dict) -> str:
 def _candidates(conn, agencies: list[str], *, since: date | None, meeting: str | None) -> list[dict]:
     return conn.execute("""SELECT m.id,m.agency_id,m.local_date,m.minutes_url,m.minutes_status,m.minutes_note,
             s.url AS scan_url,s.sha256 AS scan_sha256,s.minutes_status AS scan_minutes_status,s.parser_version,
-            s.status AS scan_status,s.open_exceptions,s.result_sha256,s.scanned_at,
+            s.status AS scan_status,s.open_exceptions,s.result_sha256,s.scanned_at,s.report AS scan_report,
             EXISTS(SELECT 1 FROM agenda_items i WHERE i.meeting_id=m.id AND i.active AND i.number<>'') AS has_items
         FROM meetings m LEFT JOIN minutes_scans s ON s.meeting_id=m.id
         WHERE m.agency_id=ANY(%s) AND m.minutes_url IS NOT NULL AND m.quarantine_reason IS NULL AND m.status<>'canceled'
@@ -503,7 +513,7 @@ def read_votes(conn, *, agency: str | None = None, meeting: str | None = None, s
             raise SystemExit(f"{agency}: no votes format in the registry (configured: {', '.join(sorted(formats)) or 'none'})")
         formats = {agency: formats[agency]}
     report = {"dryRun": dry_run, "force": force, "documentsFound": 0, "downloaded": 0, "fromPacket": 0, "reread": 0,
-              "unchanged": 0, "waitingForAgenda": 0, "notMinutesText": 0, "deferred": 0, "failed": [], "packetUnread": [], "meetingsStored": 0, "motionsStored": {"parser": 0, "ai": 0},
+              "unchanged": 0, "waitingForAgenda": 0, "notMinutesText": 0, "deferred": 0, "failed": [], "packetUnread": [], "keptDraft": [], "meetingsStored": 0, "motionsStored": {"parser": 0, "ai": 0},
               "votesStored": 0, "exceptions": [], "claudeCalls": 0, "costUsd": 0.0, "pendingAi": 0, "notes": []}
     if not formats:
         return report
@@ -563,7 +573,7 @@ def read_votes(conn, *, agency: str | None = None, meeting: str | None = None, s
             elif row["parser_version"] == fmt.version and row["scan_status"] == "done" and not force:
                 writes["scans"].append(_scan(row, fmt, sha256=source["sha256"], status="done",
                                              open_exceptions=row["open_exceptions"], result_hash=row["result_sha256"],
-                                             detail={"unchangedText": True}))
+                                             detail={**_carried(row), "unchangedText": True}))
                 report["unchanged"] += 1
                 continue
         elif plan == "download":
@@ -592,11 +602,22 @@ def read_votes(conn, *, agency: str | None = None, meeting: str | None = None, s
                 # The same text at a new URL or a re-checked draft: the stored reading stands.
                 writes["scans"].append(_scan(row, fmt, sha256=source["sha256"], status="done",
                                              open_exceptions=row["open_exceptions"], result_hash=row["result_sha256"],
-                                             detail={"unchangedText": True}))
+                                             detail={**_carried(row), "unchangedText": True}))
                 report["unchanged"] += 1
                 continue
         else:
             report["reread"] += 1
+        if plan == "download" and (reason := _reads_worse(row, fmt, source, agendas[mid])):
+            # An approved copy that reads worse than the draft: the draft's rows, pages, and links stay.
+            writes["pages"].pop(mid, None)
+            report["keptDraft"].append({"meeting": mid, "url": row["minutes_url"], "reason": reason})
+            carried = _carried(row)
+            kept = {"draftUrl": row["scan_url"], "draftSha256": row["scan_sha256"], "draftStatus": "draft",
+                    **carried.get("keptDraft", {}), "reason": reason}  # a second worse copy keeps the first draft's
+            writes["scans"].append(_scan(row, fmt, sha256=source["sha256"], status=row["scan_status"],
+                                         open_exceptions=row["open_exceptions"], result_hash=row["result_sha256"],
+                                         detail={**carried, "keptDraft": kept}))
+            continue
         try:
             parsed = fmt.parse(source["pages"], agenda=agendas[mid])
         except Exception as exc:  # a parser bug: nothing is stored and the document is an exception
@@ -631,9 +652,11 @@ def read_votes(conn, *, agency: str | None = None, meeting: str | None = None, s
         status = "pending-ai" if outcome["pendingAi"] else "done"
         report["pendingAi"] += status == "pending-ai"
         report["notes"] += [f"{mid}: {note}" for note in result.get("notes", [])]
+        detail = {"motions": len(rows["motions"]), "exceptions": len(open_rows), "rollCall": bool(rows["attendance"])}
+        if plan == "reread" and (kept := (row["scan_report"] or {}).get("keptDraft")):
+            detail["keptDraft"] = kept  # the stored text is still the draft's
         writes["scans"].append(_scan(row, fmt, sha256=source["sha256"], status=status, open_exceptions=len(open_rows),
-                                     result_hash=digest, detail={"motions": len(rows["motions"]),
-                                                                 "exceptions": len(open_rows)}))
+                                     result_hash=digest, detail=detail))
     if claude is not None:
         report["claudeCalls"], report["costUsd"] = claude.calls, round(claude.cost, 6)
         if claude.stopped and report["pendingAi"]:
@@ -647,6 +670,40 @@ def read_votes(conn, *, agency: str | None = None, meeting: str | None = None, s
     conn.commit()
     _totals(conn, report)
     return report
+
+
+def _carried(row: dict) -> dict:
+    """What a scan's report says about the rows stored, kept when a new scan leaves those rows as they are."""
+    prior = row["scan_report"] or {}
+    return {k: prior[k] for k in ("motions", "exceptions", "rollCall", "keptDraft") if k in prior}
+
+
+def _reads_worse(row: dict, fmt, source: dict, agenda: list[dict]) -> str | None:
+    """Why a newly downloaded approved copy should not replace the draft whose rows are stored, or None.
+
+    Only a copy at a new URL, not itself a draft, replacing rows read from a draft is compared (the draft's scan, or
+    an approved copy already set aside for it). It reads worse when it has no text
+    (fewer than ``MIN_TEXT_LETTERS`` letters), or when the parser alone (no Claude) reads fewer motions from it than
+    the draft stored, or cannot read its roll call where the draft's was read. Deterministic, and decided before any
+    model call."""
+    prior = row["scan_report"] or {}
+    from_draft = row["scan_minutes_status"] == "draft" or bool(prior.get("keptDraft"))
+    if not (from_draft and row["minutes_status"] != "draft" and row["scan_url"] and row["scan_url"] != row["minutes_url"]
+            and row["scan_status"] in ("done", "pending-ai")):
+        return None
+    if sum(c.isalpha() for page in source["pages"] for c in page["text"] or "") < MIN_TEXT_LETTERS:
+        return "the approved copy has no text"
+    draft_motions = int(prior.get("motions") or 0)
+    draft_roll_call = prior.get("rollCall", draft_motions > 0)  # scans from before rollCall was recorded
+    try:
+        trial = vote_check.check(fmt.parse(source["pages"], agenda=agenda), agenda)
+    except Exception as exc:  # a parser bug on the approved copy: the draft's reading stands
+        return f"the parser failed on the approved copy ({type(exc).__name__})"
+    if draft_roll_call and not trial["attendance"]:
+        return "the approved copy's roll call could not be read and the draft's was"
+    if len(trial["motions"]) < draft_motions:
+        return f"the approved copy gives {len(trial['motions'])} motions where the draft gave {draft_motions}"
+    return None
 
 
 def _scan(row: dict, fmt, *, sha256, status: str, open_exceptions: int, result_hash, detail: dict) -> dict:
@@ -671,12 +728,15 @@ def _write(conn, writes: dict) -> None:
                      page integer,method text)""", (json.dumps(rows["attendance"]),))
         if rows["motions"]:
             conn.execute("""INSERT INTO minutes_motions(id,meeting_id,ordinal,scope,item_number,mover_key,mover_name,
-                    seconder_key,seconder_name,result_text,outcome,tally,derived,method,parser_version,minutes_sha256,page,quote)
+                    seconder_key,seconder_name,result_text,outcome,outcome_inferred,tally,derived,method,parser_version,
+                    minutes_sha256,page,quote)
                 SELECT id,meeting_id,ordinal,scope,item_number,mover_key,mover_name,seconder_key,seconder_name,result_text,
-                    outcome,tally,derived,method,parser_version,minutes_sha256,page,quote FROM jsonb_to_recordset(%s::jsonb)
+                    outcome,outcome_inferred,tally,derived,method,parser_version,minutes_sha256,page,quote
+                FROM jsonb_to_recordset(%s::jsonb)
                 AS r(id text,meeting_id text,ordinal integer,scope text,item_number text,mover_key text,mover_name text,
-                     seconder_key text,seconder_name text,result_text text,outcome text,tally jsonb,derived boolean,
-                     method text,parser_version text,minutes_sha256 text,page integer,quote text)""",
+                     seconder_key text,seconder_name text,result_text text,outcome text,outcome_inferred boolean,
+                     tally jsonb,derived boolean,method text,parser_version text,minutes_sha256 text,page integer,
+                     quote text)""",
                          (json.dumps(rows["motions"]),))
         if rows["votes"]:
             conn.execute("""INSERT INTO minutes_votes(motion_id,item_number,member_key,name,vote,derived)
@@ -844,18 +904,23 @@ def votes_by_item(conn, meeting_ids: list[str] | None = None) -> dict[str, list[
 
     Each record is one thing the minutes say about the item, in order: ``{"text", "records", "page", "minutesUrl",
     "minutesStatus", "motion"}``, where ``motion`` is None for an action without a vote, or ``{"scope", "mover",
-    "seconder", "result", "outcome", "method", "derived", "votes": [{"name", "vote", "derived"}], "counts"}`` with the
+    "seconder", "result", "outcome", "outcomeInferred", "method", "derived", "votes": [{"name", "vote", "derived"}],
+    "counts"}`` with the
     votes as they apply to this item (a consent motion's per-item exceptions applied). An action is attached to the
     agenda item it was stored with while that item is active and its number and title still agree; otherwise to the
     meeting's active item with the same number and an agreeing title; otherwise it is left out (stored, not shown).
     """
     where = "WHERE a.meeting_id=ANY(%s)" if meeting_ids is not None else ""
     params = (meeting_ids,) if meeting_ids is not None else ()
+    # Rows read from a draft that was kept over a worse approved copy link to the draft (minutes_scans.report).
     actions = conn.execute(f"""SELECT a.meeting_id,a.ordinal,a.item_number,a.agenda_item_id,a.printed_title,a.text,
-            a.records,a.page,a.motion_id,m.minutes_url,m.minutes_status FROM minutes_item_actions a
-        JOIN meetings m ON m.id=a.meeting_id {where} ORDER BY a.meeting_id,a.ordinal""", params).fetchall()
+            a.records,a.page,a.motion_id,
+            COALESCE(s.report#>>'{{keptDraft,draftUrl}}',m.minutes_url) AS minutes_url,
+            CASE WHEN s.report ? 'keptDraft' THEN 'draft' ELSE m.minutes_status END AS minutes_status
+        FROM minutes_item_actions a JOIN meetings m ON m.id=a.meeting_id
+        LEFT JOIN minutes_scans s ON s.meeting_id=a.meeting_id {where} ORDER BY a.meeting_id,a.ordinal""", params).fetchall()
     motions = {r["id"]: r for r in conn.execute(f"""SELECT o.id,o.scope,o.mover_name,o.seconder_name,o.result_text,
-            o.outcome,o.method,o.derived,o.tally FROM minutes_motions o
+            o.outcome,o.outcome_inferred,o.method,o.derived,o.tally FROM minutes_motions o
         {where.replace('a.meeting_id', 'o.meeting_id')}""", params)}
     votes: dict[str, list[dict]] = {}
     for r in conn.execute(f"""SELECT v.motion_id,v.item_number,v.member_key,v.name,v.vote,v.derived FROM minutes_votes v
@@ -884,7 +949,8 @@ def votes_by_item(conn, meeting_ids: list[str] | None = None) -> dict[str, list[
             applied = vote_check.resolved_item_votes(votes.get(o["id"], []), a["item_number"])
             counts = {v: sum(1 for x in applied if x["vote"] == v) for v in VOTES}
             motion = {"scope": o["scope"], "mover": o["mover_name"], "seconder": o["seconder_name"],
-                      "result": o["result_text"], "outcome": o["outcome"], "method": o["method"], "derived": o["derived"],
+                      "result": o["result_text"], "outcome": o["outcome"], "outcomeInferred": o["outcome_inferred"],
+                      "method": o["method"], "derived": o["derived"],
                       "votes": [{"name": v["name"], "vote": v["vote"], "derived": v["derived"]} for v in applied],
                       "counts": counts, "tally": o["tally"]}
         found.setdefault(target["id"], []).append({"text": a["text"], "records": a["records"], "page": a["page"],
@@ -909,7 +975,9 @@ def public_actions(conn, meeting_ids: list[str] | None = None) -> dict[str, list
     absent. Each action: ``text`` (verbatim, or null for an item a motion covers without printing one), ``records``,
     ``page``, ``url`` (the minutes at that page), ``minutesStatus``, and ``motion`` (null for an action without a vote).
     A motion carries the minutes' printed tally as ``printed`` only when the minutes printed one ("carried unanimously",
-    "Vote: 4-1"), so the website can say the votes were derived from it, as the minutes put it."""
+    "Vote: 4-1"), so the website can say the votes were derived from it, as the minutes put it, and
+    ``outcomeInferred: true`` only when the minutes print no result line and the outcome was read from the votes.
+    Rows kept from a draft over a worse approved copy link to the draft and are labelled draft."""
     found: dict[str, list[dict]] = {}
     for item_id, records_ in votes_by_item(conn, meeting_ids).items():
         for r in records_:
@@ -920,6 +988,8 @@ def public_actions(conn, meeting_ids: list[str] | None = None) -> dict[str, list
                 tally = m.get("tally") or {}
                 action["motion"] = {key: m[key] for key in ("scope", "mover", "seconder", "result", "outcome", "method",
                                                              "derived", "votes", "counts")}
+                if m.get("outcomeInferred"):
+                    action["motion"]["outcomeInferred"] = True
                 if printed := tally.get("printed"):
                     action["motion"]["printed"] = printed
             if action["text"] or action["motion"]:

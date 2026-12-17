@@ -203,6 +203,10 @@ def minutes_action_errors(action, label):
         return errors
     require(motion.get("scope") in ("consent", "item"), "motion scope must be consent or item")
     require(motion.get("outcome") in ("passed", "failed", None), "motion outcome must be passed, failed, or null")
+    if "outcomeInferred" in motion:
+        require(motion["outcomeInferred"] is True, "outcomeInferred must be true or absent")
+        require(motion.get("result") is None and motion.get("outcome") in ("passed", "failed") and bool(motion.get("votes")),
+                "an inferred outcome needs votes, an outcome, and no printed result")
     require(motion.get("method") in ("parser", "ai"), "motion method must be parser or ai")
     votes = motion.get("votes")
     require(isinstance(votes, list) and all(isinstance(v, dict) and (v.get("name") or "").strip() and v.get("vote") in MINUTES_VOTES

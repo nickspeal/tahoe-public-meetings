@@ -7,9 +7,15 @@ deterministic parser or from Claude, passes the same checks before anything of i
   "Jinkins" for "Jinkens", resolves to that member when no other member is that close; the printed spelling is kept);
 - every member present when the motion was taken has exactly one vote (yes, no, abstain, or recused), and the members
   listed absent are exactly those the roll call, and any departure or arrival noted earlier, says were absent;
-- the item number is a stored agenda item's and the title the minutes print agrees with it (checked by the format
-  when it recognises the heading, and again here);
+- the item heading matches one stored agenda item (``vote_formats.AgendaItems.match``): its number and title agree
+  with that item's, or, when the minutes print no number or a stale one, its title agrees with exactly one numbered
+  agenda item. A heading that matches no single item stores nothing: a vote under it ("Approval of Minutes" when the
+  agenda has no such item) is logged as outside any agenda item, and never sent to Claude;
 - a consent motion's per-item exceptions name items it covers, and a "passed" result has more yes votes than no.
+
+A motion with per-member votes whose minutes print no result line gets the outcome its votes give (more yes than no
+votes: passed; otherwise failed), marked ``outcomeInferred`` (the maintainer's decision of 2026-12-17). A count printed
+without names infers nothing unless it became derived votes.
 
 A block whose motions fail any check stores nothing of them and becomes an exception (``tahoe_ingest.votes``).
 
@@ -24,13 +30,14 @@ from __future__ import annotations
 
 import re
 
-from .staff_reports import norm_number, title_overlap
-from .vote_formats import VOTES, edit_distance, member_key
+from .staff_reports import norm_number
+from .vote_formats import VOTES, AgendaItems, match_member, member_key, title_agrees  # noqa: F401 (title_agrees: votes.py)
 
-TITLE_AGREEMENT = 0.6
 CONSENT_SECTION = re.compile(r"(?i)\bconsent\b")
-PASSED = re.compile(r"(?i)^\s*(?:\d\)\s*)?(?:passed|approved|adopted|carried)\b")
-FAILED = re.compile(r"(?i)^\s*(?:failed|denied|rejected|did not pass)\b")
+# "Passed Motion 2026-148 …", "Motion passed.", "The motion carried 4-1."
+_MOTION = r"(?:(?:the\s+)?motion\s+)?"
+PASSED = re.compile(r"(?i)^\s*(?:\d\)\s*)?" + _MOTION + r"(?:passed|approved|adopted|carried)\b")
+FAILED = re.compile(r"(?i)^\s*" + _MOTION + r"(?:failed|denied|rejected|did not pass)\b")
 CAST = ("yes", "no", "abstain", "recused")
 
 
@@ -45,42 +52,16 @@ def outcome(result: str | None) -> str | None:
 
 
 def resolve(printed: str, members: dict[str, dict]) -> str | None:
-    """The attendance key a printed name stands for, or None.
-
-    Exact key first; then, for a printed name with initials or a first name ("J. Smith"), a unique member with that
-    surname; then a unique member within one letter of it (five letters or more), for a misspelling."""
-    key = member_key(printed)
-    if key in members:
-        return key
-    tokens = key.split()
-    if len(tokens) > 1:
-        same = [k for k in members if k.split()[-1] == tokens[-1]]
-        if len(same) == 1:
-            return same[0]
-    if len(key) >= 5:
-        close = [k for k in members if len(k) >= 5 and edit_distance(k, key, 1) <= 1]
-        if len(close) == 1:
-            return close[0]
-    return None
+    """The attendance key a printed name stands for, or None (``vote_formats.match_member``): the same name, a full
+    name for a surname or the reverse, a unique surname, or a one-letter misspelling; never a guess between two
+    members with the same surname."""
+    return match_member(printed, members)
 
 
-def title_agrees(agenda_titles: list[str], printed: str | None) -> bool:
-    if not printed:
-        return False
-    return any(max(title_overlap(t, printed), title_overlap(printed, t)) >= TITLE_AGREEMENT for t in agenda_titles if t)
-
-
-class _Agenda:
+class _Agenda(AgendaItems):
     def __init__(self, agenda: list[dict]):
-        self.items: dict[str, dict] = {}
-        for item in agenda:
-            if item.get("number"):
-                self.items.setdefault(norm_number(item["number"]), item)
+        super().__init__(agenda)
         self.consent = [n for n, item in self.items.items() if CONSENT_SECTION.search(item.get("section") or "")]
-
-    def titles(self, number: str) -> list[str]:
-        item = self.items.get(number) or {}
-        return [t for t in (item.get("title"), item.get("full_title")) if t]
 
 
 def _attendance(members: list[dict], page: int | None) -> dict[str, dict]:
@@ -191,9 +172,13 @@ def _check_motion(motion: dict, covers: list[str], members: dict[str, dict], pre
             if outcome(motion.get("result")) == "passed" and counts["yes"] <= counts["no"]:
                 raise Invalid("a passed motion with no more yes votes than no votes")
     base_counts = {v: sum(1 for x in resolved_votes if x["item"] is None and x["vote"] == v) for v in VOTES}
+    decided, inferred = outcome(motion.get("result")), False
+    if decided is None and not (motion.get("result") or "").strip() and resolved_votes:
+        # No result line: the votes decide it (the whole motion's, before any consent item's exceptions).
+        decided, inferred = ("passed" if base_counts["yes"] > base_counts["no"] else "failed"), True
     return {"mover": people["mover"], "seconder": people["seconder"], "votes": resolved_votes, "derived": derived,
             "tally": {**base_counts, **({"printed": tally} if tally else {})}, "result": motion.get("result"),
-            "outcome": outcome(motion.get("result")), "page": motion.get("page"), "quote": motion.get("quote"),
+            "outcome": decided, "outcomeInferred": inferred, "page": motion.get("page"), "quote": motion.get("quote"),
             "position": motion.get("position")}
 
 
@@ -221,13 +206,30 @@ def check(parsed: dict, agenda: list[dict], *, replacements: dict | None = None,
     events = _presence(parsed, members)
     agenda_index = _Agenda(agenda)
     blocks = parsed["blocks"]
-    own = {b["number"] for b in blocks if b["kind"] == "item" and (b["motions"] or b["key"] in replacements)}
+    # Each item heading's agenda item: by number and title, or by title alone (AgendaItems.match).
+    matched: dict[int, str] = {}
+    unmatched: dict[int, str] = {}
+    for index, block in enumerate(blocks):
+        if block["kind"] != "item":
+            continue
+        number, detail = agenda_index.match(block.get("number"), block.get("title"))
+        if number is None:
+            unmatched[index] = detail
+        else:
+            matched[index] = number
+            if detail:
+                result["notes"].append(f"{block['key']}: {detail}")
+    keys_by_number: dict[str, set] = {}
+    for index, number in matched.items():
+        keys_by_number.setdefault(number, set()).add(blocks[index]["key"])
+    twice = {n for n, keys in keys_by_number.items() if len(keys) > 1}  # two headings matched to one item
+    own = {matched[i] for i, b in enumerate(blocks) if i in matched and (b["motions"] or b["key"] in replacements)}
     checked: dict[int, list[dict]] = {}
     consent_covers: list[str] = []
     consent_index = None
 
-    def exception(index: int, block: dict, reason: str) -> None:
-        result["exceptions"].append({"block": block["key"], "kind": block["kind"], "page": block["page"],
+    def exception(index: int, block: dict, reason: str, kind: str | None = None) -> None:
+        result["exceptions"].append({"block": block["key"], "kind": kind or block["kind"], "page": block["page"],
                                      "text": block["text"], "reason": reason, "index": index})
 
     for index, block in enumerate(blocks):
@@ -236,14 +238,21 @@ def check(parsed: dict, agenda: list[dict], *, replacements: dict | None = None,
             if block.get("error"):
                 exception(index, block, block["error"])
             continue
+        if index in unmatched or (index in matched and matched[index] in twice):
+            # No single agenda item to store it under (a procedural heading such as "Approval of Minutes" that the
+            # agenda does not list): a vote here is logged like one outside any item, never sent to Claude.
+            if motions or block.get("voteLike") or block.get("error"):
+                reason = unmatched.get(index) or f"item {matched[index]} is matched by more than one heading"
+                exception(index, block, reason, kind="region")
+            elif block["actions"]:
+                result["notes"].append(f"{block['key']}: an action under a heading that matches no single agenda item "
+                                       "was left out")
+            continue
         try:
             if block.get("error") and block["key"] not in replacements:
                 raise Invalid(block["error"])
             if block["kind"] == "item":
-                if block["number"] not in agenda_index.items or not title_agrees(agenda_index.titles(block["number"]),
-                                                                                block["title"]):
-                    raise Invalid(f"item {block['number']} does not match a stored agenda item")
-                covers = [block["number"]]
+                covers = [matched[index]]
             else:
                 if not motions:
                     if block.get("voteLike") or block["key"] in replacements:
@@ -257,7 +266,7 @@ def check(parsed: dict, agenda: list[dict], *, replacements: dict | None = None,
                 if stray := pulled - set(agenda_index.consent):
                     raise Invalid(f"pulled item {sorted(stray)[0]} is not a consent item")
                 covers = [n for n in agenda_index.consent if n not in pulled and n not in own]
-                printed = {b["number"] for b in blocks if b["kind"] == "item"}
+                printed = set(matched.values())
                 if missing := [n for n in covers if n not in printed]:
                     raise Invalid(f"consent item {missing[0]} is not in the minutes")
             if block.get("voteLike") and not motions:
@@ -279,14 +288,14 @@ def check(parsed: dict, agenda: list[dict], *, replacements: dict | None = None,
         for n, motion in enumerate(checked[index]):
             ordinal[(index, n)] = len(result["motions"]) + 1
             result["motions"].append({**motion, "ordinal": ordinal[(index, n)], "scope": block["kind"],
-                                      "itemNumber": block["number"], "block": block["key"],
+                                      "itemNumber": matched.get(index), "block": block["key"],
                                       "method": methods.get(block["key"], "parser")})
     consent_ordinal = ordinal.get((consent_index, 0)) if consent_index is not None else None
     for index, block in enumerate(blocks):
-        if block["kind"] != "item":
+        if block["kind"] != "item" or index not in matched or matched[index] in twice:
             continue
-        item = agenda_index.items.get(block["number"])
-        item_id = item["id"] if item and title_agrees(agenda_index.titles(block["number"]), block["title"]) else None
+        number = matched[index]
+        item_id = agenda_index.items[number]["id"]
         linked = set()
         actions = [] if block["key"] in replacements else block["actions"]
         if block["key"] in replacements:  # Claude's motions carry their own results
@@ -297,19 +306,19 @@ def check(parsed: dict, agenda: list[dict], *, replacements: dict | None = None,
             if action["motion"] is not None and index in checked:
                 motion = ordinal[(index, action["motion"])]
                 linked.add(action["motion"])
-            elif action["motion"] is None and consent_ordinal and block["number"] in consent_covers:
+            elif action["motion"] is None and consent_ordinal and number in consent_covers:
                 motion = consent_ordinal
-            result["actions"].append({"itemNumber": block["number"], "agendaItemId": item_id, "title": block["title"],
+            result["actions"].append({"itemNumber": number, "agendaItemId": item_id, "title": block["title"],
                                       "text": action["text"], "records": action["records"], "page": action["page"],
                                       "motion": motion})
         for n in range(len(checked.get(index, []))):
             if n not in linked:  # a motion printed without a result still applies to its item
-                result["actions"].append({"itemNumber": block["number"], "agendaItemId": item_id, "title": block["title"],
+                result["actions"].append({"itemNumber": number, "agendaItemId": item_id, "title": block["title"],
                                           "text": None, "records": [], "page": checked[index][n]["page"],
                                           "motion": ordinal[(index, n)]})
-        if consent_ordinal and block["number"] in consent_covers and not any(
-                a["motion"] == consent_ordinal and a["itemNumber"] == block["number"] for a in result["actions"]):
-            result["actions"].append({"itemNumber": block["number"], "agendaItemId": item_id, "title": block["title"],
+        if consent_ordinal and number in consent_covers and not any(
+                a["motion"] == consent_ordinal and a["itemNumber"] == number for a in result["actions"]):
+            result["actions"].append({"itemNumber": number, "agendaItemId": item_id, "title": block["title"],
                                       "text": None, "records": [], "page": block["page"], "motion": consent_ordinal})
     for n, action in enumerate(result["actions"], 1):
         action["ordinal"] = n

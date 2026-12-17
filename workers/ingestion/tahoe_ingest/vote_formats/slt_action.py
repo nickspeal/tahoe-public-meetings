@@ -32,7 +32,7 @@ from collections import Counter
 
 from ..participation import loose
 from ..staff_reports import norm_number, title_overlap
-from . import VOTE_LINE, VoteFormat, collapse, parse_roll_call, presence_notes, records, vote_names
+from . import VOTE_LINE, VoteFormat, collapse, parse_roll_call, presence_notes, read_lists, records
 
 VERSION = "slt-action-minutes-2"
 TITLE_AGREEMENT = 0.6  # share of distinctive title words one title must find in the other
@@ -172,6 +172,7 @@ def _block(kind: str, key: str, number, title, page: int, position: int) -> dict
 def _read_block(block: dict, lines, start: int, end: int, agenda: _Agenda, notes: list[str]) -> None:
     """Motions, actions, and pulled items in lines[start:end] of one consent or item block."""
     block["text"] = "\n".join(text for _, text in lines[block["position"]:end]).strip("\n")
+    texts = [text for _, text in lines]
     motion, i = None, start
     standalone = 0
 
@@ -191,23 +192,18 @@ def _read_block(block: dict, lines, start: int, end: int, agenda: _Agenda, notes
             block["motions"].append(motion)
             i += 1
             continue
-        if m := VOTE_LINE.match(stripped):
+        if VOTE_LINE.match(stripped):
             block["voteLike"] = True
-            names_text, j = m["names"], i + 1
-            while (names_text.rstrip().endswith(",") or re.search(r"\band$", names_text.rstrip())) and j < end \
-                    and lines[j][1].strip() and not STOP.match(lines[j][1]) and not VOTE_LINE.match(lines[j][1].strip()):
-                names_text += " " + lines[j][1].strip()
-                j += 1
+            lists = read_lists(texts, i, end, stop=STOP)
             if motion is None or not motion["_open"]:
                 fail(f"vote line outside a motion: {stripped[:80]!r}")
-                i = j
+                i = lists.end
                 continue
-            votes, error = vote_names(m["label"], names_text)
-            if error:
-                fail(error)
-            motion["votes"] += votes
-            motion["quote"] += "\n" + collapse(f"{m['label']}: {names_text}")
-            i = j
+            if lists.error:
+                fail(lists.error)
+            motion["votes"] += lists.votes
+            motion["quote"] += "\n" + lists.quote
+            i = lists.end
             continue
         if UNANIMOUS.match(text) or (m := COUNT.match(text)):
             block["voteLike"] = True

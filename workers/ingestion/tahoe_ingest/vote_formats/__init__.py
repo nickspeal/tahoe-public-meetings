@@ -19,7 +19,9 @@ right; ``tahoe_ingest.vote_check`` validates every motion against the roll call 
 text, without downloading them again (``tahoe_ingest.votes``).
 
 The helpers below are shared by formats: names and titles of members, the roll call's sentences, notes of members who
-leave, arrive, or recuse themselves, vote lines, and the record numbers an action prints.
+leave, arrive, or recuse themselves, vote lines and labelled name lists (``read_lists``), matching a printed name to a
+roll-call member (``match_member``), matching an item heading to the agenda (``AgendaItems``), and the record numbers
+an action prints.
 """
 from __future__ import annotations
 
@@ -30,6 +32,8 @@ import unicodedata
 from collections.abc import Callable
 from functools import lru_cache
 from typing import NamedTuple
+
+from ..staff_reports import norm_number, title_overlap
 
 COMMON_KEYS = frozenset({"format", "note"})
 VOTES = ("yes", "no", "abstain", "recused", "absent")
@@ -57,9 +61,11 @@ class BoundFormat(NamedTuple):
 #   "notes": [str],            # things the parser passed over that are not votes (a second action under one item)
 # }
 # Member = {"name", "title", "present": bool, "remote": bool, "satFor": str or None}
-# Block = {"key": "consent" | "item:<n>" | "region:<heading>", "kind": "consent" | "item" | "region", "number",
-#          "title", "page", "position", "text", "motions": [Motion], "actions": [Action], "pulled": [numbers],
+# Block = {"key": "consent" | "item:<n>" | "title:<heading>" | "region:<heading>", "kind": "consent" | "item" | "region",
+#          "number", "title", "page", "position", "text", "motions": [Motion], "actions": [Action], "pulled": [numbers],
 #          "voteLike": bool, "error": str or None}
+#   An item block's "number" is the number as printed, or None when the heading prints none; vote_check matches it to an
+#   agenda item by number and title, or by title alone (AgendaItems.match). Its key must be unique within the parse.
 # Motion = {"mover", "seconder", "votes": [{"name", "vote", "item": number or None}], "tally": None or
 #           {"unanimous": True} or {"yes", "no", "abstain"}, "result": str or None, "page", "position", "quote"}
 # Action = {"text", "records": [{"kind", "number"}], "page", "motion": index into the block's motions or None}
@@ -69,7 +75,8 @@ class BoundFormat(NamedTuple):
 
 # Titles a roll call prints before members' names, longest first; plurals apply to the names that follow.
 TITLES = ("Mayor Pro Tem", "Mayor Pro Tempore", "Vice Mayor", "Deputy Mayor", "Mayor", "Vice Chairperson", "Vice Chair",
-          "Vice-Chair", "Chairperson", "Chairwoman", "Chairman", "Chair", "Vice President", "President", "Secretary",
+          "Vice-Chair", "Co-Chair", "Board Chair", "Chairperson", "Chairwoman", "Chairman", "Chair",
+          "Board Vice President", "Board President", "Vice President", "President", "Secretary",
           "Treasurer", "Councilmembers", "Councilmember", "Council Members", "Council Member", "Councilors", "Councilor",
           "Commissioners", "Commissioner", "Board Members", "Board Member", "Boardmembers", "Boardmember", "Directors",
           "Director", "Trustees", "Trustee", "Supervisors", "Supervisor", "Members", "Member", "Alternates", "Alternate")
@@ -137,6 +144,72 @@ def split_names(text: str) -> list[str]:
         i += 1
     parts.append(current)
     return [collapse(p).strip(" .;") for p in parts if collapse(p).strip(" .;")]
+
+
+# Courtesy titles and remote-attendance markers printed around a name in vote lists: "Ms. Lee", "Dr. Robert Smith",
+# "Wong (via Zoom)", "Clement (via teleconference)", "Brown (zoom)".
+HONORIFIC = re.compile(r"^(?:Mr|Mrs|Ms|Mx|Dr)\.?\s+")
+REMOTE = re.compile(r"\s*\((?:(?:via|by|over)\s+[^)]*|remote(?:ly)?|zoom|teleconference|telephonic(?:ally)?|virtual(?:ly)?)\)",
+                    re.I)
+
+
+def clean_name(text: str) -> str:
+    """A printed name without its titles, courtesy title, or remote marker: "Vice Chair Dr. Lee (via Zoom)" -> "Lee"."""
+    text = collapse(REMOTE.sub("", text)).strip(" .;")
+    while True:
+        title, rest = strip_title(text)
+        if title is None and (m := HONORIFIC.match(rest)):
+            rest = rest[m.end():]
+        if rest == text:
+            return text
+        text = rest
+
+
+def _words(name: str) -> list[str]:
+    """A name's words for matching, a hyphen counting as a space ("Ramirez-Thomas" -> ["ramirez", "thomas"])."""
+    return member_key(re.sub(r"[-‐‑–]", " ", name)).split()
+
+
+def match_member(printed: str, members: dict[str, dict]) -> str | None:
+    """The key of the roll-call member a printed name stands for, or None; never a guess between two members.
+
+    ``members`` maps member keys to ``{"name", ...}``. In order: the same key; the only member whose name ends with the
+    printed words or whose words end the printed name ("Smith" or "J. Smith" for "Jane Smith", "Ramirez Thomas" or
+    "Ramirez -Thomas" for "Maria Ramirez-Thomas", "Jane Smith" for "Smith"); the only member with the printed surname
+    and first name or initial ("Dave Smith" for "David Smith" when no other Smith is present); the only member within
+    one letter of it (five letters or more), for a misspelling ("Jinkins" for Jinkens), or a surname one letter from
+    the only full name ending in one like it ("Darzykiewicz" for "Robert Darzynkiewicz")."""
+    key = member_key(printed)
+    if key in members:
+        return key
+    words = _words(printed)
+    if not words:
+        return None
+    named = {k: _words(m.get("name") or k) for k, m in members.items()}
+
+    def ends(theirs: list[str]) -> bool:
+        n = min(len(theirs), len(words))
+        return bool(theirs) and theirs[-n:] == words[-n:]
+    found = [k for k, theirs in named.items() if ends(theirs)]
+    if len(found) == 1:
+        return found[0]
+    if len(words) > 1:
+        same = [k for k, theirs in named.items() if theirs and theirs[-1] == words[-1]]
+        if len(same) > 1:  # two members share the surname: only the first name or its initial tells them apart
+            first = words[0]
+            same = [k for k in same if len(named[k]) > 1 and (named[k][0] == first or (len(first) == 1
+                                                                                         and named[k][0][0] == first))]
+        if len(same) == 1:
+            return same[0]
+    if len(key) >= 5:
+        close = [k for k in members if len(k) >= 5 and edit_distance(k, key, 1) <= 1]
+        if len(close) == 1:
+            return close[0]
+    if len(words) == 1 and len(words[0]) >= 5:  # a misspelt surname against full names ("Darzykiewicz")
+        close = [k for k, theirs in named.items() if len(theirs) > 1 and edit_distance(theirs[-1], words[0], 1) <= 1]
+        if len(close) == 1:
+            return close[0]
+    return None
 
 
 def edit_distance(a: str, b: str, limit: int = 2) -> int:
@@ -245,23 +318,106 @@ _EXCEPTION = re.compile(r"^(?P<name>.+?)\s*\((?:on\s+)?items?\s+(?P<items>[\w.]+
 NONE = re.compile(r"^(?:none|n/a|-+|—)$", re.I)
 
 
-def vote_names(label: str, text: str) -> tuple[list[dict], str | None]:
-    """``[{"name", "vote", "item"}]`` for one vote line: "No: Robbins (item 6)" -> one "no" vote for item 6 only."""
-    vote = VOTE_LABELS[re.sub(r"\s*\(", " (", label).casefold()]
-    text = collapse(text)
-    if not text or NONE.match(text):
+def _label_key(label: str) -> str:
+    return collapse(re.sub(r"\s*\(", " (", label)).casefold()
+
+
+def vote_names(label: str, text: str, labels: dict[str, str] = VOTE_LABELS) -> tuple[list[dict], str | None]:
+    """``[{"name", "vote", "item"}]`` for one vote line: "No: Robbins (item 6)" -> one "no" vote for item 6 only.
+
+    Names may carry titles, a courtesy title, or a remote marker ("Director Wong (via Zoom)"), and be separated by
+    commas, "and", or semicolons; "None" is no name."""
+    vote = labels[_label_key(label)]
+    text = collapse(text.replace(";", ","))
+    if not text or NONE.match(text.strip(" .")):
         return [], None
     votes = []
     for part in split_names(text):
         items = [None]
+        part = collapse(REMOTE.sub("", part))
         if m := _EXCEPTION.match(part):
             part = m["name"]
             items = [i.strip().rstrip(".") for i in re.split(r"\s*(?:,|and|&)\s*", m["items"]) if i.strip()]
-        name = strip_title(part)[1]
+        name = clean_name(part)
         if not NAME.match(name):
             return [], f"vote name {part!r} not understood"
         votes += [{"name": name, "vote": vote, "item": item} for item in items]
     return votes, None
+
+
+class Lists(NamedTuple):
+    """Labelled name lists as ``read_lists`` reads them."""
+    lists: dict[str, list[str]]  # {vote: [names]} for each vote printed, a "None" list as []
+    votes: list[dict]            # [{"name", "vote", "item"}], in printed order
+    error: str | None
+    end: int                     # index of the first line after the lists
+    quote: str                   # one line per label, "AYES: Bender, Randall, Finn", whitespace collapsed
+
+
+@lru_cache(maxsize=16)
+def _label_pattern(keys: tuple[str, ...]) -> re.Pattern:
+    alternatives = "|".join(re.escape(k).replace(r"\ ", r"\s*") for k in sorted(keys, key=len, reverse=True))
+    return re.compile(r"(?<![\w(])(?P<label>" + alternatives + r")\s*:", re.I)
+
+
+def _continues(previous: str, line: str) -> str | None:
+    """How ``line`` continues a name list wrapped after ``previous``, or None: joined with a space when the list broke
+    after a comma, "and", or a title ("Vice Mayor" / "Henderson"); with a comma when the line is itself only names."""
+    previous = previous.rstrip()
+    last = split_names(collapse(previous.replace(";", ",")))
+    if not previous or re.search(r"(?:[,;]|\band|&)$", previous) or (last and strip_title(last[-1])[1] == ""):
+        return " "
+    parts = split_names(collapse(line.replace(";", ",")))
+    if parts and all(NAME.match(clean_name(p)) or NONE.match(p) for p in parts):
+        return ", "
+    return None
+
+
+def read_lists(lines: list[str], start: int = 0, end: int | None = None, *, labels: dict[str, str] = VOTE_LABELS,
+               stop: re.Pattern | None = None) -> Lists:
+    """The labelled name lists that begin at ``lines[start]``: ``AYES: …``, ``NOES: …``, ``ABSENT: …``.
+
+    ``labels`` maps each printed label, case-folded, to a vote (``VOTE_LABELS`` by default). A label may follow
+    another on the same line ("ABSENT: Wilson ABSTAIN: None"). A list wrapped onto the next line continues there when
+    the line before ended on a comma, "and", or a title, or the line is only names; a blank line ends the lists unless
+    the next line starts with a label; a line matching ``stop`` always ends them. Names are read as ``vote_names``
+    reads them. Nothing is read (``error`` set, ``end == start``) when ``lines[start]`` does not start with a label.
+    Reading stops before ``lines[end]`` when ``end`` is given."""
+    pattern = _label_pattern(tuple(labels))
+    segments: list[list[str]] = []
+    limit = len(lines) if end is None else min(end, len(lines))
+    i = start
+    while i < limit:
+        line = lines[i].strip()
+        if not line:
+            j = i + 1
+            while j < limit and not lines[j].strip():
+                j += 1
+            if segments and j < limit and pattern.match(lines[j].strip()):
+                i = j
+                continue
+            break
+        found = list(pattern.finditer(line))
+        if found and found[0].start() == 0:
+            for n, m in enumerate(found):
+                end = found[n + 1].start() if n + 1 < len(found) else len(line)
+                segments.append([m["label"], line[m.end():end].strip()])
+        elif not segments or (stop is not None and stop.search(line)) or not (joint := _continues(segments[-1][1], line)):
+            break
+        else:
+            segments[-1][1] += joint + line
+        i += 1
+    if not segments:
+        return Lists({}, [], "no labelled list", start, "")
+    votes, lists, error = [], {}, None
+    for label, text in segments:
+        found, problem = vote_names(label, text, labels)
+        error = error or problem
+        votes += found
+        names = lists.setdefault(labels[_label_key(label)], [])
+        names += [v["name"] for v in found if v["name"] not in names]
+    quote = "\n".join(collapse(f"{label}: {text}") for label, text in segments)
+    return Lists({} if error else lists, [] if error else votes, error, i, quote)
 
 
 _RECORD = re.compile(r"\b(?P<kind>Motion|Resolution|Ordinance)\s+(?:No\.\s*)?(?P<number>\d{4}-\d*)")
@@ -277,6 +433,61 @@ def records(text: str) -> list[dict]:
         if entry not in found:
             found.append(entry)
     return found
+
+
+# ---- agenda items ---------------------------------------------------------------------------------------------------
+
+TITLE_AGREEMENT = 0.6  # share of distinctive title words one title must find in the other
+
+
+def title_agrees(agenda_titles: list[str], printed: str | None) -> bool:
+    """Whether a title printed in the minutes agrees with one of an agenda item's titles (either way round)."""
+    if not printed:
+        return False
+    return any(max(title_overlap(t, printed), title_overlap(printed, t)) >= TITLE_AGREEMENT for t in agenda_titles if t)
+
+
+class AgendaItems:
+    """A meeting's numbered agenda items, for matching an item heading the minutes print.
+
+    A heading always needs a title that agrees with an agenda item's, so a numbered list of speakers or announcements
+    is never read as an item. ``match`` takes the heading's number and title:
+
+    - a number that is an agenda item's whose title agrees is that item, wherever the minutes print it (items heard
+      out of agenda order keep their numbers);
+    - otherwise, a title that agrees with exactly one numbered agenda item is that item: a heading with no number (the
+      maintainer's decision of 2026-12-17), or one printed with a stale or wrong number;
+    - otherwise nothing: no agenda item, or several, agree.
+    """
+
+    def __init__(self, agenda: list[dict]):
+        self.items: dict[str, dict] = {}
+        for item in agenda:
+            if item.get("number"):
+                self.items.setdefault(norm_number(item["number"]), item)
+
+    def titles(self, number: str) -> list[str]:
+        item = self.items.get(number) or {}
+        return [t for t in (item.get("title"), item.get("full_title")) if t]
+
+    def by_title(self, printed: str | None) -> list[str]:
+        """The numbers of the agenda items whose titles agree with ``printed``."""
+        return [n for n in self.items if title_agrees(self.titles(n), printed)]
+
+    def match(self, number: str | None, title: str | None) -> tuple[str | None, str | None]:
+        """``(agenda number, None)``; ``(agenda number, note)`` when matched by title alone despite a printed number;
+        ``(None, reason)`` when no single agenda item agrees."""
+        printed = norm_number(number) if number else None
+        if printed and printed in self.items and title_agrees(self.titles(printed), title):
+            return printed, None
+        found = self.by_title(title)
+        if len(found) == 1:
+            return found[0], (f"item printed as {number} matched to agenda item {found[0]} by its title" if printed
+                              else None)
+        what = f"item {number}" if printed else f"heading {collapse(title or '')[:80]!r}"
+        if not found:
+            return None, f"{what} does not match a stored agenda item"
+        return None, f"{what} agrees with more than one agenda item ({', '.join(found[:4])})"
 
 
 # ---- registry -------------------------------------------------------------------------------------------------------

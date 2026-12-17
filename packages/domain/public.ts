@@ -53,7 +53,10 @@ export interface MinutesAction {
   records: { kind: string; number: string | null }[];
   /** Page of the minutes the action is printed on. */
   page: number | null;
-  /** The minutes (always a PDF) opened at `page`; the meeting's `minutesUrl` with its `#page=` replaced. */
+  /**
+   * The minutes (always a PDF) opened at `page`: the meeting's `minutesUrl` with its `#page=` replaced, or the draft's
+   * link when the draft's reading was kept over an approved copy that read worse (then `minutesStatus` is `draft`).
+   */
   url: string;
   /** The minutes read were a draft or the approved copy (decision 0025); a draft must be labelled as one. */
   minutesStatus: 'approved' | 'draft';
@@ -69,8 +72,13 @@ export interface MinutesMotion {
   seconder: string | null;
   /** The motion's result line as printed, e.g. "Passed the Consent Agenda, excluding item 7"; null when not printed. */
   result: string | null;
-  /** Read from `result`; null when the minutes print no result line. */
+  /**
+   * Read from `result`. When the minutes print no result line but name the votes, the votes decide it (more yes than
+   * no: passed, otherwise failed) and `outcomeInferred` is true; null when neither says.
+   */
   outcome: 'passed' | 'failed' | null;
+  /** True when `outcome` was inferred from the votes because the minutes print no result line; absent otherwise. */
+  outcomeInferred?: true;
   /**
    * `parser`: read by the format's deterministic parser; `ai`: read with Claude's help where the minutes departed from
    * their usual layout. Both passed the same validation against the roll call and the agenda, so the site shows them alike.

@@ -1,0 +1,282 @@
+{
+ "description": "South Tahoe Public Utility District Board minutes, December 3, 2026: the draft in the December 17, 2026 agenda packet, pages 40-54, exactly as the votes step reads it from the stored packet text (15 pages from the first minutes page; the minutes end at ADJOURNMENT on page 43 and the rest is packet material). Covers a consent item moved to item 6a, consent items printed as 5.a-5.c while the agenda stores them as 4.a-4.c, and two items titled Election of Board Officers (7.b, 7.c). Page text from pdftotext -layout as staff_reports.read_pdf(url, columns=False) extracts it (public agency document, for tests).",
+ "text_scope": "Every page the step reads, pages 40-54 of the packet.",
+ "meeting": {
+  "id": "stpud:2026-12-03",
+  "agency_id": "stpud",
+  "source_id": "2026-12-03",
+  "title": "South Tahoe Public Utility District Board Meeting",
+  "local_date": "2026-12-03",
+  "official_url": "https://www.stpud.us/files/83954c9fd/2026.12.03+District+Board+Agenda.pdf",
+  "minutes_url": "https://www.stpud.us/files/1a82ab7f1/2026.12.17+District+Board+Agenda+Packet.pdf#page=40",
+  "minutes_status": "draft",
+  "minutes_note": "In the December 17, 2026 agenda packet, page 40"
+ },
+ "url": "https://www.stpud.us/files/1a82ab7f1/2026.12.17+District+Board+Agenda+Packet.pdf#page=40",
+ "sha256": "d44e82ce64c0415907450bab693c6c1dea2ccb256485b132ae42b2435f88966d",
+ "page_count": 15,
+ "agenda_items": [
+  {
+   "id": "stpud:2026-12-03:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER REGULAR MEETING – PLEDGE OF ALLEGIANCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "stpud:2026-12-03:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "ADMINISTER OATHS OF OFFICE",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "stpud:2026-12-03:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "COMMENTS FROM THE PUBLIC",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "stpud:2026-12-03:4.a",
+   "source_key": "4.a",
+   "number": "4.a",
+   "title": "SEPTEMBER 30, 2026 FISCAL YEAR TO DATE FINANCIAL STATEMENTS",
+   "full_title": null,
+   "section": "Corrections To The Agenda Or Consent Calendar",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "stpud:2026-12-03:4.b",
+   "source_key": "4.b",
+   "number": "4.b",
+   "title": "2026 PIONEER TRAIL WATERLINE PROJECT - REBID",
+   "full_title": null,
+   "section": "Corrections To The Agenda Or Consent Calendar",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "stpud:2026-12-03:4.c",
+   "source_key": "4.c",
+   "number": "4.c",
+   "title": "REGULAR BOARD MEETING MINUTES: November 17, 2026",
+   "full_title": null,
+   "section": "Corrections To The Agenda Or Consent Calendar",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "stpud:2026-12-03:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "ADOPTION OF CONSENT CALENDAR",
+   "full_title": null,
+   "section": null,
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "stpud:2026-12-03:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION",
+   "full_title": null,
+   "section": null,
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "stpud:2026-12-03:7.a",
+   "source_key": "7.a",
+   "number": "7.a",
+   "title": "2026 Certificates of Participation",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "stpud:2026-12-03:7.b",
+   "source_key": "7.b",
+   "number": "7.b",
+   "title": "Election of Board Officers",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "stpud:2026-12-03:7.c",
+   "source_key": "7.c",
+   "number": "7.c",
+   "title": "Election of Board Officers",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "stpud:2026-12-03:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "stpud:2026-12-03:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "BOARD MEMBER REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "stpud:2026-12-03:10.a",
+   "source_key": "10.a",
+   "number": "10.a",
+   "title": "Municipal Information Systems Association of California (MISAC) Award (Chris Skelly, IT Manager and MISAC State Board President )",
+   "full_title": null,
+   "section": "Staff/attorney Reports",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "stpud:2026-12-03:10.b",
+   "source_key": "10.b",
+   "number": "10.b",
+   "title": "Sustainable Groundwater Management Act Update (Mark Seelos, Water Resource Manager)",
+   "full_title": null,
+   "section": "Staff/attorney Reports",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "stpud:2026-12-03:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "GENERAL MANAGER REPORT",
+   "full_title": null,
+   "section": null,
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "stpud:2026-12-03:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "NOTICE OF PAST AND FUTURE MEETINGS/EVENTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "stpud:2026-12-03:13.a",
+   "source_key": "13.a",
+   "number": "13.a",
+   "title": "Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be held for conference with legal counsel regarding existing litigation: Yolo County Superior Court Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "stpud:2026-12-03:13.b",
+   "source_key": "13.b",
+   "number": "13.b",
+   "title": "Pursuant to Section 54956.9(d)(2) of the California Government Code, Closed Session may be held for conference with legal counsel regarding potential litigation (one case).",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "stpud:2026-12-03:unnumbered-20",
+   "source_key": "unnumbered-20",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 20,
+   "order": 20
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 40,
+   "text": "SOUTH TAHOE PUBLIC UTILITY DISTRICT\n  Joel Henderson, Director                            BOARD MEMBERS                     Kelly Sheehan, Director\n  Nick Haven, Vice President                       Shane Romsos, President                 Nick Exline, Director\n\n  Paul Peschel, Interim General Manager                                  Andrea Salazar, Chief Financial Officer\n\n\n                               REGULAR MEETING OF THE BOARD OF DIRECTORS\n                                   SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                            December 3, 2026\n                                                MINUTES\n\nThe South Tahoe Public Utility District Board of Directors met in a regular session, 2:00 p.m., at the\nDistrict Office, located at 1275 Meadow Crest Drive, South Lake Tahoe, California.\n\nROLL CALL: Board of Directors: President Romsos, Directors Haven, Sheehan, Henderson and Exline\nStaff: Ryan Lee, Andrea Salazar, Melonie Guttry, Paul Peschel, Robert Wakefield, Shelly Thomsen,\nMegan Colvey, Chris Skelly, Anthony Gregorich, Greg Dupree, Vincent Stagnaro, Judy Leon, Alex\nTyler, Trevor Coolidge, Brent Goligoski, Kyle Ostberg, Brian Bartlett, Mark Seelos,\nGuests: Jeff Land, Oppenheimer & Co. Inc.; Scott Ferguson, Jones Hall; Alex Handlers, Bartle Wells\nAssociates\n\n1. PLEDGE OF ALLEGIANCE:\n\n2. ADMINISTER OATHS OF OFFICE – Melonie Guttry administered the Oaths of Office for Directors\n   Shane Romsos, Nick Haven and Nick Exline.\n\n3. COMMENTS FROM THE PUBLIC: None\n\n4. CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR:\n\n   Melonie Guttry reported that there is a change to the Change Order amount for Item 4b - 2026\n   Pioneer Trail Waterline Project – Rebid and this Item needs to be pulled from Consent to Item 6a,\n   Consent Items Brought Forward for Separate Discussion/Action.\n\n5. ADOPTION OF CONSENT CALENDAR:\n\n   Moved Sheehan/Second Exline/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline Yes\n   to approve the Consent Calendar with changes as presented.\n\n   a. SEPTEMBER 30, 2026 FISCAL YEAR TO DATE FINANCIAL STATEMENTS\n       (Andrea Salazar, Chief Financial Officer)\n       Received and filed the September 30, 2026 Income Statement and Balance Sheet Reports."
+  },
+  {
+   "page_number": 41,
+   "text": "REGULAR BOARD MEETING MINUTES: December 3, 2026                                             PAGE – 2\n\n\n     b. 2026 PIONEER TRAIL WATERLINE PROJECT – REBID – This item was moved to Item 6a\n\n     c. REGULAR BOARD MEETING MINUTES: November 17, 2026\n        (Melonie Guttry, Executive Services Manager/Clerk of the Board)\n        Approved November 17, 2026, Minutes.\n\n6. CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION: None\n\n     a. Pioneer Trail Waterline Project – Rebid (Trevor Coolidge) – Trevor Coolidge provided details\n        regarding the 2026 Pioneer Trail Waterline Project – Rebid and addressed questions from the\n        Board. The Board congratulated staff on a great job completing two thirds of this high-profile\n        project. The difference in price is due to the number of gaskets used for this project.\n\n        Moved Sheehan/Second Exline/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n        Yes to approve Change Order No. 1 to Vinciguerra Construction, Inc. in the amount of\n        $218,627.56 and 2) authorize the Interim General Manager to execute Change Order No. 1.\n\n7.      ITEMS FOR BOARD ACTION:\n\n     a. 2026 Certificates of Participation (Andrea Salazar, Chief Financial Officer) - Andrea Salazar provided\n        details regarding the 2026 Certificates of Participation including projects to be financed and\n        debt financing overview and addressed questions from the Board. She provided anticipated\n        financing scheduling. Director Haven asked if there is a draft proforma for financing the District\n        can expect. Jeff Land provided information regarding the good faith estimate and explained\n        that there is a lot of volatility in the market presently.\n\n        Moved Exline/Second Sheehan/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n        Yes to approve Resolution No. 3351-26, a Resolution of the Board of Directors of the South\n        Tahoe Public Utility District authorizing the execution, delivery and sale of Water Revenue\n        Certificates of Participation to finance capital improvement projects and approving related\n        documents and actions not to exceed $16 million maximum principal amount.\n        There will be a\n\n\n     b. Election of Board Officers (Melonie Guttry, Executive Services Manager/Board Clerk) - Melonie Guttry\n        reported that she sent an email to the Board on November 25, requesting interest in serving as\n        the Board President for the 2027 calendar year. Shane Romsos is the only Board Member who\n        expressed interest in this role.\n\n        Directors Exline and Sheehan commented that they appreciate all the work President Romsos\n        has put into the General Manager recruitment as well as work on the Alpine County\n        Agreement.\n\n        Moved Haven/Second Henderson/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n        Yes to elect Shane Romsos as Board President for 2027 Calendar Year.\n\n     c. Election of Board Officers (Melonie Guttry, Executive Services Manager/Board Clerk) – Melonie Guttry\n        reported that she sent an email to the Board on November 25, requesting interest in serving as"
+  },
+  {
+   "page_number": 42,
+   "text": "REGULAR BOARD MEETING MINUTES: December 3, 2026                                          PAGE – 3\n\n\n          the Board Vice President for the 2027 calendar year. Nick Haven and Joel Henderson have\n          expressed interest in this role. Nominations are open for Board Vice President.\n\n          Directors Exline and Sheehan expressed their gratitude for all the efforts Vice President Haven\n          has put into the General Manager recruitment.\n\n          Moved Sheehan/Second Exline/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n          Yes to elect Nick Haven as Board Vice President for 2027 Calendar Year.\n\n8.        STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS: Nothing to report\n\n9.        BOARD MEMBER REPORTS:\n          Director Exline reported that he heard many positive comments regarding the Pioneer Trail\n          Waterline Project and congratulated staff on all their efforts. President Romsos echoed those\n          comments.\n          CPS, the consultant for the General Manager recruitment, has reported that there are\n          approximately 83 applicants for the permanent General Manager position.\n\n10.       STAFF/ATTORNEY REPORTS:\n          Chris Skelly provided information regarding the Municipal Information Systems Association of\n          California Award of Excellence and recognized the Information Technology (IT) staff for their\n          efforts in receiving the award. The Board congratulated the IT Department for this\n          achievement.\n\n          Mark Seelos provided a presentation regarding Periodic Evaluation Sustainable Groundwater\n          Management Act Update and addressed questions from the Board.\n\n11.       INTERIM GENERAL MANAGER REPORT:\n          Paul Peschel reported on several items:\n      •   Senate Bill 580 legislation has been passed into law and the District has learned that we may\n          need to adopt a policy addressing this Bill which will come before the Board in the near future.\n      •   On December 9, District staff will participate in a tabletop exercise in the case of an\n          emergency. The Executive Leadership team has been working with Kennedy Jenks in\n          preparation for this exercise and the final meeting with staff will be on Monday December 7,\n          to review the Emergency Operations Center Organizational Chart. Staff should be well\n          prepared for the tabletop exercise on December 9. There was a lot learned from Caldor Fire\n          emergency and there has been good collaboration amongst staff.\n\n12.       NOTICE OF PAST AND FUTURE MEETINGS/EVENTS\n\n13.       BREAK AND ADJOURN TO CLOSED SESSION: 2:57 p.m.\n\nRECONVENE TO OPEN SESSION: 3:44 p.m.\n\n      a. Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be\n         held for conference with legal counsel regarding existing litigation: Yolo County Superior Court\n         Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.\n\nNo reportable Board Action."
+  },
+  {
+   "page_number": 43,
+   "text": "REGULAR BOARD MEETING MINUTES: December 3, 2026                                 PAGE – 4\n\n\n      b. Pursuant to Section 54956.9(d)(2) of the California Government Code, Closed Session may\n         be held for conference with legal counsel regarding potential litigation (one case)\n\nNo reportable Board Action.\n\nRECONVENE TO OPEN SESSION: 3:45 p.m.\n\n\nADJOURNMENT: 3:46 p.m.\n\n                                                   _______________________________________\n                                                   Shane Romsos, Board President\n                                                   South Tahoe Public Utility District\n\n___________________________________________\nMelonie Guttry, Executive Services Manager/\nBoard Clerk\nSouth Tahoe Public Utility District"
+  },
+  {
+   "page_number": 44,
+   "text": "Interim General Manager\n                                                                                          Paul Peschel\n\n                                                                                             Directors\n                                                                                           Nick Haven\n                                                                                        Shane Romsos\n                                                                                       Joel Henderson\n                                                                                        Kelly Sheehan\n                                                                                           Nick Exline\n\n\n\n\n                                    BOARD AGENDA ITEM 7a\n\n\nTO:                        Board of Directors\n\nFROM:                      Mark Seelos, Water Resources Manager\n\nMEETING DATE:              December 17, 2026\n\nITEM – PROJECT NAME:       Sunset and Tanglewood Well Control Buildings\n\nREQUESTED BOARD ACTION: (1) Approve the Scope of Work from Wilson Engineers, LLC\nto complete engineering design for the Sunset and Tanglewood Well Control Buildings\nand Infrastructure Project; and (2) Authorize the Interim General Manager to execute\nTask Order No. 3 with Wilson Engineers, LLC in the amount of $815,200.\n\nDISCUSSION: In September 2026, the District issued a Request for Proposals (RFP) to\nprovide technical and design services for the Sunset and Tanglewood Well Control\nBuildings and Infrastructure Project. Proposals were due on November 13, 2026.\n\nThe District received five proposals. Engineering and Operations staff evaluated each\nproposal based on qualifications, relevant project experience, technical approach,\nand fee. Staff interviewed three firms on December 3, 2026. Staff recommends Wilson\nEngineers based on its evaluation of best overall value.\n\nBackground\nThe Tanglewood and Sunset Well Control Buildings and Infrastructure Project will provide\ndesign services for two municipal groundwater production facilities serving the District’s\nwater system.\n\nTanglewood Well is a new production well at 936 and 942 Tanglewood Drive in the\nHighland Woods neighborhood. Constructed in 2026, the well can produce more than\n3,000 gallons per minute (gpm). The Project will include a well control building, process\nequipment, electrical service, controls, and connection to the District distribution\nsystem. It will also replace aging water mains between the site and Lake Tahoe\nBoulevard and extend underground 480-volt power from the nearest Liberty Utilities\nsource.\n\nSunset Replacement Well is being constructed to replace Sunset Well No. 1 at 885\nSunset Drive. The replacement well can produce more than 3,000 gpm and will improve\nsupply reliability while addressing capacity and pressure deficiencies in the west side of"
+  },
+  {
+   "page_number": 45,
+   "text": "Mark Seelos\nPage 2\nDecember 17, 2026\n\n\n\n\nthe Stateline/Main pressure zone. The Project includes acquisition of an approximately\n10,000-square-foot parcel created through subdivision, construction of a new well\ncontrol building, and associated mechanical, electrical, controls, and site\nimprovements. The new facility will replace the existing wellhouse, which is in poor\ncondition due to extensive corrosion, and connect to the existing 12-inch PVC water\nmain.\n\nBoth facilities will be designed as secure, durable, and maintainable unattended water-\nsupply facilities appropriate for the Tahoe environment. The design will incorporate\nneighborhood-compatible architecture, snow-load and freeze protection, drainage,\nsecurity, maintenance access, Supervisory Control and Data Acquisition (SCADA)\nintegration, pump-to-waste storage and controlled sanitary sewer discharge.\n\nScope of Work\nWilson Engineers will prepare a Basis of Design Report and construction bid documents\nfor both sites. Design includes well pumping and disinfection systems, control buildings,\nelectrical service and utility coordination, controls and SCADA integration, pump-to-\nwaste facilities, and water main improvements. The task order also includes California\nEnvironmental Quality Act documentation and permitting support as needed,\nassistance with major equipment selection and potential advance purchase, and\nsupport during bidding and construction.\n\nSchedule\nDesign is scheduled to begin in January 2027. Staff anticipates requesting Board\nauthorization to bid in January 2028. Construction is anticipated to begin in spring 2028\nat Tanglewood and in spring 2029 at Sunset.\n\n\n\n\nSCHEDULE: Upon Board Approval\nCOSTS:    $815,200\nACCOUNT NO: 20.30.8681/SSWRBD & 20.30.7006/TNGLWD\nBUDGETED AMOUNT AVAILABLE:        20.30.8681 – FY27 Budget Available $252,332;\n20.30.7006 – FY27 Budget Available ($30,326); Additional funding by water Certificate\nof Participation funds scheduled to close in February 2027.\nIDENTIFIED CAPITAL IMPROVEMENT PROJECT (CIP): ☒ Yes           ☐ No   ☐ N/A\nATTACHMENTS: Wilson Engineers Scope of Work\n___________________________________________________________________________________\nCONCURRENCE WITH REQUESTED ACTION:                             CATEGORY: Water\nGENERAL MANAGER:           YES                NO\nCHIEF FINANCIAL OFFICER:   YES                NO______________"
+  },
+  {
+   "page_number": 46,
+   "text": "December 4, 2026\n\nVia Email\n\nMark Seelos, Water Resources Manager\nSOUTH TAHOE PUBLIC UTILITY DISTRICT\n1275 Meadow Crest Drive\nSouth Lake Tahoe, CA 96150\n\n                                           Scope of Services\n                Tanglewood and Sunset Well Control Buildings and Infrastructure Design\n                Professional Engineering Services – Basis of Design through Construction\n\nDear Mark,\n\nThank you for your continued confidence in selecting Wilson Engineers to provide\nprofessional engineering services for the Tanglewood and Sunset Well Control Buildings and\nInfrastructure Design Project.\n\nOn behalf of Wilson Engineers (Wilson), we are pleased to submit our scope and fee proposal\nfor the Tanglewood Well and Sunset Replacement Well. Based on the Request for Proposals\n(RFP), the associated site visit held on October 19, 2026, and our submitted response to the\nRFP, we understand the District’s need to increase firm groundwater capacity, improve\ndistribution pressure reliability, and provide facilities that fit the surrounding neighborhoods\nand can be safely operated and maintained. The following scope identifies the\nimprovements and services included for both well sites:\n\nI. PROJECT UNDERSTANDING\n    • Proposed Well Control Buildings and Infrastructure\n          1. Equip the Tanglewood Well and Sunset Replacement Well as municipal drinking\n             water sources. Use approximately 2,000–3,000 gpm per well for preliminary design\n             and verify operating capacity using completed aquifer tests, water quality data,\n             and District system modeling.\n          2. Provide well pumps, motors, column assemblies, discharge piping, valves,\n             metering, sampling, disinfection, and pump-to-waste facilities. Coordinate the final\n             pump type and operating range with District staff.\n          3. Design the replacement water main from Tanglewood to Lake Tahoe Boulevard\n             and the underground Liberty Utilities power extension. Evaluate the preliminary 14-\n             inch steel main and utility route against hydraulic requirements, available rights-of-\n             way, utility clearances, and restoration impacts.\n          4. Connect Sunset to the existing 12-inch PVC main, subject to capacity verification.\n             Evaluate the existing 480-volt service and transformer and coordinate upgrades\n             with Liberty Utilities. Develop the site layout around verified property rights and\n             maintain existing water service during tie-ins.\n\nS:\\PROPOSALS\\Water-Wastewater\\South Tahoe Public Utilities District\\STPUD Tanglewood and Sunset\nWells\\STPUD_Tanglewood_and_Sunset_Scope_and_Fee_ProposalF_v1.docx"
+  },
+  {
+   "page_number": 47,
+   "text": "Mark Seelos\n                                                                 SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                       Page 2 of 10\n                                                                                December 4, 2026\n\n\n\n\n       5. Design mountain modern wellhouses, site improvements, electrical power and\n          standby power provisions, and controls that integrate with the District’s supervisory\n          control and data acquisition (SCADA) system.\n   •   Environmental Review and Permitting. Wilson will lead preparation of the\n       environmental and engineering submittals, coordinate with the District and reviewing\n       agencies, and incorporate applicable permit and mitigation requirements into the\n       design.\n   •   Bidding, Construction, and Closeout. Wilson will prepare separate bid-ready packages\n       and provide engineering assistance during bidding and construction for each facility.\n       Tanglewood will be bid and constructed first. Wilson will review the Sunset package\n       before its later advertisement and prepare record drawings for each project.\n\nII. ASSUMPTIONS/EXCLUSIONS\nThe following assumptions form the basis of this scope and fee.\n   •   District Information and Property Rights. The District will provide design-ready site\n       surveys in CAD, well test and completion information, water quality data, utility\n       records, design and SCADA standards, and access to hydraulic models or modeling\n       staff. The District will secure property rights, easements, and access needed for the\n       improvements. Sunset’s proposed 100-foot by 100-foot acquisition remains a design\n       dependency. Wilson will identify required easements and off-site impacts.\n   •   Environmental Review and Public Involvement. The fee assumes an Initial\n       Study/Mitigated Negative Declaration (IS/MND) under the California Environmental\n       Quality Act (CEQA). The District will serve as CEQA lead agency and manage\n       noticing, official consultation, public engagement, and adoption. Wilson and NCE will\n       prepare supporting materials, coordinate technical responses, and provide technical\n       and public-meeting support. A change in the CEQA pathway or materially expanded\n       studies will require a scope amendment.\n   •   Permits and Utility Charges. Wilson will coordinate and prepare engineering materials\n       and applications as described in Tasks 2 and 5. The District will provide owner\n       signatures, operational information, and applicant authorizations as required. Agency\n       application or permit fees, utility charges, and property acquisition costs are District\n       costs.\n   •   Treatment. The base scope includes 12.5% liquid sodium hypochlorite disinfection at\n       both sites. Wilson will evaluate allowances for future treatment. If source testing or\n       Division of Drinking Water (DDW) review identifies treatment beyond disinfection,\n       Wilson and the District will define the additional design scope and fee by amendment.\n   •   Field Verification and Construction Testing. Wilson’s scope includes Tanglewood route\n       survey and design-phase geotechnical investigations at both sites. The fee assumes\n       separate authorization for contractor utility potholing if required. The District will\n       provide geotechnical construction services and testing, including compaction,\n       concrete, and pavement testing. Wilson’s construction-phase engineering, site\n       observations, and startup support are described under Task 4.\n   •   Existing Sunset Well. Wilson will coordinate interfaces, isolation, access, and service\n       continuity with the District. The District will confirm the disposition of Sunset Well No. 1 at"
+  },
+  {
+   "page_number": 48,
+   "text": "Mark Seelos\n                                                                 SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                       Page 3 of 10\n                                                                                December 4, 2026\n\n\n\n\n       kickoff. Any separate well abandonment design will require a scope and fee\n       amendment.\n   •   Construction Services. The contractor is responsible for construction means, methods,\n       sequencing, and safety. Full-time resident inspection, contractor claims analysis,\n       litigation assistance, and services beyond the Task 4 allowances require separate\n       authorization.\n\nProfessional Services\nThis Scope of Professional Services defines the tasks Wilson Engineers will perform and the\nDistrict’s responsibilities. Upon authorization, the scope and fee will be incorporated into a\nTask Order under the District’s Master Services Agreement for Consulting Services.\n\nTASK 1.0 DATA COLLECTION, REVIEW, AND BASIS OF DESIGN REPORT\nSubtask 1.1 Collect and Review Data & Reports.\nWilson will collect and review available site surveys, well completion reports, step-drawdown\nand constant-rate tests, water quality data, utility as-builts, water and sewer model\ninformation, prior design documents, and District standards for equipment, instrumentation,\nand controls. Wilson will reconcile well records and site information and identify outstanding\ndata required for design.\nSubtask 1.2 Kickoff Meeting and Initial Site Visits.\nWilson will meet with District engineering, operations, treatment, distribution, wastewater, and\nelectrical/instrumentation staff to review the project scope, schedule, and decisions. The\nteam will visit both sites and confirm access, existing infrastructure, and operational\nconstraints. The following subtasks will be accomplished:\n   •   Introduce key team members and establish lines of communication;\n   •   Review the project scope and schedule;\n   •   Review available data and identify gaps in data that may be required;\n   •   Review key issues, such as pump type and operating range, disinfection, standby\n       power, preferred equipment, sewer discharge limits, and maintenance practices;\n   •   Review wellhouse concepts, utility coordination, environmental and permit\n       responsibilities, property rights, funding milestones, and construction sequencing; and\n   •   Wilson will prepare and distribute meeting minutes to the attendees.\nSubtask 1.3 Tanglewood Utility Survey.\nWilson will survey the proposed water main and underground power corridors and tie the\nwork to District-provided survey control. The survey will locate visible utilities, surface features,\naccess points, and elevations needed for design and will provide a CAD base map for the\nutility plans and profiles.\nSubtask 1.4 Geotechnical Investigations.\nWilson will coordinate the field program and incorporate the recommendations into the\ndesign. Construction Materials Engineers (CME) will provide the investigations and reports\ndescribed in Subtask 5.2. Wilson will track seasonal field access and reconcile findings with\npreliminary assumptions before advancing affected foundations, structures, and earthwork."
+  },
+  {
+   "page_number": 49,
+   "text": "Mark Seelos\n                                                                SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                      Page 4 of 10\n                                                                               December 4, 2026\n\n\n\n\nSubtask 1.5 Basis of Design Report.\nWilson will prepare a Basis of Design Report documenting existing conditions, objectives,\napplicable design criteria and codes, alternatives and recommendations, preliminary\nlayouts, cost and schedule, agency approvals, and decisions needed to advance design. As\npart of this effort, the following subtasks will be performed:\n   •   Evaluate well yield, static and pumping levels, distribution system pressures, system\n       curves, simultaneous operation, and preliminary pump duty points in coordination with\n       District modeling staff.\n   •   Compare feasible pump and motor configurations and confirm the suitability of the\n       District’s preferred lineshaft vertical turbine pumps for efficiency, reliability, vibration,\n       noise, and maintenance. Establish preliminary wellhead piping, surge protection,\n       pump removal, and equipment access requirements.\n   •   Develop preliminary building and site layouts, disinfection and pump-to-waste\n       concepts, local and remote operating strategies, and electrical and standby power\n       concepts.\n   •   Begin coordination with Liberty Utilities on capacity, service voltage, metering,\n       transformers, points of connection, off-site improvements, easements, preliminary utility\n       costs, temporary construction power, and lead times.\n   •   Evaluate Tanglewood main and power alignments, verify Sunset’s proposed water\n       and power connections, and confirm with District staff the allowable sewer discharge\n       rates and preliminary storage requirements for both sites.\n\n       Budget We offer this task for a lump sum amount of $89,100.\n\n       Timing Begin upon written authorization. Target the Basis of Design Report for\n              March 2027. Seasonal geotechnical fieldwork is anticipated in May\n              2027, with findings incorporated as the design progresses.\n\n Deliverables       •   Kickoff and site visit minutes and action list.\n                    •   Tanglewood utility survey and CAD base map.\n                    •   Basis of Design Report. Geotechnical reports are listed under\n                        Task 5.\n\nTASK 2.0 DESIGN PHASE\nSubtask 2.1 30% Design Plans, Specifications, & Cost Estimate.\nBased on the approved Basis of Design Report, Wilson will develop 30% drawings and an\nopinion of probable construction cost for each facility. The submittal will establish the design\nintent, major equipment, interfaces, and layouts for District review. Efforts under this task will\ninclude:\n1. Process and hydraulic design\n    • Confirm pump and motor duty points, bowl setting, submergence, column assembly,\n       variable-frequency drive (VFD) operating range, and pump-to-waste duty. Lay out\n       wellhead piping with isolation and pump control valves, flow metering, pressure\n       monitoring, sampling, air/vacuum and surge protection, and downhole disinfection\n       recirculation as applicable."
+  },
+  {
+   "page_number": 50,
+   "text": "Mark Seelos\n                                                              SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                    Page 5 of 10\n                                                                             December 4, 2026\n\n\n\n\n   •   Develop sodium hypochlorite storage, feed, containment, and monitoring criteria.\n       Evaluate space, utility connections, drainage, containment, and control provisions for\n       future treatment based on source-water results and DDW review.\n   •   Size below-grade pump-to-waste storage using the expected inflow and District-\n       approved sewer release rate. Establish provisions for a purge-line air gap, backflow\n       protection, isolation, ventilation, cleaning access, metered discharge, high-level\n       alarms, and shutdown interlocks.\n2. Civil and site design\n    • Prepare preliminary site, grading, drainage, demolition, utilities, and restoration plans.\n         Confirm connection points, tie-in sequencing, construction access, and conflicts.\n         Develop preliminary plans and profiles for the Tanglewood water main and\n         underground power alignment and verify Sunset connection requirements.\n3. Architectural, landscape, and structural design\n    • Develop mountain modern elevations and building layouts for both wellhouses and\n       incorporate District and public feedback. Address site screening, sound attenuation,\n       landscaping, operator accessibility, equipment removal, chemical deliveries, security,\n       site accessibility, fire and life safety, snow loading, and maintenance access. Establish\n       structural systems and preliminary foundation concepts.\n4. Building mechanical design\n    • Develop HVAC concepts for freeze protection, heat loads, ventilation, humidity and\n        condensation control, and protection of the electrical, control, and chemical feed\n        areas.\n5. Electrical, instrumentation, and controls design\n    • Prepare preliminary electrical load calculations, single-line diagrams, service and\n       motor control arrangements, interior and exterior lighting concepts, and standby\n       power recommendations. Confirm Liberty Utilities’ service requirements and evaluate\n       generator capacity, transfer equipment, noise, and screening.\n    • Prepare preliminary piping and instrumentation diagrams (P&IDs) and establish control\n       and communication requirements for integration with the District’s Motorola remote\n       telemetry units (RTUs). Define safe local operation on communications loss and identify\n       monitoring, alarm, logging, and trending needs.\nSubtask 2.2 30% Design Review Meeting.\nFollowing District review, Wilson will present the proposed site and building layouts, pump\nselection, disinfection, control strategy, utility routing, construction cost, and decisions\nneeded to advance design. Wilson will document comments and decisions in the meeting\nminutes and comment response log.\nSubtask 2.3 60% Design Plans, Specifications, & Cost Estimate.\nWilson will address 30% comments and develop coordinated 60% design drawings, major\nequipment specifications, calculations, and updated opinions of probable construction cost.\nThe submittal will define major equipment and construction requirements in sufficient detail\nfor the District to review design intent. Efforts under this task will include:\n   •   Advance site plans, utility plans and profiles, grading, drainage, demolition and\n       restoration, tie-in and sequencing details, and landscape and screening design."
+  },
+  {
+   "page_number": 51,
+   "text": "Mark Seelos\n                                                               SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                     Page 6 of 10\n                                                                              December 4, 2026\n\n\n\n\n   •   Advance wellhouse floor plans, elevations, sections, structural and foundation design,\n       equipment clearances, wellhead and process piping, tank and sewer connections,\n       HVAC, and equipment schedules.\n   •   Advance utility service, power distribution, standby power, grounding, surge\n       protection, lighting, panel schedules, motor controls, working clearances, and\n       applicable labeling and arc-flash design provisions.\n   •   Develop P&IDs, control narratives, sequences of operation, functional descriptions,\n       SCADA point lists, and alarm setpoints with District electrical/instrumentation and\n       operations staff. Address startup, pump-to-waste, distribution, shutdown, standby\n       power, and loss of communications. Include flow, pressure, water level, pump and\n       valve status, power, intrusion and security alarms, and evaluate vibration, motor\n       temperature, tank level, and sewer flow monitoring.\nSubtask 2.4 60% Design Review Meeting.\nWilson will meet with the District to review the updated design, control narratives, equipment\nspecifications, utility requirements, and cost. Wilson will document decisions and track\nresponses to review comments.\nSubtask 2.5 Pre-Procurement Package.\nWilson will identify critical and long-lead items such as pumps, transformers, electrical gear,\nand generators, and review procurement timing and responsibilities with the District. The\nproposed fee includes preparation of a pre-procurement package for the equipment\nselected with the District for owner procurement and contractor installation. Wilson will\ncoordinate interfaces, delivery, warranties, and installation requirements with the\nconstruction documents.\nSubtask 2.6 90% Design Plans, Specifications, & Cost Estimate.\nWilson will complete coordinated plans, specifications, calculations, and updated opinions\nof probable construction cost for both facilities. Wilson will address prior District and agency\ncomments, incorporate available mitigation and permit conditions, and review\nconstructability, utility conflicts, maintainability, tie-in sequencing, and interdisciplinary\ninterfaces. Specifications will define contractor and system integrator responsibilities for\nprogramming, testing, startup, and acceptance.\nSubtask 2.7 90% Design Review Meeting.\nWilson will meet with the District to review near-final documents and record decisions and\ncomment responses for incorporation into the final packages. Each design milestone\nincludes independent technical and interdisciplinary review, meeting minutes, presentation\nmaterials as applicable, and a comment response log.\nPermitting and Funding Coordination.\nThroughout design, Wilson will maintain a permit and approvals matrix and coordinate\nrequired applications, technical exhibits, and responses to agency comments in\ncoordination with the District. Anticipated approvals include full TRPA permits for both sites,\nDDW source approval, local building and encroachment permits as applicable, and utility\nservice approvals. Wilson will coordinate with NCE on CEQA and TRPA documentation,\nresponsible parties, and review dates. The District will lead the DDW and TRPA applications\nwith Wilson’s technical support as directed. Wilson will prepare engineering materials for\nother required project permits in coordination with the District and the reviewing authorities."
+  },
+  {
+   "page_number": 52,
+   "text": "Mark Seelos\n                                                             SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                   Page 7 of 10\n                                                                            December 4, 2026\n\n\n\n\nWilson will provide scope, schedule, cost, and design information to support District-led grant\nor loan applications as early as 30% design. Wilson will incorporate applicable funding\nprovisions identified by the District into the bid documents and provide design information\nand invoice documentation for required reporting under the Task Order.\n\n\n      Budget We offer this task for a lump sum amount of $295,800.\n\n       Timing Target 30% in May 2027, 60% in August 2027, and 90% in November\n              2027, with meetings after District review. Coordinate the pre-\n              procurement package with the 60% review and equipment lead times.\n\n Deliverables      •   30%, 60%, and 90% plans, specifications, and opinions of\n                       probable construction cost.\n                   •   Design review meeting minutes, presentation materials as\n                       applicable, and comment response logs.\n                   •   Pre-procurement package and permit coordination materials.\n\n\n\nTASK 3.0 FINAL CONSTRUCTION DOCUMENTS\nSubtask 3.1 100% Design Plans, Specifications, & Cost Estimate.\nFollowing District review of the 90% submittal, Wilson will complete separate bid-ready\nconstruction packages for the Tanglewood and Sunset facilities. Wilson will resolve review\ncomments, coordinate final permit conditions available for issue, and furnish signed and\nsealed engineering documents as applicable. Each package will include plans,\nspecifications, and a final opinion of probable construction cost.\nWilson will provide full-size 22 × 34-inch PDF plans and editable Civil 3D DWGs, editable Word\nspecifications and PDF specifications, and half-size 11 × 17-inch PDF plans. Hard copies of\nplans, specifications, and the Basis of Design Report are available upon request. Electronic\nreports and estimates will be furnished in PDF.\nBefore Sunset is advertised, Wilson will review the bid package for current costs, equipment\navailability, permit status, and any interfaces affected by completed Tanglewood work. The\nscope includes updates consistent with the approved design basis. Material redesign due to\nchanged conditions, standards, or permitting requirements will be addressed by\namendment.\n      Budget We offer this task for a lump sum amount of $51,600.\n\n       Timing Target February 2028 for separate 100% packages. Review and update\n              the Sunset package ahead of its later advertisement.\n\n\n Deliverables      •   Separate bid-ready 100% plans, specifications, and cost\n                       estimates.\n                   •   22 × 34-inch PDF plans and Civil 3D DWGs, Word and PDF\n                       specifications, and 11 × 17-inch PDF plans."
+  },
+  {
+   "page_number": 53,
+   "text": "Mark Seelos\n                                                                SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                      Page 8 of 10\n                                                                               December 4, 2026\n\n\n\n\nTASK 4.0 BIDDING AND CONSTRUCTION SERVICES\nSubtask 4.1 Attend Pre-Bid Conference.\nWilson will attend one pre-bid conference for each facility to present an overview of the\nproject, respond to questions regarding the intent and requirements of the Contract\nDocuments, and clarify design-related issues for prospective bidders.\nSubtask 4.2 Clarifications of Bid Documents to Contractor or District.\nWilson will respond to up to five bid RFIs per facility and prepare technical clarifications and\naddenda as required for District issuance. The District will administer solicitation, bid opening,\nand award.\nSubtask 4.3 Attend Pre-Construction Meeting.\nWilson will attend one pre-construction meeting for each facility with the District and\ncontractor to review scope, design intent, sequencing, service interruptions, submittals, and\ntesting and commissioning requirements.\nSubtask 4.4 RFI Responses to Contractor or District.\nWilson will respond to up to 50 construction RFIs per facility to clarify or interpret design and\ntechnical requirements and will coordinate responses with the District.\nSubtask 4.5 Submittal Reviews and Responses.\nWilson will review up to 150 initial submittals per facility and associated resubmittals for\nconformance with the design concept and Contract Documents. The level of effort assumes\nup to two hours per first review and one hour per resubmittal review. Wilson will maintain a log\nshowing receipt, routing, return dates, and review actions and make the log available to the\nDistrict.\nSubtask 4.6 Change Order Request Reviews and Responses.\nWilson will review up to five proposed change orders per facility, whether initiated by the\nDistrict or contractor, and provide written technical recommendations and supporting\ndesign clarifications. Significant redesign or revisions resulting from material changes in scope\nwill require separate authorization.\nSubtask 4.7 Project Closeout / As-Built Preparation.\nWilson will use contractor redlines, District records, and reviewed submittals to prepare record\ndrawings for each facility and submit the drawings to the District for its archive in PDF and\nDWG formats. Wilson will assist the District with technical documentation for startup\nacceptance and permit closeout as applicable.\nConstruction Meetings, Site Observations, and Startup Support.\nWilson will participate in weekly to biweekly construction meetings as appropriate to the\nwork, provide periodic design-conformance observations, and attend startup testing,\nincluding controls-integration specialty inspection. Wilson will coordinate with the District,\ncontractor, and system integrator on functional testing, alarms, interlocks, local and remote\ncontrol, and SCADA integration. Field visits and testing will be coordinated with the District’s\ninspection staff."
+  },
+  {
+   "page_number": 54,
+   "text": "Mark Seelos\n                                                             SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                                                                   Page 9 of 10\n                                                                            December 4, 2026\n\n\n\n\n      Budget We offer this task for a lump sum amount of $203,700.\n\n       Timing The preliminary schedule anticipates Tanglewood bidding in early 2028\n              and construction in 2028–2029, followed by Sunset bidding in early 2030\n              and construction in 2030–2031.\n\n Deliverables      •   Pre-bid and pre-construction meetings, bid clarifications, and\n                       technical addenda.\n                   •   Per facility: up to 5 bid RFIs, 50 construction RFIs, 150 initial\n                       submittals with associated resubmittals, and 5 proposed change\n                       orders.\n                   •   Construction meetings, site observations, startup and controls-\n                       integration support, and record drawings.\n\nTASK 5.0 OTHER DIRECT COSTS\nSubtask 5.1 AAME – Mechanical.\nAinsworth Associates Mechanical Engineers (AAME) will design the building mechanical\nsystems at both wellhouses, including heating, ventilation, and freeze protection, in\ncoordination with electrical requirements. AAME’s design deliverables will be incorporated\ninto the milestone and final construction packages. The proposed fee for this subtask is\n$65,000.\nSubtask 5.2 CME – Geotechnical Investigation.\nCME will conduct borings, geophysical measurements, laboratory testing, and geotechnical\nanalyses and prepare a report for each site. Recommendations will address seismic design,\nfoundations and slabs, earthwork, excavation and backfill, groundwater, and soil corrosivity.\nThe proposed fee for this subtask is $40,000.\nSubtask 5.3 NCE – Environmental.\nNichols Consulting Engineers (NCE) will build upon Phase 1 environmental documentation\nand prepare the CEQA Initial Study and draft and final IS/MND. Services include supporting\nbiological and cultural studies, technical support for tribal outreach and consultation,\nmitigation measures, public review materials, responses to comments, and materials for\nDistrict consideration and adoption. NCE will coordinate environmental inputs for permits and\nprovide technical public-meeting support. Wilson will integrate applicable mitigation\nmeasures into the design and Contract Documents. The proposed fee for this subtask is\n$70,000.\n      Budget We offer this task for a lump sum amount of $175,000.\n\n       Timing Coordinate building mechanical design with Task 2, complete\n              geotechnical fieldwork as seasonal access permits, and advance\n              environmental documentation alongside design.\n\n Deliverables      •   AAME building mechanical design.\n                   •   CME geotechnical reports for both sites.\n                   •   NCE technical studies, draft and final IS/MND, and public review\n                       and adoption materials."
+  }
+ ]
+}

@@ -1,0 +1,342 @@
+{
+ "description": "Douglas County draft minutes of November 19, 2026, read from the stored text of the December 17, 2026 agenda packet (pdftotext -layout as staff_reports.read_pdf extracts it; public agency document, for tests).",
+ "text_scope": "Packet pages 19 to 33: the fifteen pages (MAX_PACKET_PAGES) the votes step reads from the first minutes page. The draft runs to page 39, so the text stops in item 14's public comment, before the adjournment; the votes step does not read such a packet today.",
+ "meeting": {
+  "id": "douglas-commissioners:2065",
+  "agency_id": "douglas-commissioners",
+  "source_id": "2065",
+  "title": "Douglas County Board of County Commissioners",
+  "local_date": "2026-11-19",
+  "official_url": "https://douglascountynv.granicus.com/AgendaViewer.php?view_id=1&clip_id=1986",
+  "minutes_url": "https://d3n9y02raazwpg.cloudfront.net/douglascountynv/455189a8-c4db-11f0-a7da-005056a89546-4b50c5b5-ef67-4e80-82ac-7b28f0e57fa1-1797035105.pdf#page=19",
+  "minutes_status": "draft",
+  "minutes_note": "In the December 17, 2026 agenda packet, page 19"
+ },
+ "url": "https://d3n9y02raazwpg.cloudfront.net/douglascountynv/455189a8-c4db-11f0-a7da-005056a89546-4b50c5b5-ef67-4e80-82ac-7b28f0e57fa1-1797035105.pdf#page=19",
+ "sha256": "2f632cef8c3db979b7d6c87251868fb05c65462985c6dd612ff3c97b0794500d",
+ "page_count": 15,
+ "agenda_items": [
+  {
+   "id": "douglas-commissioners:2065:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER",
+   "full_title": null,
+   "section": "Douglas County Board Of County Commissioners",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "douglas-commissioners:2065:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "PLEDGE OF ALLEGIANCE",
+   "full_title": null,
+   "section": "Douglas County Board Of County Commissioners",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "douglas-commissioners:2065:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "PUBLIC COMMENT (No Action)",
+   "full_title": null,
+   "section": "Douglas County Board Of County Commissioners",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "douglas-commissioners:2065:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "APPROVAL OF AGENDA",
+   "full_title": null,
+   "section": "Douglas County Board Of County Commissioners",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "douglas-commissioners:2065:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Discussion to approve the minutes of the regular meeting on October 15, 2026, of the Board of County Commissioners.",
+   "full_title": null,
+   "section": "Approval Of Previous Minutes",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "douglas-commissioners:2065:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "RECESS AS BOARD OF COUNTY COMMISSIONERS CONVENE AS DOUGLAS COUNTY LIQUOR BOARD",
+   "full_title": null,
+   "section": "Approval Of Previous Minutes",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "douglas-commissioners:2065:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "Discussion to approve the addition of a Restricted Gaming License to the existing Packaged Retail Liquor License for Arora Stores Inc, dba DD Liquor & Moe, represented by owner Pawan Kumar. Arora Stores Inc., dba DD Liquor & Moe, is located",
+   "full_title": "Discussion to approve the addition of a Restricted Gaming License to the existing Packaged Retail Liquor License for Arora Stores Inc, dba DD Liquor & Moe, represented by owner Pawan Kumar. Arora Stores Inc., dba DD Liquor & Moe, is located 1589 US Highway 395 N, Minden, Nevada 89423. (Captain Koontz)",
+   "section": "Douglas County Liquor Board",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "douglas-commissioners:2065:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "ADJOURN AS DOUGLAS COUNTY LIQUOR BOARD RECONVENE AS BOARD OF COUNTY COMMISSIONERS",
+   "full_title": null,
+   "section": "Douglas County Liquor Board",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "douglas-commissioners:2065:9.A",
+   "source_key": "9.A",
+   "number": "9.A",
+   "title": "Discussion on the Outdoor Festival License application submitted by Caesars Entertainment for the 2027 PRO Skijor Championship Finals, to be held March 6 and 7, 2027, from 9:00 AM to 10:30 PM daily, Lake Tahoe Amphitheatre at Caesars Republic, 18",
+   "full_title": "Discussion on the Outdoor Festival License application submitted by Caesars Entertainment for the 2027 PRO Skijor Championship Finals, to be held March 6 and 7, 2027, from 9:00 AM to 10:30 PM daily, Lake Tahoe Amphitheatre at Caesars Republic, 18 Highway 50, Stateline, Nevada. (Amy Burgans, Clerk-Treasurer)",
+   "section": "Consent Items",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "douglas-commissioners:2065:9.B",
+   "source_key": "9.B",
+   "number": "9.B",
+   "title": "Discussion on the Outdoor Festival License application submitted by the Carson Valley Chamber of Commerce for the Carson Valley Chamber of Commerce Parade of Lights, to be held December 5, 2026, from 3:00 PM to 8:00 PM, from Eddy Street,",
+   "full_title": "Discussion on the Outdoor Festival License application submitted by the Carson Valley Chamber of Commerce for the Carson Valley Chamber of Commerce Parade of Lights, to be held December 5, 2026, from 3:00 PM to 8:00 PM, from Eddy Street, Gardnerville, running north on Highway 395 N, turning left on Esmeralda, and finishing at Minden Park, 1610 Esmeralda Avenue, Minden, Nevada. (Amy Burgans, Clerk-Treasurer)",
+   "section": "Consent Items",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "douglas-commissioners:2065:9.C",
+   "source_key": "9.C",
+   "number": "9.C",
+   "title": "Discussion to accept a $56,000 State of Nevada Aging and Disability Services Division (ADSD) Transportation Grant Award for the period of July 1, 2026, through June 30, 2027, and authorize the County Manager to sign the grant award. (Brook",
+   "full_title": "Discussion to accept a $56,000 State of Nevada Aging and Disability Services Division (ADSD) Transportation Grant Award for the period of July 1, 2026, through June 30, 2027, and authorize the County Manager to sign the grant award. (Brook Adie, Community Services Director)",
+   "section": "Consent Items",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "douglas-commissioners:2065:9.D",
+   "source_key": "9.D",
+   "number": "9.D",
+   "title": "Discussion to approve a $66,503.95 payment from Douglas County to the Douglas County School District from profits collected during the Warrior Way Paid Parking Program season of May 1, 2026, through October 1, 2026 pursuant to an Interlocal",
+   "full_title": "Discussion to approve a $66,503.95 payment from Douglas County to the Douglas County School District from profits collected during the Warrior Way Paid Parking Program season of May 1, 2026, through October 1, 2026 pursuant to an Interlocal Agreement previously entered into between Douglas County and the Douglas County School District. (Brook Adie, Community Services Director)",
+   "section": "Consent Items",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "douglas-commissioners:2065:9.E",
+   "source_key": "9.E",
+   "number": "9.E",
+   "title": "Discussion to accept the auditor's report on Douglas County's general ledger cash balances through October 15, 2026, per Nevada Revised Statute 251.030. (Kathy Kaiser, Comptroller)",
+   "full_title": null,
+   "section": "Consent Items",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "douglas-commissioners:2065:9.F",
+   "source_key": "9.F",
+   "number": "9.F",
+   "title": "Discussion to approve a license agreement with Everest Infrastructure to allow the County to place communications equipment on Everest Infrastructure's Daggett Pass radio tower; and authorize the Chief Information Officer to sign the license agreement.",
+   "full_title": null,
+   "section": "Consent Items",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "douglas-commissioners:2065:9.G",
+   "source_key": "9.G",
+   "number": "9.G",
+   "title": "Discussion to authorize the Douglas County Sheriff's Office to accept an $11,300 cash donation from the Nevada Car Coalition to be used by the Sheriff's Office to fund the Canine Program, and adopt Resolution 2026R-065 increasing the budget authority",
+   "full_title": "Discussion to authorize the Douglas County Sheriff's Office to accept an $11,300 cash donation from the Nevada Car Coalition to be used by the Sheriff's Office to fund the Canine Program, and adopt Resolution 2026R-065 increasing the budget authority in the Assigned Use Sheriff Canine Program (297-000 367.109) by the donated amount.",
+   "section": "Consent Items",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "douglas-commissioners:2065:9.H",
+   "source_key": "9.H",
+   "number": "9.H",
+   "title": "Discussion to accept the Douglas County Sheriff's Office Quarterly Jail Division Status Report for the Third Quarter of July through September 2026. (Captain Storke)",
+   "full_title": null,
+   "section": "Consent Items",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "douglas-commissioners:2065:9.I",
+   "source_key": "9.I",
+   "number": "9.I",
+   "title": "Discussion to approve the purchase of a Sheriff Command Vehicle from Quality Vans and Specialty Vehicles for $400,000 funded by a Public Safety Partnership and Community Policing Grant from the Department of Justice (DOJ) Office of Community",
+   "full_title": "Discussion to approve the purchase of a Sheriff Command Vehicle from Quality Vans and Specialty Vehicles for $400,000 funded by a Public Safety Partnership and Community Policing Grant from the Department of Justice (DOJ) Office of Community Oriented Policing Services (COPS), and authorize Sheriff Coverley to sign the Quality Vans and Specialty Vehicle proposal to purchase. (Undersheriff Elges)",
+   "section": "Consent Items",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "douglas-commissioners:2065:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "ITEM(S) PULLED FROM THE CONSENT AGENDA WILL BE HEARD AT THIS TIME",
+   "full_title": null,
+   "section": "Administrative Agenda",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "douglas-commissioners:2065:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Ceremonial presentation of Proclamation 2026P-069, recognizing November 28, 2025, as Small Business Saturday in Douglas County. (Kate Moroles-O'Neil, Economic Vitality Manager)",
+   "full_title": null,
+   "section": "Presentations",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "douglas-commissioners:2065:12.1",
+   "source_key": "12.1",
+   "number": "12.1",
+   "title": "Discussion to accept a donation of $65,450 from Douglas Animal Welfare Group (DAWG) to the Community Services Department for the purchase and installation of three freestanding Aluma Shade patio covers at the Douglas County Animal",
+   "full_title": "Discussion to accept a donation of $65,450 from Douglas Animal Welfare Group (DAWG) to the Community Services Department for the purchase and installation of three freestanding Aluma Shade patio covers at the Douglas County Animal Shelter; adopt Resolution 2026R-063 to augment the Animal Services Fund budget by the amount of the donation; rescind Resolution 2026R-032; approve a $66,075 contract with Central Sierra Construction, Inc. for the purchase and installation of the three patio covers; and authorize the Community Services Director to execute change orders up to 10% of the contract value. (Brook Adie, Community Services Director)",
+   "section": "Community Services",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "douglas-commissioners:2065:12.2",
+   "source_key": "12.2",
+   "number": "12.2",
+   "title": "Ceremonial presentation of Proclamation 2026P-068, recognizing the Douglas Animal Welfare Group for its significant contributions to the Douglas County Animal Shelter. (Brook Adie, Community Services Director)",
+   "full_title": null,
+   "section": "Community Services",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "douglas-commissioners:2065:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Discussion on the appointment of Ms. Pat Eckman to the Genoa Town Advisory Board due to a vacancy for the remainder of the unexpired term, beginning November 19, 2026, and ending December 31, 2028, in accordance with Douglas County",
+   "full_title": "Discussion on the appointment of Ms. Pat Eckman to the Genoa Town Advisory Board due to a vacancy for the remainder of the unexpired term, beginning November 19, 2026, and ending December 31, 2028, in accordance with Douglas County Code Section 18.02.040. (Christine Vido, Human Resources Director)",
+   "section": "Human Resources",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "douglas-commissioners:2065:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Discussion to approve a $174,305 professional services contract with C.A. Group, Inc. for additional design services related to Muller Parkway (Muller Parkway Phase 5); and authorize the County Manager to execute the contract and to approve any",
+   "full_title": "Discussion to approve a $174,305 professional services contract with C.A. Group, Inc. for additional design services related to Muller Parkway (Muller Parkway Phase 5); and authorize the County Manager to execute the contract and to approve any change orders totaling no more than 10% of the contract amount. (Jeremy Hutchings, County Engineer)",
+   "section": "Community Development",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "douglas-commissioners:2065:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Announcements, reports, and updates from County Commissioners and the County Manager, including information regarding boards or commissions on which they serve as members or liaisons, other meetings or functions attended, and Commissioner",
+   "full_title": "Announcements, reports, and updates from County Commissioners and the County Manager, including information regarding boards or commissions on which they serve as members or liaisons, other meetings or functions attended, and Commissioner requests for discussion of potential future agenda items. Discussion may also include status reports and updates on County projects and administrative matters for the Board of County Commissioners. (Chairman Mark Gardner)",
+   "section": "County Manager",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "douglas-commissioners:2065:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "CLOSING PUBLIC COMMENT (No Action)",
+   "full_title": null,
+   "section": "County Manager",
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "douglas-commissioners:2065:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": "County Manager",
+   "item_order": 26,
+   "order": 26
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 19,
+   "text": "DRAFT\nThe Regular Meeting of the Board of County Commissioners was held on Thursday, November 19, 2026,\nbeginning at 10:00 AM in the meeting room of the County Administration Building, 1616 8th Street,\nMinden, Nevada and via Zoom participation as well as was streamed via Live Stream – Video Link,\nDouglas County YouTube Channel. When applicable, the minutes below have been transcribed.\n\n\n1. CALL TO ORDER\nThe meeting was called to order at 10:00 AM.\n\nCOMMISSIONERS PRESENT:\nNathan E Tolbert, Vice Chair\nWesley Rice, Commissioner - via Zoom\nDanny Tarkanian, Commissioner - via Zoom\nSharla Hales, Commissioner\n\nCOMMISSIONERS ABSENT:\nMark Gardner, Chair\n\nSTAFF PRESENT:\nDan Coverley, Sheriff\nJenifer Davidson, County Manager\nDoug Ritchie, Chief Civil Deputy District Attorney\nAmber Lane, Deputy Clerk\n\n2. PLEDGE OF ALLEGIANCE\nLed by Commissioner Hales.\n\n3.   PUBLIC COMMENT (No Action)\n\nVice Chairman Tolbert speaks:\nOkay, we'll move on to Item 3, Public Comment. Public Comment is limited to three minutes per speaker\nunless additional time is granted by the Chairperson. The Board of Commissioners uses timing lights to\nensure that everyone has an opportunity to speak. You'll see a green light when you begin, then a yellow\nlight which indicates that you have 30 seconds left and should conclude your comments. Once the light\nturns red, you will hear three beeps, so that will indicate that your time is expired. In addition to Open\nPublic Comment, Public Comment will also be taken on Administrative Agenda items that are identified\nfor possible action and Closing Public Comment. If you plan to speak on a specific agenda item that is\non the Administrative Agenda and identified for possible action, then please provide your Public\nComment when that agenda item is heard by the Board. Public Comment will not be taken on Liquor\nBoard agenda items. If you'd like to provide Public Comment on Liquor Board Agenda items, please\nprovide your Public Comment during Opening Public Comment or Closing Public Comment. Public\nComment must be limited to matters that are within the jurisdiction and control of the Board of County\nCommissioners. Public Comment must be addressed to the Chairperson and not to members of the public\nso that the Board may take future action on issues that are raised in public. At this time, Public Comment\nwill be taken on those items that are within the jurisdiction and control of the County Commissioners.\n\nKim Magary speaks:\nI'm here to address two weeks ago, when you decided to not put me back on the agenda and send me an\nemail as to why. So I want to remind you of your duty here as BoCC Members. Because, you know, the\nemail that states that I can now hire engineers and that I can go hire mediators to work with my neighbors\nbecause the Conditions of Approval that were signed off by the Board weren't met. That's not a\nhomeowner's issue. I want to remind you that on August 17th of 2023, we had an agenda here. And during\n                                                                                                             19"
+  },
+  {
+   "page_number": 20,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nthat agenda, it was brought to your attention that the map needed to be amended and the easements needed\nto be created. After that, we worked with the County and apparently those homeowners, they don't like\nthose rules, they don't like the rules that were signed off in 2023. And now this Board and this managers\nare giving the homeowners a choice. They've put into precedence that any of us that don't feel like\nfollowing County rules, that we just can make our own. That's not how it works. This is not something\nthat needs to be addressed through the homeowners, the County is the one that missed signing those off.\nThat has been proven over and over again. You know, the same thing is happening with the Muller\nParkway stuff, you know, all these drainage studies that aren't being handled properly. And it's going to\nmost definitely end up in another lawsuit for the County and that's not what the taxpayers of the county\nwants. So you guys have had multiple emails from me. I was on a County agenda, you cannot later say\nthat it's been tabled because the homeowners don't agree to the conditions that were approved and signed\noff on. We don't get to decide as homeowners we don't like County rules. They need to go back into place,\nso I'm here today to advise you one more time that this is not going to stand. We are not going to continue\nto be flooded, we are not going to continue to have the electrical poles hit, it’s a public safety hazard you\nall are very aware of, and it's continued to happen over and over again. You ordered that amendment to\nthe map and the drainage easements for a reason; it doesn't later get to be not done because the\nhomeowners say they don't like those rules. It doesn't need to be put back to me in an email to keep the\nfaith, just keep paying, try to get a mediator, try to work with your homeowners. come up with new rules\nbecause apparently, the ones that we studied and we signed off on, and we had engineered, and we mapped\nare all apparently not okay anymore because the homeowners don't like them. So I'm going to ask you\none more time to do your duty and fix this before it escalates any further. I am not going to have my\nproperty value tanked, I'm not going to have Sawmill Creek Wash running through my home. That is\ntaking of my land and you are fully aware of that.\n\nRobbie Simons speaks:\nGood morning Chair, good morning Sheriff, good morning. I just want to say thank you…\n\nVice Chairman Tolbert speaks:\nCould you state your name?\n\nMr. Simons speaks:\nRobbie Simons, I’m sorry.\n\nVice Chairman Tolbert speaks:\nThank you.\n\nMr. Simons speaks:\nI want to recognize DAWG, I think they're here today. They have really helped my residential area. We're\nnot better, we're trying, this has been a two year program. I live on Toiyabe Avenue, it's still out of hand.\nI think it's being compromised by some to let our TNR trapping be effective. But I want to reach out to\nDAWG because they've been fantastic financially for everybody in the neighborhood. But I don't think\npeople notice that because it takes a lot of time, money, and effort, so I just want to thank everybody.\nWe're proceeding, but we're not there, not even close. And it's a dangerous situation with the cats right\nnow with the cold and the snow, they're huddled up out on the street under cars. So thank you. Have a\ngreat Thanksgiving.\n\nVice Chairman Tolbert speaks:\nOkay, not seeing any more Public Comment. Do we have any on Zoom? Okay, so seeing no more on\nZoom or at the counter.\n\n\n                                                                                                                20\n                                                                                         November 19, 2026"
+  },
+  {
+   "page_number": 21,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\n4.    APPROVAL OF AGENDA\n\nMOTION TO: Approve the agenda; carried.\n     RESULT:              APPROVED [UNANIMOUS]\n     MOVER:               Sharla Hales, Commissioner\n     SECONDER:            Wesley Rice, Commissioner\n     AYES:                Wesley Rice, Sharla Hales, Danny Tarkanian, Nathan E Tolbert\n\n\nAPPROVAL OF PREVIOUS MINUTES\n\n5.    For possible action. Discussion to approve the minutes of the regular meeting on October 15,\n      2026, of the Board of County Commissioners.\n\nMOTION TO: Approve the minutes of the regular meeting on October 15, 2026, of the Board of County\nCommissioners; carried.\n     RESULT:              APPROVED [UNANIMOUS]\n     MOVER:               Sharla Hales, Commissioner\n     SECONDER:            Wesley Rice, Commissioner\n     AYES:                Wesley Rice, Sharla Hales, Danny Tarkanian, Nathan E Tolbert\n\n\n6.    RECESS AS BOARD OF COUNTY COMMISSIONERS CONVENE AS DOUGLAS\n      COUNTY LIQUOR BOARD\n\n\nDOUGLAS COUNTY LIQUOR BOARD\n\n7.    For possible action. Discussion to approve the addition of a Restricted Gaming License to the\n      existing Packaged Retail Liquor License for Arora Stores Inc, dba DD Liquor & Moe,\n      represented by owner Pawan Kumar. Arora Stores Inc., dba DD Liquor & Moe, is located\n      1589 US Highway 395 N, Minden, Nevada 89423. (Captain Koontz)\n\nMOTION TO: Approve the addition of a Restricted Gaming License to the existing Packaged Retail\nLiquor License for Arora Stores Inc, dba DD Liquor & Moe; carried.\n     RESULT:              APPROVED [UNANIMOUS]\n     MOVER:               Dan Coverley, Member\n     SECONDER:            Sharla Hales, Commissioner\n     AYES:                Wesley Rice, Sharla Hales, Danny Tarkanian, Nathan E Tolbert,\n                          Dan Coverley\n\n\n8.    ADJOURN AS DOUGLAS COUNTY LIQUOR BOARD RECONVENE AS BOARD OF\n      COUNTY COMMISSIONERS\n\n\n\n\n                                                                                                      21\n                                                                                  November 19, 2026"
+  },
+  {
+   "page_number": 22,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nCONSENT CALENDAR\n\nMOTION TO: Approve the Consent Calendar Items A-I; carried.\n     RESULT:              APPROVED [UNANIMOUS]\n     MOVER:               Sharla Hales, Commissioner\n     SECONDER:            Danny Tarkanian, Commissioner\n     AYES:                Wesley Rice, Sharla Hales, Danny Tarkanian, Nathan E Tolbert\n\n9.    CONSENT ITEMS\n\nA.    For possible action. Discussion on the Outdoor Festival License application submitted by\n      Caesars Entertainment for the 2027 PRO Skijor Championship Finals, to be held March 6\n      and 7, 2027, from 9:00 AM to 10:30 PM daily, Lake Tahoe Amphitheatre at Caesars Republic,\n      18 Highway 50, Stateline, Nevada. (Amy Burgans, Clerk-Treasurer)\nB.    For possible action. Discussion on the Outdoor Festival License application submitted by the\n      Carson Valley Chamber of Commerce for the Carson Valley Chamber of Commerce Parade\n      of Lights, to be held December 5, 2026, from 3:00 PM to 8:00 PM, from Eddy Street,\n      Gardnerville, running north on Highway 395 N, turning left on Esmeralda, and finishing at\n      Minden Park, 1610 Esmeralda Avenue, Minden, Nevada. (Amy Burgans, Clerk-Treasurer)\nC.    For possible action. Discussion to accept a $56,000 State of Nevada Aging and Disability\n      Services Division (ADSD) Transportation Grant Award for the period of July 1, 2026, through\n      June 30, 2027, and authorize the County Manager to sign the grant award. (Brook Adie,\n      Community Services Director)\nD.    For possible action. Discussion to approve a $66,503.95 payment from Douglas County to the\n      Douglas County School District from profits collected during the Warrior Way Paid Parking\n      Program season of May 1, 2026, through October 1, 2026 pursuant to an Interlocal Agreement\n      previously entered into between Douglas County and the Douglas County School District.\n      (Brook Adie, Community Services Director)\nE.    For possible action. Discussion to accept the auditor's report on Douglas County's general\n      ledger cash balances through October 15, 2026, per Nevada Revised Statute 251.030. (Kathy\n      Kaiser, Comptroller)\nF.    For possible action. Discussion to approve a license agreement with Everest Infrastructure to\n      allow the County to place communications equipment on Everest Infrastructure's Daggett\n      Pass radio tower; and authorize the Chief Information Officer to sign the license agreement.\n      The initial term of the license is five years, starting at $1,000 per month, with a 2% annual\n      increase for a total five-year cost of $62,448.49. (Peace Ruggia, Chief Information Officer)\nG.    For possible action. Discussion to authorize the Douglas County Sheriff's Office to accept an\n      $11,300 cash donation from the Nevada Car Coalition to be used by the Sheriff's Office to\n      fund the Canine Program, and adopt Resolution 2026R-065 increasing the budget authority\n      in the Assigned Use Sheriff Canine Program (297-000 367.109) by the donated amount.\n      (Undersheriff Elges)\n\n\n\n\n                                                                                                      22\n                                                                                  November 19, 2026"
+  },
+  {
+   "page_number": 23,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nH.   For possible action. Discussion to accept the Douglas County Sheriff's Office Quarterly Jail\n     Division Status Report for the Third Quarter of July through September 2026. (Captain\n     Storke)\nI.   For possible action. Discussion to approve the purchase of a Sheriff Command Vehicle from\n     Quality Vans and Specialty Vehicles for $400,000 funded by a Public Safety Partnership and\n     Community Policing Grant from the Department of Justice (DOJ) Office of Community\n     Oriented Policing Services (COPS), and authorize Sheriff Coverley to sign the Quality Vans\n     and Specialty Vehicle proposal to purchase. (Undersheriff Elges)\n\nADMINISTRATIVE AGENDA\n\n10. ITEM(S) PULLED FROM THE CONSENT AGENDA WILL BE HEARD AT THIS TIME -\nnone\n\nPRESENTATIONS\n\n11. For presentation only. Ceremonial presentation of Proclamation 2026P-069, recognizing\nNovember 28, 2025, as Small Business Saturday in Douglas County. (Kate Moroles-O'Neil,\nEconomic Vitality Manager)\n\nVice Chairman Tolbert read the agenda item into the record.\n\nJenifer Davidson, County Manager, read the proclamation into the record.\n\nTo review the complete proclamation please see the Agenda Packet material.\n\nApplause was heard.\n\nJenifer Davidson, County Manager, speaks:\nSince there's no one here, oh, Alicia, do you mind coming on down? Alicia Main, the Executive Director\nof the Carson Valley Chamber of Commerce is here. I didn't see you in the back, I apologize. She was\nhiding. Do you have some comments?\n\nAlicia Main, Carson Valley Chamber of Commerce Executive Director, speaks:\nSure, I have some comments. We are performing Small Business Saturday. It is the Saturday after\nThanksgiving and we do have probably 25 local businesses that are participating. And we're excited\nbecause the app that we have, Chamber Connect, they're going to be able to do like a passport and generate\nsome good revenue for those folks. So thank you.\n\nMs. Davidson speaks:\nCan you share the percentage of purchases staying local? I thought it was around 40 percent.\n\nMs. Main speaks:\nI think it is a little bit higher, but not much, you're right on. But I can get you that exact number, yes.\nThank you.\n\nMs. Davidson speaks:\nAll right. Well thank you, Ms. Main. So we're going to get a picture and my point was, I don't know if\nyou heard our exchange, just to capture it for the record, a percentage of the dollars you spend locally\n\n                                                                                                              23\n                                                                                        November 19, 2026"
+  },
+  {
+   "page_number": 24,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nstay in the local economy. It's a significant percentage somewhere north of 40 percent. So please do\nconsider shopping locally to support our small businesses in Douglas County this holiday. Thank you.\n\nPhotos were taken.\n\n RESULT:           PRESENTATION HELD\n\n\nCOMMUNITY SERVICES\n\n12.1 For possible action. Discussion to accept a donation of $65,450 from Douglas Animal Welfare\n     Group (DAWG) to the Community Services Department for the purchase and installation of\n     three freestanding Aluma Shade patio covers at the Douglas County Animal Shelter; adopt\n     Resolution 2026R-063 to augment the Animal Services Fund budget by the amount of the\n     donation; rescind Resolution 2026R-032; approve a $66,075 contract with Central Sierra\n     Construction, Inc. for the purchase and installation of the three patio covers; and authorize\n     the Community Services Director to execute change orders up to 10% of the contract value.\n     (Brook Adie, Community Services Director)\n\nVice Chairman Tolbert read the agenda item into the record.\n\nBrook Adie, Community Services Director, speaks:\nThank you. We just really wanted to have an opportunity to highlight the partnership between us and\nDAWG for this project. And I'm going to turn it over to Ryan Stanton, the Deputy Director of Community\nServices, to talk a little bit more about the project.\n\nRyan Stanton, Community Services Deputy Director, speaks:\nGood morning, Commissioners, members of the public. Here to present regarding the Animal Services\nplay yard shade structure donation project. So we were approached by Douglas Animal Welfare Group a\nwhile back regarding the need for upgraded shelters in the play yard. So they took it upon themselves to\nstart doing a donation campaign and were able to raise $65,450 for this purchase and installation of the\nthree freestanding aluminum shade patio covers. This is much needed shade and protection from extreme\nweather for adoptable animals. It improves animal welfare, comfort, and safety during outdoor exercise\nand enrichment. It creates more comfortable working environment for Animal Services staff and\nvolunteers, enhances experience for prospective adopters visiting and interacting with animals. Like we\nhad mentioned, we did bring this to the Board back in June of 2026 with an original donation of $45,440\nwith Shade Concepts, Inc. And unfortunately, they were not able to fulfill the contract and kind of made\nus go back to the drawing board. We got additional proposals, we received a proposal from Great Western\nRecreation for $119,000 and some change and reached out to a local vendor and got a proposal for\n$66,750. So there's a little bit of difference there. As we all know, the materials costs go up on the daily,\nso the original contract value was $65,400 and it bumped up to $66,750 just in the last couple of weeks.\nSo we will be utilizing donation dollars for the remainder of the project. And like I had mentioned before,\nResolution 2026R-032 will be rescinded and replaced with Resolution 2026R-063 to reflect the revised\ndonation amount. We do have some Douglas Animal Welfare Group individuals here that in the next\nagenda item, we're here to show our appreciation and give them a proclamation for our appreciation.\nAgain, Douglas County greatly appreciates DAWG’s continued generosity and partnership in supporting\nanimal welfare, and enhancing the services provided by Douglas County Animal Services. We're also\nexcited about a future project we're working on as well with DAWG and fundraising for a cat cottage\nfacility that we plan to build out there here in the near future. This donation represents a significant\ninvestment in health, safety, and well-being of animals in our care. DAWG’s continue partnership allows\n\n\n                                                                                                                24\n                                                                                         November 19, 2026"
+  },
+  {
+   "page_number": 25,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nDouglas County to improve its Animal Services facility while providing a more comfortable environment\nfor animals, staff, volunteers, and adopters. That's it, thank you.\n\nVice Chairman Tolbert speaks:\nThank you. Is there any questions of the Board? I will open it up for Public Comment. Is there any Public\nComment?\n\nPUBLIC COMMENT – none\n\nVice Chairman Tolbert speaks:\nOkay, seeing none, I'll bring it back to the Board for a motion.\n\nCommissioner Hales speaks:\nI move approval of accepting a donation of $65,450 from Douglas Animal Welfare Group to the\nCommunity Service Department for the purchase and installation of three free standing illuminated patio\ncovers and adoption of Resolution 2026R-063 as presented.\n\nCommissioner Tarkanian speaks:\nSecond.\n\nCommissioner Rice speaks:\nThird.\n\nVice Chairman Tolbert speaks:\nThird. Okay, I have a motion by Commissioner Hales and a second by, was that Commissioner Rice? Oh,\nand then a third. But anyway, so I will, oh, so it was seconded by Tarkanian? Yeah, okay. So all those in\nfavor? Any opposed? And the motion is approved 4-0. So it was a motion by Commissioner Hales,\nseconded by Commissioner Tarkanian and then approved 4-0.\n\nMOTION TO: Accept a donation of $65,450 from DAWG for the purchase and installation of three\nfreestanding Aluma Shade patio covers at the Douglas County Animal Shelter and adopt Resolution\n2026R-063, a resolution to augment the Animal Services Fund budget by the amount of the donation;\ncarried.\n  RESULT:                   ADOPTED [UNANIMOUS]\n  MOVER:                    Sharla Hales, Commissioner\n  SECONDER:                 Danny Tarkanian, Commissioner\n  AYES:                     Wesley Rice, Sharla Hales, Danny Tarkanian, Nathan E Tolbert\n\n12.2 For presentation only. Ceremonial presentation of Proclamation 2026P-068, recognizing the\n     Douglas Animal Welfare Group for its significant contributions to the Douglas County Animal\n     Shelter. (Brook Adie, Community Services Director)\n\nVice Chairman Tolbert read the agenda item into the record.\n\nCommissioner Hales read the proclamation into the record.\n\nTo review the complete proclamation please see the Agenda Packet material.\n\nApplause was heard.\n\n                                                                                                            25\n                                                                                      November 19, 2026"
+  },
+  {
+   "page_number": 26,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nCommissioner Hales speaks:\nIs Roxanne, Melissa, and Ellen here? Awesome, who wants the mic?\n\nAndy Williams speaks:\nI'll say something. I just want to start by thanking everyone from DAWG, what you guys do is great. This\nis Coach. When we rescued him, he was nine years old and we had him a little over three years before we\nlost him. And we just wanted to make a difference and help in any way we could. My wife, Melissa,\ndecided to start a donation process and everybody came up with the made in the shade project. And it's\ndefinitely needed out there. And yeah, we had a great time with Coach, it was a long three years, and\nyeah, we think about him a lot. He loves snow, so it's really funny that today is like this.\n\nLaughter was heard.\n\nMr. Williams speaks:\nAnd it was kind of delayed a couple times, but I think this is great. So thank you again for everything and\nyeah, couldn't be better.\n\nApplause was heard.\n\nGayle Vassar speaks:\nI just want to say on behalf of DAWG, thank you to Community Services and the Animal Shelter for\npartnering with us on this. Even when we got to the last minute and we realized the cost was a little bit\nmore than what we had, Community Services said they'd take care of the demo, so we didn't have to\nworry about that. Coach will always live at the shelter. And this is a story of a person, two people who\nlove their dog and who want to do something to help other dogs. And I want to thank, in addition to our\nmajor donors, the 45 other donors who gave to this project. So it's a fabulous community and we're so\nthankful to be part of it.\n\nApplause was heard.\n\nPhotos were taken.\n\n RESULT:           PRESENTATION HELD\n\nHUMAN RESOURCES\n\n13. For possible action. Discussion on the appointment of Ms. Pat Eckman to the Genoa Town\n    Advisory Board due to a vacancy for the remainder of the unexpired term, beginning\n    November 19, 2026, and ending December 31, 2028, in accordance with Douglas County Code\n    Section 18.02.040. (Christine Vido, Human Resources Director)\n\nVice Chairman Tolbert read the agenda item into the record.\n\nChristine Vido, Human Resources Director, speaks:\nThank you, Commissioners. I also have with me Michelle Brown, she is an employee of the Town of\nMinden. But she has graciously stepped up and she's acting in an interim capacity to help out the Town\nof Genoa while we continue the recruitment process for a new Town Manager. Human Resources’\nresponsibility in this process is we did open up a recruitment style posting for the vacancy to gather\napplications of interest for the Town Board vacancy. And then I will let Michelle finish the story.\n\n\n                                                                                                              26\n                                                                                        November 19, 2026"
+  },
+  {
+   "page_number": 27,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nMichelle Brown, Town of Minden Administrative Assistant and Interim Town of Genoa Manager,\nspeaks:\nThank you, Christine. So we brought this item forward in hopes that we could get approval for Ms. Pat\nEckman to fill that vacancy on our Town Board. In January of 2025, Mark Keith joined the Board and\nunfortunately, a few months after he started, he passed away unexpectedly. So in May of 2025, the Town\nBoard directed staff to open advertisement and recruitment for the empty seat. Unfortunately, no\napplications were received at that time. So fast forward to August of 2026, the Board approved to work\nwith Douglas County HR to help with the open recruitment and advertisement for that vacancy. We did\nreceive one qualified application from Pat Eckmann. And so at our last meeting on November 4th, our\nBoard approved her application and recommendation to the BoCC for final appointment. So if approved,\nher term would begin now and end on December 31st of 2028. So with that, if Christine doesn't have\nanything else to add, I'd like to turn it over to the Board for any questions.\n\nVice Chairman Tolbert speaks:\nOkay, are there any questions?\n\nCommissioner Hales speaks:\nI don't have questions but I would like to mention that I have heard from the public in support of Ms.\nEckman, so that's very good. I appreciate your work on this.\n\nVice Chairman Tolbert speaks:\nCommissioner Rice, do you have any comments?\n\nCommissioner Rice speaks:\nI would if I could unmute. Yes, I want to thank her for stepping up, that's in my district. And I know that\nthey've had a problem keeping Town Managers and thank you very much for stepping up. You will\nprobably be doing more work with Scott Morgan than you will with me. But thank you and I wish you\ngood luck.\n\nVice Chairman Tolbert speaks:\nThank you. Commissioner Tarkanian, do you have any comment?\n\nCommissioner Tarkanian speaks:\nNo.\n\nVice Chairman Tolbert speaks:\nOkay. Well, this is for action, so I will open Public Comment.\n\nPUBLIC COMMENT – none\n\nVice Chairman Tolbert speaks:\nAnd do we have any online? Okay, seeing none, we'll bring it back to the Board for a motion.\n\nCommissioner Rice speaks:\nI move that she should be approved as the Town Manager.\n\nCommissioner Hales speaks:\nCommissioner Rice, can we make that Town Board Member?\n\nCommissioner Rice speaks:\nI'm sorry, you're right. Please change that.\n                                                                                                              27\n                                                                                        November 19, 2026"
+  },
+  {
+   "page_number": 28,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nCommissioner Hales speaks:\nAnd I'll second that.\n\nVice Chairman Tolbert speaks:\nOkay, we have a motion to appoint Ms. Pat Eckman to the Genoa Town Advisory Board and a second by\nCommissioner Hales. All those in favor? Any opposed? It passes again 4-0. Thank you.\n\nMOTION TO: Appoint Ms. Pat Eckman to the Genoa Town Advisory Board to fill a vacancy for the\nremainder of the unexpired term, beginning November 19, 2026 and ending December 31, 2028; carried.\n  RESULT:                  APPROVED [UNANIMOUS]\n  MOVER:                   Wesley Rice, Commissioner\n  SECONDER:                Sharla Hales, Commissioner\n  AYES:                    Wesley Rice, Sharla Hales, Danny Tarkanian, Nathan E Tolbert\n\nCOMMUNITY DEVELOPMENT\n\n14. For possible action. Discussion to approve a $174,305 professional services contract with C.A.\n    Group, Inc. for additional design services related to Muller Parkway (Muller Parkway Phase\n    5); and authorize the County Manager to execute the contract and to approve any change\n    orders totaling no more than 10% of the contract amount. (Jeremy Hutchings, County\n    Engineer)\n\nVice Chairman Tolbert read the agenda item into the record.\n\nJeremy Hutchings, County Engineer, speaks:\nGood morning. I got AJ Hames with me as well. This is Agenda Item 14, page 371, Muller Parkway\nPhase 5. Oh, sorry, professional service contract with CA Group. Historically, Muller Parkway has been\nconstructed in phases over the past 20 plus years to varying road sections standards. Here's the status of\nMuller Parkway today. Let's see if the laser pointer is working. There we go. So Phase 1 is represented\nin the magenta light blue color, Phase 3 is this green color. Portions of Muller Parkway exist south of\nToler and also over by 395. So today, Phase 1 is about 1.2 miles, construction costs about $7.1 million,\njust round numbers. Phase 3 in front of the Ashland Park subdivision is 0.7 miles in length, about $3.5\nmillion. At the direction of the Board on May 21, 2026, additional construction has been paused until\npending litigation is resolved. Phase 5 is intended to address concerns raised by the public and within the\npending litigation regarding the existing condition of Phase 3 and other stormwater related items. Some\nof the items are drainage improvements in Muller right-of-way. Phase 3 being constructed to a strict urban\nstandard, scour concerns and it will also address the cost estimate of these improvements. CA Group is\nthe most qualified consultant for this work. Generally, they're very well experienced in construction and\ndesign of roads, and with Muller Parkway. And their sub consultant, JE Fuller, has been helping us all\nalong with the CLOMR and the drainage analysis. This exhibit is a side by side comparison of the street\nsection that was constructed for Phase 3, versus what the standard detail for an urban collector requires.\nAs you can see from the slide, some differences include no curb and gutter, no landscaping, no shoulder,\nthose are some of the differences. The contract with CA Group will help us evaluate the costs necessary\nfor strict compliance with the urban collector standard, as well as other drainage improvements that we\nmay want to consider installing.\n\nAJ Hames, Deputy District Attorney, speaks:\nThe reason why the County is building Muller in phases is in part because some of the infrastructure\nassociated with the final build out of Muller isn’t needed at this time. As you're aware, eventually Muller\nwill be not a two lane road, but a four lane road. There are preliminary plans to have it include, among\n                                                                                                              28\n                                                                                        November 19, 2026"
+  },
+  {
+   "page_number": 29,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nother things, medians separating the northbound and southbound lanes, landscape strips, curb, gutter,\nsidewalks, etcetera, as well as a multi-modal bike path running the length of Muller Parkway. So over the\nhistory of Muller Parkway, it's always been designed in phases. And part of the reason why is to avoid\nunnecessary costs and also to not cause waste of taxpayer funds. If we could go to the next slide, you can\nsee if the road doesn't have curb and gutter, if you widen the road there's room to do so. Whereas if curb\nand gutter, sidewalks, landscape strips, and etcetera are implemented at the two lane stage, then some of\nthat infrastructure has to be removed in order to widen the road to a four lane road.\n\nCommissioner Tarkanian speaks:\nCan I ask you a question before you get off that?\n\nMr. Hames speaks:\nYeah.\n\nCommissioner Tarkanian speaks:\nCan you go back to the last slide? So when you put in the new road, the new lane on this side of the street,\nis that going to be where the dirt is? And the, I don't know, five foot shoulder and the vacant area, is that\ngoing to be where the new road is going to be when you go four lanes?\n\nMr. Hutchings speaks:\nCommissioner Tarkanian, most of the expansion is on the other side of the road over where this access\nis, where my cursor is now.\n\nCommissioner Tarkanian speaks:\nOkay, so you're going to build two lanes on the other side of the road?\n\nMr. Hutchings speaks:\nYeah, generally. I say generally because it gets a little complicated when you transition to the intersection\nof Toler. It transitions, so there's a transition period where it widens on kind of in several areas on both\nsides. But generally, the simple answer is it’ll widen mostly on the west side of the road.\n\nCommissioner Tarkanian speaks:\nOkay, that was my question. Thank you.\n\nMr. Hames speaks:\nSo other sections of Muller Parkway were either designed or planned to be implemented in the same\nfashion. So if you see on this map there, you can see a roundabout at Muller Parkway and Grant Avenue,\nor at least one that's planned. If you were to drive that section of Muller Parkway today, you would see\nthat… Oh, our screen is gone.\n\nVice Chairman Tolbert speaks:\nWow, that was wild.\n\nJenifer Davidson, County Manager, speaks:\nMr. Chairman?\n\nVice Chairman Tolbert speaks:\nYes.\n\nMs. Davidson speaks:\nDo you mind if we take a five minute recess? Well actually, let's take a ten. Thank you.\n                                                                                                                29\n                                                                                         November 19, 2026"
+  },
+  {
+   "page_number": 30,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nVice Chairman Tolbert speaks:\nYes, we'll take a ten minute recess. That is 10:40 AM, so at 10:50 AM, we'll reconvene.\n\nDue to an unauthorized disruption during the Zoom meeting, the Board recessed the meeting to address\nthe issue.\n\nVice Chairman Tolbert speaks:\nAll right, well I show it’s 10:50 AM and I think we’ve got our computers in order, so we'll reconvene this\nmeeting of the County Commissioners, meeting date November 19, 2026. And I'll turn it over to our\nCounty Manager, Jenifer Davidson, for the update.\n\nMs. Davidson speaks:\nThank you, Mr. Chairman. As you all could see, members of the public, we apologize for the\ninconvenience. We had a disruption on Zoom. Unfortunately, we are not able to allow for public\nparticipation on Zoom as we continue this meeting because we are concerned we will not be able to stop\nthe disruptions. However, the public is still allowed to participate or able to participate in person, they\ncan submit Public Comments online and they can also watch the live stream of this video, consistent with\nOpen Meeting Law. With that, Mr. Chairman, I turn it back over to you. Thank you.\n\nVice Chairman Tolbert speaks:\nThank you, Madam Manager. And I will give it back to you, Mr. Hames and Mr. Hutchings.\n\nMr. Hames speaks:\nThank you, Mr. Chair. As I was saying before the break, other sections of Muller Parkway have also been\nbuilt in phases or planned to be built in phases. So one of those examples is the southernmost portion of\nMuller Parkway near the Grant Avenue intersection. If you were to drive that today, you would see that\nthe section of road closest to the Walmart shopping center is built to an urban standard, but the section\nacross the street is built to a rural standard. And that is to accommodate future development of Muller\nParkway, including a widening. What's labeled on this map as Phase 4, the purple section, that section is\nsubject to a development agreement, it's the Monterra Development Agreement. That development\nagreement also requires the developer of that Monterra neighborhood to build two lanes of Muller\nParkway first to a rural standard. And then over the course of the development, upgrade it to a four lane\nurban standard. And so it's a means of development that we have used in the past for Muller Parkway and\nit aligns with the County's intent to someday upgrade Muller Parkway to a four lane road.\n\nMr. Hutchings speaks:\nThank you, Mr. Hames. So the recommended motion is on your screen; we're recommending approval of\nthe contract. Happy to answer any questions and that's the motion on the screen.\n\nTo review Mr. Hutchings and Mr. Hames’ full presentation please see the Supplemental Meeting\nMaterials.\n\nVice Chairman Tolbert speaks:\nOkay, I'll bring it back to the Board for questions. We'll go to Commissioner Tarkanian first this time.\nDo you have any questions?\n\nCommissioner Tarkanian speaks:\nNo, I don't.\n\nVice Chairman Tolbert speaks:\nOkay. Commissioner Rice?\n                                                                                                              30\n                                                                                        November 19, 2026"
+  },
+  {
+   "page_number": 31,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nCommissioner Rice speaks:\nNo, I just want to see this thing done.\n\nVice Chairman Tolbert speaks:\nCommissioner Hales? Okay, then this is for possible action, so I will now open it up for Public Comment.\n\nPUBLIC COMMENT\n\nDavid Park speaks:\nGood morning, Commissioners Hales, Tolbert, Tarkanian, and Rice. With Park Ranch Holdings. I'd like\nto read into the record a letter from legal counsel on behalf of Park Ranch Holdings. Dear Commissioners,\nas counsel for Park Ranch Holdings, LLC, I am writing regarding the proposed $174,305 contract with\nCA Group for Muller Parkway Phase 5 additional design services. This agenda item is a farce. This\nagenda item is a shameless attempt by Commissioners Sharla Hales, County Manager, Jenifer Davidson\nand County Engineer, Jeremy Hutchings to hide their knowing and intentional breach of the obligations\nimposed upon the County under Ordinance 2019-1556-A and the 2019 development agreement entered\ninto with Park Ranch. Bold letters, Muller Parkway, County's obligation to construct two lane urban\narterial, 100 foot flood conveyance channel and upstream drainage infrastructure on Buckeye Creek and\nPine Creek. In 2019, the County entered into a development agreement with Park Ranch and enacted\nOrdinance 2019-1556-A obligating the County to construct Muller Parkway at a minimum as a two lane\nurban arterial road. In addition, the development agreement and ordinance also require the County's\nconstruction of upstream detention basins on Buckeye Creek and Pine Creek in order to reduce flood\nwaters from Buckeye Creek and Pine Creek down to 200 to 300 CFS. With these reduced flood waters\nconveyed in the 100 foot flood conveyance channel, the County is obligated to construct in tandem with\nthe contemporaneously, with the construction of Muller Parkway as a two lane arterial. See development\nagreement, paragraph 1.3 and exhibit G. Tom Dallaire, the County's Community Director of\nDevelopment, also admitted the County was obligated to construct a 100 foot conveyance channel and\nthe upstream detention basins. See Tom Dallaire’s deposition, page 142: five through 11. Question, does\nthe 2019 development agreement references to the 100 foot channel as well, right? Answer, yes it does.\nQuestion, okay, so would that include the County's cost and expense, at the County's cost and expense\npertaining to the road improvements? Yes. Page 45: 20 through 22. The development agreement\ncontemplates having basins upstream, that's what we had represented to the Board and the public. Former\nCommissioner Larry Walsh recently testified in his deposition the development agreement and ordinance\nabsolutely obligates the County to construct Muller Parkway, the 100 foot flood conveyance channel, and\nupstream detention basins as follows, page 70: four-nine. Question, did you understand that the upstream\ndrainage facilities that the County was going to construct will be constructed in tandem?\n\nVice Chairman Tolbert speaks:\nOkay, Mr. Park, if you have that in writing, you can submit the rest of that to the record.\n\nMr. Park speaks:\nNo, I'm going to finish. Otherwise, if you want me, my three minutes are up, I'm going to step back and\nreturn as David Park, representing Park Livestock. Okay, let me finish. Did you understand that the\nupstream drainage facilities that the County was going to construct would be constructed in tandem\nwith…\n\nVice Chairman Tolbert speaks:\nYeah, I'm sorry, we can't let it keep going at the moment. Can we defer to attorney for the response?\n\n\n\n                                                                                                            31\n                                                                                        November 19, 2026"
+  },
+  {
+   "page_number": 32,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nDoug Ritchie, Chief Civil Deputy District Attorney, speaks:\nThank you. Mr. Park, I respect your desire to share your legal counsel's view. This agenda item is about\na design contract. If you're in favor of it or if you're against it, you're welcome to do that, but your legal\ncounsel is urged to make those legal arguments in court. This Board does not have control over that\nlitigation and the arguments your counsel has recently discovered. Again, in fairness to the public who\ncame here to hear about a number of items, including this design contract, I don't know if they're really\ninterested in your legal counsel's legal arguments. Maybe they are. Again, typically when somebody has\na lot of information to share, they'll submit those public written comments. I understand your desire to\nget a second bite of the apple saying, well I'm speaking as David Park, an individual and now I'm going\nto speak as David Park, I guess a corporate officer for Park Ranch. We can't allow that; otherwise,\nsomebody that has multiple corporations could stay here and do ten three-minute Public Comments,\nwhich really are not germane to this particular agenda item. Again, we welcome you to submit, we\nwelcome your legal counsel to submit any arguments to the court, or if you want to submit comments to\nthe public, you're welcome to submit those written comments and will be part of the record.\n\nMr. Park speaks:\nWell, with all due respect, this has everything to do with this agenda item.\n\nMr. Ritchie speaks:\nAll these legal arguments?\n\nMr. Park speaks:\nYou’re saying you're not going to let me finish?\n\nMr. Ritchie speaks:\nWell, you've had your three minutes.\n\nMr. Park speaks:\nOkay, well my other three minutes is David Park representing Park Livestock.\n\nMr. Ritchie speaks:\nOkay and you also have how many corporations, sir?\n\nMr. Park speaks:\nYeah, just the two.\n\nMr. Ritchie speaks:\nHow many corporations do you have, Mr. Park?\n\nMr. Park speaks:\nTwo.\n\nMr. Ritchie speaks:\nTwo, that's all?\n\nMr. Park speaks:\nYeah.\n\nMr. Ritchie speaks:\nHow about Park Ranch Holdings?\n\n                                                                                                                 32\n                                                                                          November 19, 2026"
+  },
+  {
+   "page_number": 33,
+   "text": "DOUGLAS COUNTY BOARD OF COMMISSIONERS\nMEETING OF NOVEMBER 19, 2026\n\nMr. Park speaks:\nPark Holdings is not a corporation, it's an LLC.\n\nMr. Ritchie speaks:\nOkay, an entity, a corporate entity. The point is that we provide Public Comment to everyone. Not\neverybody has multiple LLCs, partnerships or corporations that would, under your theory, allow them to\ncontinue to provide Public Comment because they have all these corporations. This is for Public\nComment, we recognize corporations as entities that can provide Public Comment. But again, this is your\nattorney submitting legal arguments and apparently, you're making those arguments on his behalf. So\nagain, we welcome you to share those Public Comments, submit those written Public Comments.\nOtherwise, just to be blunt, regular people get three minutes, but people with corporations get multiple\nthree minutes, and that is not fair, and that's not what what's intended. If you'd like, there's another Public\nComment period at the end, Closing Public Comment. You can have another three minutes if you'd like.\nMr. Park.\n\nMr. Park speaks:\nSo for the record, you're not gonna allow me to speak for another three minutes?\n\nMr. Ritchie speaks:\nWell, short answer is everyone gets three minutes; you've had your three.\n\nMr. Park speaks:\nOkay, well I'll end it with this one last comment; in regards to this agenda item, this is nothing more than\nlipstick on a pig. This is the County trying to hide their lack of design, ability to correct, to correctly build\nMuller Parkway. Putting curb and gutter is not the full solution, there's much more underlying issues with\nthe structural integrity of the road.\n\nVice Chairman Tolbert speaks:\nOkay.\n\nMr. Park speaks:\nI'm not in favor of this agenda item. Thank you.\n\nVice Chairman Tolbert speaks:\nThank you, Mr. Park. Any additional Public Comment?\n\nKim Magary speaks:\nI would. I also do not, I'm not in favor of this because as he was just reading and he didn't get to finish, I\nthink he's trying to make the public aware that the County actually had agreements with Mr. Parks on the\nway that this was supposed to be built originally. And so that's kind of, again, just wasting taxpaying\ndollars to go in circles. To do a drainage study after the fact is kind of silly, right? Isn't the natural\nengineering standards is to do a drainage study before we put down a road, before we spend money? I\nthink the major problem here in the County is that they just don't follow the rules they make and then this\nis why we get in constant lawsuits with people. And it's going to continue until this County decides to\nlook at their paperwork and follow the rules they already put in place and the contracts they already have\nput in place. So that we don't have to keep continuing to waste taxpayer dollars to fight all these things\nthat are black and white.\n\nMimi Moss speaks:\nMr. Chairman, Members of the Board, today you are considering approving a professional services\ncontract for additional design work related to Muller Parkway, what you're now calling Phase 5. That\n                                                                                                                    33\n                                                                                             November 19, 2026"
+  }
+ ]
+}

@@ -24,6 +24,27 @@ region, which holds no votes. A footer printed at the bottom of several pages ("
 
 A motion may also print a tally instead of names: ``Motion carried unanimously`` or ``Vote: 4-0``. ``vote_check``
 derives per-member votes from it only when the roll call allows (IDEA-021).
+
+Format ``slt-commission-action-minutes``: the same template as the City's commissions fill it in (the Parks and
+Recreation Commission), read by the same block parser with these differences:
+
+- the roll call is two labelled lines with no closing period, ``Present: Chair Bindel participated remotely at above
+  address, Co-Chair Gregorich Commissioners Fink and Morgan`` and ``Absent: Commissioners Costigan and Ramierz -Thomas``,
+  wrapped onto following lines, with commas often missing between title groups and remote attendance written inline
+  (``participated remotely``, optionally followed by ``at``/``from`` and a place up to the next comma); the staff line
+  is ``Also, Present were …``;
+- a space beside a hyphen inside a name or title is dropped ("Ramierz -Thomas", "Kovarik- Maxhimer", "Co- Chair"), and
+  a vote line may start with ``Vote:`` (``Vote: Yes: Commissioners Bindel, …``). These line edits are made only for
+  reading; the stored block and roll-call text are as printed;
+- ``Requested Action / Suggested Motions: Pass a motion to …`` is the agenda's suggestion, not a result, and is not
+  read. Motions print no result line (``vote_check`` infers the outcome from the votes); an ``Action:`` line under an
+  item that does not begin with a result ("Passed", "Failed", …) is an action without a vote (``Action: Receive &
+  File``) and ends the motion before it;
+- the minutes may add an item the stored agenda lacks and renumber the rest (August 19, 2026: "3. Parks & Recreation
+  Proposed Budget"). A numbered line starts an item when its number is higher than the last item's and either
+  ``AgendaItems.match`` finds the agenda item it stands for (by number and title, or by title alone), or it is the next
+  number after an item already read. Numbers are given as printed and ``vote_check`` matches them; an added item
+  matches no agenda item, so a vote under it is logged, never stored under a neighbour.
 """
 from __future__ import annotations
 
@@ -32,9 +53,25 @@ from collections import Counter
 
 from ..participation import loose
 from ..staff_reports import norm_number, title_overlap
-from . import VOTE_LINE, VoteFormat, collapse, parse_roll_call, presence_notes, read_lists, records
+from . import (
+    NONE,
+    TITLES,
+    VOTE_LABELS,
+    VOTE_LINE,
+    AgendaItems,
+    VoteFormat,
+    clean_name,
+    collapse,
+    member_key,
+    parse_roll_call,
+    presence_notes,
+    read_lists,
+    records,
+    split_names,
+)
 
 VERSION = "slt-action-minutes-2"
+COMMISSION_VERSION = "slt-commission-action-minutes-1"
 TITLE_AGREEMENT = 0.6  # share of distinctive title words one title must find in the other
 MAX_TITLE_LINES = 4
 
@@ -62,6 +99,21 @@ CONSENT = re.compile(r"(?i)\bconsent\b")
 _NUMBERS = r"(?P<numbers>#?\d+(?:\s*(?:,|and|&)\s*(?:items?\s+)?#?\d+)*)"
 PULLED = re.compile(r"(?i)\bitems?\s+" + _NUMBERS + r"\s+(?:was|were)\s+pulled\b|\bpulled\s+items?\s+" + _NUMBERS.replace("numbers", "numbers2"))
 EXCLUDING = re.compile(r"(?i)\b(?:excluding|without|except(?: for)?)\s+items?\s+" + _NUMBERS)
+
+# ---- slt-commission-action-minutes ----
+COMMISSION_ALSO_PRESENT = re.compile(r"^\s*Also,?\s+present\b", re.I)
+ROLL_LINE = re.compile(r"^\s*(?P<label>Present|Absent)\s*:\s*(?P<list>.*)$", re.I)
+# A title starting a group of names, wherever it stands ("… Co-Chair Gregorich Commissioners Fink …"); never the
+# "Chair" inside "Co-Chair" or "Vice Chair", since the longer title is matched first from its own start.
+TITLE_GROUP = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(t) for t in TITLES) + r")(?=\s+[A-Z])")
+REMOTE_INLINE = re.compile(r"^(?P<name>.+?)\s+participated\s+remotely(?:\s+(?:at|from)\b.*)?$", re.I)
+VOTE_PREFIX = re.compile(r"^(?P<indent>\s*)Vote\s*:\s*(?=(?:" + "|".join(
+    re.escape(k).replace(r"\ ", r"\s*") for k in sorted(VOTE_LABELS, key=len, reverse=True)) + r")\s*:)", re.I)
+SPACED_HYPHEN = re.compile(r"(?<=[A-Za-z])(?: -|- )(?=[A-Z])")
+SUGGESTED = re.compile(r"^\s*Requested Action\s*/\s*Suggested Motions?\s*:", re.I)
+# An action that reports a motion's outcome; any other action under an item is an action without a vote.
+RESULT = re.compile(r"(?i)^\s*(?:(?:the\s+)?motion\s+)?(?:passed|failed|approved|adopted|carried|denied|rejected|"
+                    r"did not pass)\b")
 
 
 def _numbers(text: str) -> list[str]:
@@ -169,8 +221,10 @@ def _block(kind: str, key: str, number, title, page: int, position: int) -> dict
             "motions": [], "actions": [], "pulled": [], "voteLike": False, "error": None, "_lines": (position, position)}
 
 
-def _read_block(block: dict, lines, start: int, end: int, agenda: _Agenda, notes: list[str]) -> None:
-    """Motions, actions, and pulled items in lines[start:end] of one consent or item block."""
+def _read_block(block: dict, lines, start: int, end: int, agenda: _Agenda, notes: list[str], *,
+                commission: bool = False) -> None:
+    """Motions, actions, and pulled items in lines[start:end] of one consent or item block (``commission``: the
+    differences of ``slt-commission-action-minutes``, described above)."""
     block["text"] = "\n".join(text for _, text in lines[block["position"]:end]).strip("\n")
     texts = [text for _, text in lines]
     motion, i = None, start
@@ -226,8 +280,14 @@ def _read_block(block: dict, lines, start: int, end: int, agenda: _Agenda, notes
                 block["voteLike"] = True
             continue
         if m := ACTION.match(text):
+            open_motion = motion is not None and motion["_open"]
+            if commission and SUGGESTED.match(text) and not (open_motion and RESULT.match(m["text"])):
+                _, i = _paragraph(lines, i, end, m["text"], agenda)  # the agenda's suggested motion, not a result
+                continue
             action_text, i = _paragraph(lines, i, end, m["text"], agenda)
-            if motion is not None and motion["_open"]:
+            if open_motion and commission and not RESULT.match(action_text):
+                motion["_open"], open_motion = False, False  # an action without a vote ends the motion before it
+            if open_motion:
                 motion["result"], motion["_open"] = action_text, False
                 motion["resultPage"] = page
                 block["actions"].append({"text": action_text, "records": records(action_text), "page": page,
@@ -249,7 +309,7 @@ def _read_block(block: dict, lines, start: int, end: int, agenda: _Agenda, notes
             block["voteLike"] = True
             fail(f"vote text the parser does not read: {stripped[:80]!r}")
         elif block["kind"] == "item" and (m := ITEM.match(text)) and m["number"].isdigit() and block["number"].isdigit() \
-                and int(m["number"]) > int(block["number"]) and norm_number(m["number"]) in agenda.numbered:
+                and int(m["number"]) > int(block["number"]) and (commission or norm_number(m["number"]) in agenda.numbered):
             # A numbered line with a later agenda number whose title does not agree: if an action follows it, the
             # action may belong to that item, so nothing in this block is trusted.
             j = i + 1
@@ -263,10 +323,105 @@ def _read_block(block: dict, lines, start: int, end: int, agenda: _Agenda, notes
         motion.pop("_open", None)
 
 
+def _comma_before_titles(text: str) -> str:
+    """A comma before each title that starts a group of names without one ("Chair Bindel Co-Chair Gregorich")."""
+    out, last = [], 0
+    for m in TITLE_GROUP.finditer(text):
+        before = text[last:m.start()]
+        if before.strip() and not re.search(r"(?:,|\band|&)\s*$", before):
+            before = before.rstrip() + ", "
+        out += [before, m.group()]
+        last = m.end()
+    return "".join(out) + text[last:]
+
+
+def _roll_list(label: str, text: str) -> tuple[list[dict], str | None]:
+    """Members of one ``Present:`` or ``Absent:`` line; inline "participated remotely …" marks a present member remote."""
+    text = collapse(text).rstrip(" .")
+    if not text or NONE.match(text):
+        return [], None
+    parts, remote = [], set()
+    for part in split_names(_comma_before_titles(text)):
+        if found := REMOTE_INLINE.match(part):
+            if label != "present":
+                return [], f"roll call name {part!r} not understood"
+            part = found["name"]
+            remote.add(member_key(clean_name(part)))
+        parts.append(part)
+    members, error = parse_roll_call(f"{label.title()}: {', '.join(parts)}")
+    if error:
+        return [], error
+    for member in members:
+        member["remote"] = member_key(member["name"]) in remote
+    return members, None
+
+
+def _commission_roll_call(lines, raw, agenda) -> tuple[dict, int]:
+    start = next((i for i, (_, text) in enumerate(lines) if ROLL_CALL.match(text)), None)
+    if start is None:
+        return {"page": lines[0][0] if lines else 1, "text": "", "attendance": None, "error": "no Roll Call heading"}, 0
+    entries: list[list[str]] = []
+    error, i = None, start + 1
+    while i < len(lines) and i - start <= 8:
+        text = lines[i][1]
+        if COMMISSION_ALSO_PRESENT.match(text) or (text.strip() and agenda.heading(text)):
+            break
+        if text.strip():
+            if m := ROLL_LINE.match(text):
+                entries.append([m["label"].lower(), m["list"]])
+            elif entries:
+                entries[-1][1] += " " + text.strip()
+            else:
+                error = error or f"roll call line not understood: {collapse(text)[:120]!r}"
+        i += 1
+    quoted = collapse(" ".join(text.strip() for _, text in raw[start + 1:i] if text.strip()))
+    roll = {"page": lines[start][0], "text": quoted, "attendance": None, "error": error}
+    if error:
+        return roll, i
+    if not any(label == "present" for label, _ in entries):
+        roll["error"] = "no Present: line"
+        return roll, i
+    members = []
+    for label, text in entries:
+        found, problem = _roll_list(label, text)
+        if problem:
+            roll["error"] = problem
+            return roll, i
+        members += found
+    keys = [member_key(m["name"]) for m in members]
+    if len(keys) != len(set(keys)):
+        roll["error"] = "roll call names a member twice"
+    elif not members:
+        roll["error"] = "roll call names no member"
+    else:
+        roll["attendance"] = members
+    return roll, i
+
+
+def _commission_line(text: str) -> str:
+    return SPACED_HYPHEN.sub("-", VOTE_PREFIX.sub(r"\g<indent>", text))
+
+
 def parse(pages: list[dict], *, agenda: list[dict]) -> dict:
-    lines = _lines(pages)
+    """``slt-action-minutes``."""
+    return _parse(pages, agenda, commission=False)
+
+
+def parse_commission(pages: list[dict], *, agenda: list[dict]) -> dict:
+    """``slt-commission-action-minutes``."""
+    return _parse(pages, agenda, commission=True)
+
+
+def _parse(pages: list[dict], agenda: list[dict], *, commission: bool) -> dict:
+    raw = _lines(pages)
+    lines = [(page, _commission_line(text)) for page, text in raw] if commission else raw
     known = _Agenda(agenda)
-    roll_call, after = _roll_call(lines, known)
+    items = AgendaItems(agenda)
+    printed = 0  # commission: the last item number read
+    if commission:
+        roll_call, after = _commission_roll_call(lines, raw, known)
+    else:
+        roll_call, after = _roll_call(lines, known)
     blocks: list[dict] = []
     notes: list[str] = []
     current = None
@@ -276,7 +431,23 @@ def parse(pages: list[dict], *, agenda: list[dict]) -> dict:
     while i < len(lines):
         page, text = lines[i]
         m = ITEM.match(text)
-        if m and known.order.get(norm_number(m["number"]), -1) > last:
+        if commission and m and m["number"].isdigit() and int(m["number"]) > printed:
+            # The heading's own line, or with the lines that follow it when only the wrapped title matches (the
+            # minutes often print the item's text with no blank line under its heading).
+            title = m["title"].strip()
+            matched = items.match(m["number"], title)[0] is not None
+            if not matched:
+                wrapped = _title(lines, i, len(lines), title, known)
+                if items.match(m["number"], wrapped)[0] is not None:
+                    title, matched = wrapped, True
+            if matched or (printed and int(m["number"]) == printed + 1):
+                printed = int(m["number"])
+                current = _block("item", f"item:{norm_number(m['number'])}", norm_number(m["number"]), title, page, i)
+                blocks.append(current)
+                bounds.append([current, i + 1, None])
+                i += 1
+                continue
+        elif not commission and m and known.order.get(norm_number(m["number"]), -1) > last:
             title = _title(lines, i, len(lines), m["title"].strip(), known)
             if known.agrees(m["number"], title):
                 last = known.order[norm_number(m["number"])]
@@ -304,7 +475,9 @@ def parse(pages: list[dict], *, agenda: list[dict]) -> dict:
                     block["error"] = f"vote text outside a numbered agenda item: {text.strip()[:80]!r}"
                     break
         else:
-            _read_block(block, lines, start, end, known, notes)
+            _read_block(block, lines, start, end, known, notes, commission=commission)
+        if commission:  # the text as printed, not as normalised for reading
+            block["text"] = "\n".join(text for _, text in raw[block["position"]:end]).strip("\n")
     keys = Counter(b["key"] for b in blocks)
     for key, n in keys.items():
         if n > 1 and not key.startswith("region:"):
@@ -323,4 +496,5 @@ def parse(pages: list[dict], *, agenda: list[dict]) -> dict:
     return {"rollCall": roll_call, "presence": presence, "blocks": blocks, "notes": notes}
 
 
-FORMATS = {"slt-action-minutes": VoteFormat(VERSION, parse)}
+FORMATS = {"slt-action-minutes": VoteFormat(VERSION, parse),
+           "slt-commission-action-minutes": VoteFormat(COMMISSION_VERSION, parse_commission)}

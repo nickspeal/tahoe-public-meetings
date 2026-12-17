@@ -1,0 +1,158 @@
+{
+ "description": "South Lake Tahoe Parks and Recreation Commission approved minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page as extracted, except the e-signature audit report page appended after the minutes.",
+ "meeting": {
+  "id": "slt-parks-recreation-commission:clip-2297",
+  "agency_id": "slt-parks-recreation-commission",
+  "source_id": "clip-2297",
+  "title": "South Lake Tahoe Parks and Recreation Commission Meeting",
+  "local_date": "2026-08-19",
+  "official_url": "https://www.cityofslt.gov/84/Watch-City-CouncilCommission-Meetings",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2297&doc_id=3ef5016c-cd9f-11f1-89ef-005056a84798",
+  "minutes_status": "approved",
+  "minutes_note": null
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2297&doc_id=3ef5016c-cd9f-11f1-89ef-005056a84798",
+ "sha256": "526c56ce9c3d6c61f51a7124b6feae12ad9dc3b071a1400be857a397ba272145",
+ "page_count": 5,
+ "agenda_items": [
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Public Communication",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Parks and Recreation Commission Meeting Minutes.",
+   "full_title": null,
+   "section": "New Business",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Safe Routes to School Presentation",
+   "full_title": null,
+   "section": "New Business",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Nonprofit User Fee & Schedule Prioritization",
+   "full_title": null,
+   "section": "Unfinished Business",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Parks Foundation Update",
+   "full_title": null,
+   "section": "Unfinished Business",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Recreation Programs Update",
+   "full_title": null,
+   "section": "Unfinished Business",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:unnumbered-9",
+   "source_key": "unnumbered-9",
+   "number": "",
+   "title": "Updates and Announcements - City Staff",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:unnumbered-10",
+   "source_key": "unnumbered-10",
+   "number": "",
+   "title": "Commissioner Reports and Comments - Assignments to Sub-Committees",
+   "full_title": null,
+   "section": null,
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:unnumbered-11",
+   "source_key": "unnumbered-11",
+   "number": "",
+   "title": "Commissioner Assignments and Sub-Committees",
+   "full_title": null,
+   "section": null,
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "slt-parks-recreation-commission:clip-2297:unnumbered-12",
+   "source_key": "unnumbered-12",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": null,
+   "item_order": 12,
+   "order": 12
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                City of South Lake Tahoe\n                            Parks and Recreation Commission\n                              Meeting Minutes\n                   Wednesday, August 19, 2026 at 8:00 am\n City Hall - City Council Chamber, 1901 Lisa Maloff Way, South Lake Tahoe\n     NOTE: The Meeting Minutes represent actions taken during the meeting of the Parks and Recreation Commission.\n     Complete Commission member discussions on Regular Session meeting items can be viewed in archived video\n     recordings on the City’s website at http://www.cityofslt.us Public submittals on items are retained in the administrative\n     record and can be viewed in the City Clerk’s repository at http://www.cityofslt.us\n\n                  Commissioner Bindel will be participating remotely from Wayfinder Bishop,\n                   725 N Main Street, Bishop, CA 93514, a location accessible to the public.\n\nParks and Recreation Commission\nJerry Bindel, Chair (02/2028)\nDavid Gregorich, Co-Chair (02/2028)\nMark Costigan (02/2028)\nPeter Fink (02/2027)\nMargie Kovarik-Maxhimer (02/2027)\nTrudith Morgan (02/2027)\nNicole Ramirez Thomas (02/2027)\n\nCall to Order/Pledge of Allegiance\nAt 8:06 am, Co- Chair Gregorich called the meeting to order and led the pledge of allegiance\n\nRoll Call\nPresent: Chair Bindel participated remotely at above address, Co-Chair Gregorich Commissioners\nFink and Morgan\nAbsent: Commissioners Costigan, Kovarik-Maxhimer and Ramierz -Thomas\nAlso, Present were John Stark, Director of Parks and Recreation and Kylee Finnegan, Recreation\nSupervisor.\n\nPublic Communication\nNo Public Comment\nNew Business\n\n1.      Parks and Recreation Commission Meeting Minutes.\n        Requested Action / Suggested Motions: Pass a motion to approve the Parks &\n        Recreation Commission Meeting Minutes for July 15, 2026.\n        Action: Moved/Seconded: Bindel/Morgan\n        Yes: Commissioners Bindel, Gregorich, Fink and Morgan\n        Absent: Commissioner Costigan, Ramirez Thomas and Kovarik-Maxhimer\n        Public Comment: None\n"
+  },
+  {
+   "page_number": 2,
+   "text": "2.   Safe Routes to School Presentation\n     Victoria Ortiz presented information on bike safety initiatives. The group is seeking funding from\n     multiple agencies for a Regional Coordinator position.\n     A motion was made to endorse the proposed Regional Coordinator position and authorize a City\n     financial contribution of $20,000.\n     Action: Moved/Seconded: Fink/ Bindel\n     Yes: Commissioners Bindel, Gregorich, Fink and Morgan\n     Absent: Commissioner Costigan, Ramirez Thomas and Kovarik-Maxhimer\n     Public Comment: Amelia Richmond expressed support for the position and asked whether\n     other positions have been funded through similar joint efforts among local agencies.\n\n3.   Parks & Recreation Proposed Budget\n     John Stark presented the budget and answered questions from the commissioners.\n     Action: Receive & File\n     Public Comment: No Public Comment\nUnfinished Business\n\n4.   Nonprofit User Fee & Schedule Prioritization\n     John Stark presented the proposed user prioritization policy and the subcommittee’s\n     recommendations regarding nonprofit user fees. Commissioners discussed the appropriate\n     discount rate, ranging from 35% to 55%, as well as criteria for determining which youth-serving\n     nonprofits would qualify.\n\n     A motion was made to approve the user prioritization policy as presented.\n     Action: Moved/Seconded: Fink/Morgan\n     Vote: Yes: Commissioners Bindel, Gregorich, Fink, and Morgan\n     Absent: Commissioners Costigan, Ramirez Thomas, and Kovarik-Maxhimer\n     Public Comment: None\n\n     A motion was made to recommend a 40% nonprofit user-fee discount.\n     Action: Moved/Seconded: Bindel/Fink\n     Vote: Yes: Commissioners Bindel, Gregorich, Fink, and Morgan\n     Absent: Commissioners Costigan, Ramirez Thomas, and Kovarik-Maxhimer\n     Public Comment: Astrid Mallein thanked the Commission and stated that the Tahoe Swim\n     Club has been a city partner for 50 years. She noted that, while the club is not more important\n     than other organizations, its programming needs are specific to the facility. She asked the\n     Commission to help keep membership costs affordable.\n\n5.   Parks Foundation Update\n     John Stark provided an update on the most recent Parks Foundation meeting.\n     Action: Receive & File\n     Public Comment: None\n6.   Recreation Programs Update\n     Kylee Finnegan provided an update of upcoming events and programming.\n     Action: Receive & File\n     Public Comment: None\n\nUpdates and Announcements - City Staff\nJohn Stark, Director of Parks and Recreation\n   • Noted the success of the Junior NFL Flag program and the positive community participation,\n       including volunteers, City staff, and younger staff members serving as referees.\n"
+  },
+  {
+   "page_number": 3,
+   "text": "Kylee Finnegan, Recreation Supervisor\n    • Announced two new Senior Focus programs: Accessible Yoga and Chair Exercise.\nCommissioner Reports and Comments - Assignments to Sub-Committees\nCommissioner Assignments and Sub-Committees\na. Mid-Town Revitalization (Commissioners Gregorich, Bindel, Kovarik-Maxhimer, ALT\nRamirez Thomas)\nCommissioner Gregorich reported:\n    • The public comment period for the Mid-Town Area Plan closed on August 17.\n     •       The plan included the Bijou Golf Course Implementation Plan.\n    • A community survey regarding Bijou Golf Course will be distributed soon.\nb. Bijou Area Plan (Commissioners Kovarik-Maxhimer, Gregorich, Morgan, ALT Fink)\n    • The public comment period for the midtown area plan closed on August 17. The plan included\n        the Bijou Golf Course Implementation Plan. A community Survey will be going out soon about\n        Bijou Golf Course.\nc. Recreation and Equitable Access (Commissioners Ramirez Thomas, Bindel, Costigan, ALT Fink)\n    • No Update\nd. Bike Mobility and Connectivity (Commissioners Fink, Ramirez Thomas, Costigan, ALT\nKovarik-Maxhimer)\nCommissioner Fink reported the following:\n    • Measure G Passed\n    • Connector Trail is complete.\n    • Working with LTUSD on safe routes to school and bike registration programs for Middle\n        and High School with addition of adding elementary school in the spring.\n    • Commissioner Fink has a meeting with Dr. Q and City Manager to survey Class 1 bike\n        trails.\ne. Senior Focus (Commissioners Morgan, Gregorich, Fink, ALT Kovarik-Maxhimer)\nCommissioner Morgan reported the following:\n    • Seniors Inc. is now operating under South Lake Tahoe Senior Center.\n     •       Attendance at bingo and potluck events has increased.\n     •       South Lake Tahoe Senior Center sponsored American legion rummage sale\n     •       County nutrition locked the ice maker.\n    • The Senior Center agreement is scheduled for a September City Council agenda.\nf. City Council Updates – All\n    • CPC Pickleball & Tennis Court and Senior Inc agreement will be going to city council in\n         September.\ng. Future Agenda Items – All\n    • None\n\nAdjournment\nAt 10:22 am, Co-Chair Gregorich adjourned the meeting.\n\n\nSigned:\n David Gregorich\n_______________________________________\nDavid Gregorich (Oct 7, 2026 13:58:54 PDT)\n                                                                10/7/2026\n                                                               ____________________\nGregorich, Co-Chair                                     Date\n"
+  },
+  {
+   "page_number": 4,
+   "text": "Attest:\n\n________________________________________\n Kelley Edwards (Oct 7, 2026 14:55:56 PDT)\n\nKelley Edwards, Recreation Manager\n\nThe presence of electronic signature certifies that the foregoing is a true and correct copy as\napproved by the South Lake Tahoe City Council.\n"
+  }
+ ]
+}

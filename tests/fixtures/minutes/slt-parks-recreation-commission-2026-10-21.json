@@ -1,0 +1,144 @@
+{
+ "description": "South Lake Tahoe Parks and Recreation Commission draft minutes, read from the stored agenda packet of the next meeting (In the November 18, 2026 agenda packet, page 4), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "The packet pages the votes step reads: the first minutes page through the page that records the adjournment, as extracted.",
+ "meeting": {
+  "id": "slt-parks-recreation-commission:event-1396",
+  "agency_id": "slt-parks-recreation-commission",
+  "source_id": "event-1396",
+  "title": "10 21 2026 Parks and Recreation Commission",
+  "local_date": "2026-10-21",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2440",
+  "minutes_url": "https://d3n9y02raazwpg.cloudfront.net/slt/7b06ec38-eb34-11f0-bb28-005056a89546-32d15f57-ae97-4eff-8b29-1dcf5ff5d81b-1794600776.pdf#page=4",
+  "minutes_status": "draft",
+  "minutes_note": "In the November 18, 2026 agenda packet, page 4"
+ },
+ "url": "https://d3n9y02raazwpg.cloudfront.net/slt/7b06ec38-eb34-11f0-bb28-005056a89546-32d15f57-ae97-4eff-8b29-1dcf5ff5d81b-1794600776.pdf#page=4",
+ "sha256": "e41aa2ff56ded278d662a9f9d575dcf6187e19e415f957efcce7cef485c7c96c",
+ "page_count": 3,
+ "agenda_items": [
+  {
+   "id": "slt-parks-recreation-commission:event-1396:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Public Communication",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Parks and Recreation Commission Meeting Minutes.",
+   "full_title": null,
+   "section": "New Business",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Parks & Recreation Commission Annual Report",
+   "full_title": null,
+   "section": "New Business",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Parks Foundation Update",
+   "full_title": null,
+   "section": "Unfinished Business",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Recreation Programs Update",
+   "full_title": null,
+   "section": "Unfinished Business",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:unnumbered-8",
+   "source_key": "unnumbered-8",
+   "number": "",
+   "title": "Updates and Announcements - City Staff",
+   "full_title": null,
+   "section": null,
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:unnumbered-9",
+   "source_key": "unnumbered-9",
+   "number": "",
+   "title": "Commissioner Reports and Comments - Assignments to Sub-Committees.",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:unnumbered-10",
+   "source_key": "unnumbered-10",
+   "number": "",
+   "title": "Commissioner Assignments and Sub-Committees",
+   "full_title": null,
+   "section": null,
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt-parks-recreation-commission:event-1396:unnumbered-11",
+   "source_key": "unnumbered-11",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": null,
+   "item_order": 11,
+   "order": 11
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 4,
+   "text": "City of South Lake Tahoe\n                            Parks and Recreation Commission\n                                  Meeting Minutes\n                       Wednesday, October 21, 2026 at 8:00 am\n     City Hall - City Council Chamber, 1901 Lisa Maloff Way, South Lake Tahoe\n     NOTE: The Meeting Minutes represent actions taken during the meeting of the Parks and Recreation Commission.\n     Complete Commission member discussions on Regular Session meeting items can be viewed in archived video recordings\n     on the City’s website at http://www.cityofslt.us Public submittals on items are retained in the administrative record and can\n     be viewed in the City Clerk’s repository at http://www.cityofslt.us\n\n\nParks and Recreation Commission\nJerry Bindel, Chair (02/2028)\nDavid Gregorich, Co-Chair (02/2028)\nHeather Cade-Bauer (02/2028)\nPeter Fink (02/2027)\nMargie Kovarik-Maxhimer (02/2027)\nTrudith Morgan (02/2027)\nNicole Ramirez Thomas (02/2027)\n\nCall to Order/Pledge of Allegiance\nAt 8:09 am, Chair Bindel called the meeting to order and led the pledge of allegiance\n\nOath of Office\nThe Assistant City Clerk, Michelle Davis, administered the Oath of Office to Heather Cade-Bauer\nRoll Call\nPresent: Chair Bindel Co-Chair Gregorich Commissioners Cade-Bauer, Kovarik-Maxhimer, Fink and\nMorgan\nAbsent: Commissioners Ramierz -Thomas\nAlso, Present were John Stark, Director of Parks, Kelley Edwards, Recreation Manager, and Kylee\nFinnegan, Recreation Supervisor.\n\nPublic Communication\nNo Public Comment\nNew Business\n\n1.      Parks and Recreation Commission Meeting Minutes.\n        Requested Action / Suggested Motions: Pass a motion to approve the Parks &\n        Recreation Commission Meeting Minutes for August 19, 2026.\n        Action: Moved/Seconded: Gregorich/Fink\n        Yes: Commissioners Bindel, Gregorich, Fink and Morgan\n        Abstained: Commissioners Kovarik-Maxhimer & Cade-Bauer\n        Absent: Commissioner Ramirez -Thomas\n\n\n\n\n                                                                                                                                     4"
+  },
+  {
+   "page_number": 5,
+   "text": "Public Comment: None\n2.   Parks & Recreation Commission Annual Report\n     John Stark presented the annual Commission report for submission to the City Council and noted\n     that it had been updated to include Commissioner Heather Cade-Bauer. Chair Bindel praised the\n     report as an impressive summary. Co-Chair Gregorich agreed that it reflected a successful year\n     and recommended adding the Commission’s endorsement of the bike coalition position.\n     Action: Receive & File\n     Public Comment: None\n\nUnfinished Business\n\n3.   Parks Foundation Update\n     John Stark provided an update on the most recent Parks Foundation meeting.\n     Action: Receive & File\n     Public Comment: None\n4.   Recreation Programs Update\n     Kelley Edwards provided an update of upcoming events and programming.\n     Action: Receive & File\n     Public Comment: None\nUpdates and Announcements - City Staff\nJohn Stark, Director of Parks and Recreation\n    Applications for the Parks and Recreation Commission are open.\n\n\nCommissioner Reports and Comments - Assignments to Sub-Committees.\nCommissioners will review assignments to sub-committees at the Wednesday, October 21,\n2026, meeting. Commissioner Assignments and Sub-Committees\n    Commissioner Cade-Bauer will join Recreation and Equitable Access and Bike Mobility and\n       Connectivity subcommittee in the alternate position.\n\na. Mid-Town Revitalization (Commissioners Gregorich, Bindel, Kovarik-Maxhimer, ALT\nRamirez Thomas)\n        No Report\nb. Bijou Area Plan (Commissioners Kovarik-Maxhimer, Gregorich, Morgan, ALT Fink)\n        No Report\nc. Recreation and Equitable Access (Commissioners Ramirez Thomas, Bindel, Fink, ALT Open)\n        Commissioner Fink reported working with Barton to obtain accurate bike-trail accident data\n          and identify high-collision areas.\nd. Bike Mobility and Connectivity (Commissioners Fink, Ramirez Thomas, Kovarik-Maxhimer, ALT Open)\n        Commissioner Fink reported meeting with the City Manager, Police Chief, and Emily\n          Dougherty to discuss Class I bike trails from Keys Boulevard to 12th Street. They reviewed\n          intersections and potential signage and safety improvements.\n        City staff completed high-quality patching and sealing work on Eloise Avenue.\n        Funding is in place for the bridge over Upper Trout, and the project is awaiting permits.\ne. Senior Focus (Commissioners Morgan, Gregorich, Fink, ALT Kovarik-Maxhimer)\n     Commissioner Morgan was pleased to share that the city and SLT Senior Center have entered\n        a 3-year agreement.\n     SLT Senior Center has applied for the city cannabis grant to purchase kitchen equipment.\n     Participant numbers are up in there different programs.\n\n\n\n\n                                                                                                       5"
+  },
+  {
+   "page_number": 6,
+   "text": "f. City Council Updates – All\n         The Ice Arena concession agreement will be presented to the City Council on November 3.\n         The Parks and Recreation Commission’s annual report will be presented to the City Council\n          on November 17.\n         Commissioner Cade-Bauer will represent the Commission at the November 3 City Council\n          meeting.\n         Commissioners Fink and Cade-Bauer will represent the Commission at the November 17\n          City Council meeting.\ng. Future Agenda Items – All\n\n\nAdjournment\nAt 8:49 am, Chair Bindel adjourned the meeting.\n\n\n\n\n                                                                                                      6"
+  }
+ ]
+}

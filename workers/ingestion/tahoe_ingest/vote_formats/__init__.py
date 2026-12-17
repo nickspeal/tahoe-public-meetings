@@ -152,6 +152,10 @@ def edit_distance(a: str, b: str, limit: int = 2) -> int:
 # ---- the roll call ------------------------------------------------------------------------------------------------
 
 _SENTENCE = re.compile(r"(?<=[a-z]{2}\.)\s+(?=[A-Z])")
+# A sentence whose period was left off after a name and before "<Title> <Name> was present|absent" (the September 8,
+# 2026 South Lake Tahoe minutes: "… Jinkens, and Horgan Mayor Bass was present over Zoom …").
+_MISSING_PERIOD = re.compile(r"(?<=\b[A-Z][a-z])(?P<end>[a-z]+)\s+(?=(?:" + "|".join(re.escape(t) for t in TITLES) +
+                             r")\s+[A-Z][\w'’-]+\s+(?:was|were)\s+(?:present|absent|excused)\b)")
 _ALTERNATE = re.compile(r"^(?P<name>.+?)\s*\((?:alternate|sitting|sat)\s+(?:in\s+)?for\s+(?P<for>.+?)\)$", re.I)
 
 
@@ -181,6 +185,7 @@ def parse_roll_call(text: str) -> tuple[list[dict] | None, str | None]:
     if not text:
         return None, "no roll call text"
     members: list[dict] = []
+    text = _MISSING_PERIOD.sub(r"\g<end>. ", text)
     for sentence in _SENTENCE.split(text):
         sentence = sentence.strip().rstrip(".")
         if m := re.fullmatch(r"(?:Present (?:were|was)|Members present(?: were)?|Present):?\s+(?P<list>.+)", sentence, re.I):
@@ -225,15 +230,19 @@ def presence_notes(text: str) -> list[tuple[str, str]]:
 VOTE_LABELS = {"yes": "yes", "yeas": "yes", "aye": "yes", "ayes": "yes", "no": "no", "noes": "no", "nay": "no",
                "nays": "no", "abstain": "abstain", "abstained": "abstain", "abstention": "abstain",
                "abstentions": "abstain", "recused": "recused", "recusal": "recused", "recusals": "recused",
-               "absent": "absent"}
-VOTE_LINE = re.compile(r"^(?P<label>" + "|".join(sorted(VOTE_LABELS, key=len, reverse=True)) + r")\s*:\s*(?P<names>.*)$", re.I)
+               "absent": "absent",
+               # "Absent (Recused): Bass" for a member who recused (South Lake Tahoe, September 8, 2026)
+               "absent (recused)": "recused"}
+VOTE_LINE = re.compile(r"^(?P<label>" + "|".join(re.escape(k).replace(r"\ ", r"\s*")
+                                                  for k in sorted(VOTE_LABELS, key=len, reverse=True))
+                       + r")\s*:\s*(?P<names>.*)$", re.I)
 _EXCEPTION = re.compile(r"^(?P<name>.+?)\s*\((?:on\s+)?items?\s+(?P<items>[\w.]+(?:\s*(?:,|and|&)\s*[\w.]+)*)\)$", re.I)
 NONE = re.compile(r"^(?:none|n/a|-+|—)$", re.I)
 
 
 def vote_names(label: str, text: str) -> tuple[list[dict], str | None]:
     """``[{"name", "vote", "item"}]`` for one vote line: "No: Robbins (item 6)" -> one "no" vote for item 6 only."""
-    vote = VOTE_LABELS[label.casefold()]
+    vote = VOTE_LABELS[re.sub(r"\s*\(", " (", label).casefold()]
     text = collapse(text)
     if not text or NONE.match(text):
         return [], None

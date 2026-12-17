@@ -1,0 +1,419 @@
+{
+ "description": "South Lake Tahoe minutes (Granicus MinutesViewer PDF), page text from pdftotext -layout as staff_reports.read_pdf extracts it (public agency document, for tests).",
+ "text_scope": "Every page as extracted, except the e-signature audit report page appended after the minutes.",
+ "meeting": {
+  "id": "slt:2307",
+  "agency_id": "slt",
+  "source_id": "2307",
+  "title": "09 08 2026 City Council",
+  "local_date": "2026-09-08",
+  "official_url": "https://slt.granicus.com/AgendaViewer.php?view_id=6&clip_id=2307",
+  "minutes_url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2307&doc_id=459eb7ee-c999-11f1-89ef-005056a84798",
+  "minutes_status": "approved"
+ },
+ "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2307&doc_id=459eb7ee-c999-11f1-89ef-005056a84798",
+ "sha256": "9bbc0b5b6e93017035d515cc00a205e3764615ab20050b349addff7fa1922284",
+ "page_count": 8,
+ "agenda_items": [
+  {
+   "id": "slt:2307:unnumbered-1",
+   "source_key": "unnumbered-1",
+   "number": "",
+   "title": "Call to Order/Pledge of Allegiance",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "slt:2307:unnumbered-2",
+   "source_key": "unnumbered-2",
+   "number": "",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "slt:2307:unnumbered-3",
+   "source_key": "unnumbered-3",
+   "number": "",
+   "title": "Closed Session Report",
+   "full_title": null,
+   "section": "Opening",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "slt:2307:unnumbered-4",
+   "source_key": "unnumbered-4",
+   "number": "",
+   "title": "Proclamations",
+   "full_title": null,
+   "section": "Proclamations",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "slt:2307:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Proclamation Recognizing September 2026, as \"Suicide Prevention and Recovery Month\"",
+   "full_title": null,
+   "section": "Proclamations",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "slt:2307:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Proclamation Recognizing September 17-23, as \"Constitution Week\"",
+   "full_title": null,
+   "section": "Proclamations",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "slt:2307:unnumbered-7",
+   "source_key": "unnumbered-7",
+   "number": "",
+   "title": "Presentations",
+   "full_title": null,
+   "section": "Presentations",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "slt:2307:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Presentation 9/11 Commemoration - Lake Tahoe Chapter of the Daughters of the American Revolution",
+   "full_title": null,
+   "section": "Presentations",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "slt:2307:unnumbered-9",
+   "source_key": "unnumbered-9",
+   "number": "",
+   "title": "Public Communications",
+   "full_title": null,
+   "section": "Public Communications",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "slt:2307:unnumbered-10",
+   "source_key": "unnumbered-10",
+   "number": "",
+   "title": "City Commission Reports",
+   "full_title": null,
+   "section": "City Commission Reports",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "slt:2307:unnumbered-11",
+   "source_key": "unnumbered-11",
+   "number": "",
+   "title": "Consent Agenda",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "slt:2307:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "City Council Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "slt:2307:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Adoption of Fiscal Year 2026-2027 Investment Policy and Authority",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "slt:2307:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "Quarterly Housing Update",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "slt:2307:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "Community Benefit and Enhancement Grant Guidelines and Cannabis Business and Professions Tax (formerly, Cannabis Community Benefit Fee) Revenue Allocation Policy Update",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "slt:2307:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "NorCal Small Business Development Center's Authorization to Apply to NorCal Small Business Development Center's RFP for hosting a Small Business Development Center 'Neighborhood Branch' office at City Facilities",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "slt:2307:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Parks & Recreation Commission Policy Recommendations for Local Youth Nonprofit Fees & User Prioritization Policy",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "slt:2307:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Sale of Surplus Vehicles, Equipment, and Miscellaneous Small Tools",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "slt:2307:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Award of Construction Contract for the Upper Truckee River Bridge Scour Protection Contract for $522,980.00 to Meyers Earthwork, Inc. and Approve Amendment No.1 to Eastern Sierra Engineering PSA (C-221-2025) for $23,500 and Authorize Total Funding Transfer of $373,730.69 from Various Accounts to Upper Truckee River Bridge Scour Protection Account 301-60088-48030",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "slt:2307:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Acceptance of FAA Grant and Caltrans AIP Grants in the amount not to exceed $561,749.00.00 for Airport Runway 18/36 Pavement Maintenance and Award of Contract for Airport Pavement Maintenance to American Road Maintenance, Inc. in Amount of $433,140.00",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "slt:2307:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Waive Second Reading and Adopt Ordinance Approving Award of Franchise Agreement to Lukins Brothers Water Company, Waive Second Reading and Adopt Ordinance Approving Award of Franchise Agreement to Tahoe Water Company",
+   "full_title": null,
+   "section": "Consent Agenda",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "slt:2307:unnumbered-22",
+   "source_key": "unnumbered-22",
+   "number": "",
+   "title": "Public Hearing",
+   "full_title": null,
+   "section": "Public Hearing",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "slt:2307:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Special Event and Vacation Home Rental Inspection Fee Update",
+   "full_title": null,
+   "section": "Public Hearing",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "slt:2307:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Mid-Town Area/Specific Plan and Initial Study/Negative Declaration",
+   "full_title": null,
+   "section": "Public Hearing",
+   "item_order": 24,
+   "order": 24
+  },
+  {
+   "id": "slt:2307:unnumbered-25",
+   "source_key": "unnumbered-25",
+   "number": "",
+   "title": "Regular-Unfinished Business",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 25,
+   "order": 25
+  },
+  {
+   "id": "slt:2307:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "Approval of Resolution Authorizing Exchange and Bargain Sale Agreement and Joint Escrow Instructions with the California Tahoe Conservancy, to exchange 180.5 acres of City-owned property adjacent to Trout Creek and Cold Creek and on Link Road (APNs 025-061-037, 025-081- 013, 025-091-012, 080-010-013, 080020-008, 031-030-020, and 031-030-039) for 7.1 acres of Conservancy-owned property near El Dorado Beach, various City water quality projects, Al Tahoe Pioneer Cemetery, Lake Tahoe Airport, and Tahoe Island Drive (APNs 027-010-016, -024, and - 029, 027-073-005, 027-074-006, 027-112013, -014, -015, -016, -017, and -024, 027-134-022, 027- 053-014, 031-173-002, and -004, 026-065016, 032-090-013, and 023-686-016).",
+   "full_title": null,
+   "section": "Regular-Unfinished Business",
+   "item_order": 26,
+   "order": 26
+  },
+  {
+   "id": "slt:2307:unnumbered-27",
+   "source_key": "unnumbered-27",
+   "number": "",
+   "title": "Regular-New Business",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 27,
+   "order": 27
+  },
+  {
+   "id": "slt:2307:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "Request for Interest - Re-Use of Former Recreation and Swim Complex",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 28,
+   "order": 28
+  },
+  {
+   "id": "slt:2307:18",
+   "source_key": "18",
+   "number": "18",
+   "title": "Discussion and Direction on General Plan 2027 - 2035 Housing Element Update",
+   "full_title": null,
+   "section": "Regular-New Business",
+   "item_order": 29,
+   "order": 29
+  },
+  {
+   "id": "slt:2307:unnumbered-30",
+   "source_key": "unnumbered-30",
+   "number": "",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 30,
+   "order": 30
+  },
+  {
+   "id": "slt:2307:19",
+   "source_key": "19",
+   "number": "19",
+   "title": "Agenda Planning Calendar",
+   "full_title": null,
+   "section": "Agenda Planning Calendar",
+   "item_order": 31,
+   "order": 31
+  },
+  {
+   "id": "slt:2307:unnumbered-32",
+   "source_key": "unnumbered-32",
+   "number": "",
+   "title": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "full_title": null,
+   "section": "Updates and Announcements (City Attorney, City Clerk, City Manager)",
+   "item_order": 32,
+   "order": 32
+  },
+  {
+   "id": "slt:2307:unnumbered-33",
+   "source_key": "unnumbered-33",
+   "number": "",
+   "title": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "full_title": null,
+   "section": "Councilmember Reports and Comments - Assignments to Boards, Committees, and Commissions",
+   "item_order": 33,
+   "order": 33
+  },
+  {
+   "id": "slt:2307:unnumbered-34",
+   "source_key": "unnumbered-34",
+   "number": "",
+   "title": "Closed Session",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 34,
+   "order": 34
+  },
+  {
+   "id": "slt:2307:20",
+   "source_key": "20",
+   "number": "20",
+   "title": "Conference with Legal Counsel – Anticipated Litigation, Initiation of Litigation under Gov. Code section 54956.9(d)(4) (one case).",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 35,
+   "order": 35
+  },
+  {
+   "id": "slt:2307:unnumbered-36",
+   "source_key": "unnumbered-36",
+   "number": "",
+   "title": "Closed Session Report",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 36,
+   "order": 36
+  },
+  {
+   "id": "slt:2307:unnumbered-37",
+   "source_key": "unnumbered-37",
+   "number": "",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": "Adjournment",
+   "item_order": 37,
+   "order": 37
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                  City of South Lake Tahoe\n                                         City Council\n                                 Meeting Minutes\n                      Tuesday, September 8, 2026 at 9:00 am\n      City Hall - Council Chambers - 1901 Lisa Maloff Way, South Lake Tahoe\n\n NOTE: The Meeting Minutes represent actions taken during the meeting of the City Council. Complete Council\nmember discussions on Regular Session meeting items can be viewed in archived video recordings on the City’s\nwebsite at http://www.cityofslt.us Public submittals on items are retained in the administrative record and can be\n                          viewed in the City Clerk’s repository at http://www.cityofslt.us\n\n Land Acknowledgement\n Mayor Pro Tem Roberts read the Land Acknowledgement.\n Call to Order/Pledge of Allegiance\n Mayor Pro Tem Roberts called the meeting to order at 9:08 a.m.\n Roll Call\n Present were Mayor Pro Tem Roberts, and Councilmembers Robbins, Jinkens, and Horgan\n Mayor Bass was present over Zoom for just cause provision of the Brown Act related to illness of a\n family member and noted no one over the age of 18 was present.\n\n Also present were City Clerk Blankenship, Interim City Attorney Rudin, and City Manager Roverud.\n\n Closed Session Report\n Special Closed Session meeting of September 8, 2026\n 1. Public Employment Appointment - Government Code section 54957(b) Title: City Attorney\n    Action: No reportable action.\n\n Proclamations\n 1. Proclamation Recognizing September 2026, as \"Suicide Prevention and Recovery\n     Month\"\n     Action: Issued a Proclamation to Angie Reagan of Access Tahoe & Peace Love Tahoe,\n     Trudi Morgan of Seniors Inc, John Messina, Allison Hibbarb of Mountain High Recovery\n     Center, Dina Ramaha of Conscious Mind Therapy Institute recognizing September 2026,\n     as \"Suicide Prevention and Recovery Month\".\n\n 2.    Proclamation Recognizing September 17-23, as \"Constitution Week\"\n       Action: Issued a Proclamation to Tanya Barnes of the Lake Tahoe Chapter of the Daughters\n       of the American Revolution, recognizing September 17-23 as \"Constitution Week.\"\n Presentations\n 3. Presentation 9/11 Commemoration - Lake Tahoe Chapter of the Daughters\n     of the American Revolution\n     Action: Received and filed.\n"
+  },
+  {
+   "page_number": 2,
+   "text": "Public Communications\nGeneral public comment was heard from the following people:\n1. Diane Imbach, Daughters of the American Revolution- Constitution Week display in the library,\n   September 11 honor at the American Legion\n2. Melissa Soderton- Wildlife signage, independent scientist review of glyphosate study\n3. Ed Mosur-E-bikes safety concerns in the community\n4. Scott Loberg- Mission of the City Council, The Hangar concerts volume level, City’s plastic use\n   at El Dorado Beach\nCity Commission Reports\nStacey Ballard, Arts, Culture & Tourism Commission, Chair- Provided verbal report.\n\nConsent Agenda\nNote: Mayor Bass recused himself from voting on Item 7 due to business in the industry. This item was\npulled from the Consent Agenda for the vote.\nNote: Councilmember Robbins pulled Item 6 from the Consent Agenda, and requested this Item be\npresented before Item 18.\nAction: Moved/Seconded: Jinkens/Robbins\nYes: Bass, Roberts, Robbins, Jinkens, Horgan\nAction: Passed the Consent Agenda, excluding Items 7 and 18.\n\n4.   City Council Meeting Minutes\n     Action: Passed Motion 2026-118 approving the minutes from the of August 25, 2026, City\n     Council Budget Workshop meeting.\n5.   Adoption of Fiscal Year 2026-2027 Investment Policy and Authority\n     Action: Passed Resolution 2026-075 delegating investment authority to the City Treasurer and\n     adopting the City Investment Policy for the fiscal year from October 1, 2026 to September 30,\n     2027.\n     Public Comment was heard from the following person:\n     1. Melissa Soderston\n6.   Quarterly Housing Update\n     Action: Received and filed.\n     Note: This item was pulled from the Consent Agenda and heard prior to Item 18. No action was\n     taken.\n\n7.   Community Benefit and Enhancement Grant Guidelines and Cannabis Business and\n     Professions Tax (formerly, Cannabis Community Benefit Fee) Revenue Allocation Policy\n     Update\n     Note: Mayor Bass recused himself from voting on this item due to business in the\n     industry\n      Action: Moved/Seconded: Horgan/Jinkens\n      Yes: Roberts, Robbins, Jinkens, Horgan\n     Absent (Recused): Bass\n     Action: 1) Passed Motion 2026-119 adopting the Community Benefit and Enhancement Grant\n     Guidelines and directing staff to deploy the grant program this fall with the intention to bring\n     recommended awards to City Council by early December or before; and 2) Passed Resolution\n     2026-076 approving and adopting the updated and retitled Cannabis Business and Professions\n     Tax Revenue Allocation Policy, as presented, and transferring $28,000 of cannabis revenue to the\n     Arts, Culture, and Tourism Commission's Community Grant Program for Fiscal Year 2026-2027.\n      Public Comment was heard from the following people:\n     1. Melissa Soderston\n     2. John Messina\n     3. Allison Hibbarb, Tahoe Mountain High Recovery\n     4. Scott Loberg\n"
+  },
+  {
+   "page_number": 3,
+   "text": "8.   NorCal Small Business Development Center's Authorization to Apply to NorCal\n     Small Business Development Center's RFP for hosting a Small Business\n     Development Center 'Neighborhood Branch' office at City Facilities\n     Action: Passed Motion 2026-120 authorizing the City Manager to submit a proposal in\n     response to NorCal Small Business Development Center's RFP for hosting a 'Neighborhood\n     Branch' office at City Facilities in an amount up to $35,000 and accepting an in-kind donation for\n     business advisory services valued at up to $35,000.\n     Public Comment was heard from the following person:\n     1. Ed Mosur\n     2. Melissa Soderston\n9.   Parks & Recreation Commission Policy Recommendations for Local Youth Nonprofit\n     Fees & User Prioritization Policy\n     Action: Passed Resolution 2026-077 amending the adopted Schedule of Master Fees to\n     include a 40% discount for local youth serving nonprofits for facility rentals at the\n     Multigenerational Recreation & Aquatics Center.\n     Public Comment was heard from the following people:\n     1. Ed Mosur\n     2. Astrid Mallein\n     3. JJ Mallein\n     Note: Councilmember Robbins requested the Parks and Recreation Department review their\n     User Prioritization Policy before either the Mid-Year Budget or the Master Fee Schedule Update\n     (Horgan seconded).\n10. Sale of Surplus Vehicles, Equipment, and Miscellaneous Small Tools\n    Action: Passed Motion 2026-121 designating 3 vehicles, 3 pieces of equipment, and\n    miscellaneous small tools for surplus and subsequent disposal following the City's policy on\n    disposition of surplus property.\n\n11. Award of Construction Contract for the Upper Truckee River Bridge Scour Protection\n    Contract for $522,980.00 to Meyers Earthwork, Inc. and Approve Amendment No.1 to\n    Eastern Sierra Engineering PSA (C-221-2025) for $23,500 and Authorize Total Funding\n    Transfer of $373,730.69 from Various Accounts to Upper Truckee River Bridge Scour\n    Protection Account 301-60088-48030\n    Action: 1) Passed Resolution 2026-078 authorizing and directing the Director of Finance to\n    transfer $373,730.69 from various accounts to the Upper Truckee River Bridge Account, and 2)\n    Passed Motion 2026-122 finding the Upper Truckee River Bridge Scour Protection Project to\n    be exempt from the California Environmental Quality Act pursuant to CEQA Guidelines section\n    15301, and authorizing and directing the Mayor to execute an Agreement with Meyers\n    Earthwork, Inc. (C-236-2026) for the Upper Truckee River Scour Protection Project for a not to\n    exceed amount of $522,980.00, and authorizing Director of Public Works to use contingency up\n    to a cumulative amount of $106,520. 3) Passed Motion 2026-123 authorizing and directing the\n    Mayor to execute Amendment No. 1 to Professional Services Agreement (C-238-2026) with\n    Eastern Sierra Engineering (C-221-2025) for $23,500.\n\n12. Acceptance of FAA Grant and Caltrans AIP Grants in the amount not to exceed\n    $561,749.00.00 for Airport Runway 18/36 Pavement Maintenance and Award of Contract\n    for Airport Pavement Maintenance to American Road Maintenance, Inc. in Amount of\n    $433,140.00\n    Action: 1) Pass a Resolution 2026-079 authorizing the Airport Manager to Accept FY 2026\n    Federal Aviation Administration Airport Improvement Program (AIP) Grant (3-06-0249-053-2026)\n    (C-243-2026) in the amount of $535,000, upon award accept FY 2026 Caltrans AIP Matching\n    Grant for Lake Tahoe Airport in the amount of $26,749, and to authorize the Finance Director to\n    appropriate additional project funding for the Runway 18/36 Pavement Preservation Project; and\n    2) Passed Motion 2026-124 authorizing and directing the Mayor to execute an agreement with\n    American Road Maintenance, Inc. (C-237-2026) for Airport Pavement Rehab for a total not to\n"
+  },
+  {
+   "page_number": 4,
+   "text": "    exceed amount of $433,140.00.\n\n\n13. Waive Second Reading and Adopt Ordinance Approving Award of Franchise\n    Agreement to Lukins Brothers Water Company, Waive Second Reading and Adopt\n    Ordinance Approving Award of Franchise Agreement to Tahoe Water Company\n    Action: Waived Second Reading and Passed Ordinance 2026-1207 to award a Franchise\n    Agreement (C-40-2026) to Lukins Brothers Water Company and Passed Ordinance 2026-1208 to\n    award a Franchise Agreement (C-241-2026) to Tahoe Keys Water Company.\nPublic Hearing\n14. Special Event and Vacation Home Rental Inspection Fee Update\n    Action: Moved/Seconded: Robbins/Horgan\n    Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n    Action: Passed Resolution 2026-080 amending the City Master Fee Schedule for Vacation Home\n    Rental Inspection, as indicated, and setting the Minor Special Event Permit to $250.\n    Public Comment was heard from the following person:\n    1. Scott Loberg\n\n15. Mid-Town Area/Specific Plan and Initial Study/Negative Declaration\n    Note: Mayor bass recused himself on this item due to real property interest and left the\n    meeting.\n    Action: Moved/Seconded: Horgan/Robbins\n    Yes: Roberts, Robbins, Horgan\n    No: Jinkens\n    Absent (Recused): Bass\n    Action: 1) Passed Resolution 2026-081 adopting the Mid-Town Area/Specific Plan Initial\n    Study/Negative Declaration; and, 2) Passed Resolution 2026-083 adopting the Mid-Town\n    Area/Specific Plan.\n    Public Comment was heard from the following people:\n    1. Scott Loberg\n    2. Ed Mosur\n    3. Katherine Burges *provided written comment\n    4. Melissa Soderston\n    5. Kim DeYoung\n    6. Steve Teshara\nRegular-Unfinished Business\n16. Approval of Resolution Authorizing Exchange and Bargain Sale Agreement and Joint\n    Escrow Instructions with the California Tahoe Conservancy, to exchange 180.5 acres\n    of City-owned property adjacent to Trout Creek and Cold Creek and on Link Road\n    (APNs 025-061-037, 025-081-013, 025-091-012, 080-010-013, 080020-008, 031-030-020,\n    and 031-030-039) for 7.1 acres of Conservancy-owned property near El Dorado Beach,\n    various City water quality projects, Al Tahoe Pioneer Cemetery, Lake Tahoe Airport,\n    and Tahoe Island Drive (APNs 027-010-016, -024, and - 029, 027-073-005, 027-074-006,\n    027-112013, -014, -015, -016, -017, and -024, 027-134-022, 027-053-014, 031-173-002, and -\n    004, 026-065016, 032-090-013, and 023-686-016).\n    Action: Moved/Seconded: Robbins/Horgan\n    Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n    Action: Passed Resolution 2026-082 authorizing exchange and bargain sale agreement and\n    joint escrow instructions (C-242-2026) with the California Tahoe Conservancy, to exchange\n    180.5 acres of City-owned property adjacent to Trout Creek and Cold Creek and on Link Road\n    (APNs 025-061-037, 025-081-013, 025-091-012, 080-010-013, 080020-008, 031-030-020, and\n    031-030-039) for 7.1 acres of Conservancy-owned property near El Dorado Beach, various City\n    water quality projects, Al Tahoe Pioneer Cemetery, Lake Tahoe Airport, and Tahoe Island Drive\n    (APNs 027-010-016, -024, and -029, 027-073-005, 027-074-006, 027-112013, -014, -015, -016,\n    -017, and -024, 027-134-022, 027-053-014, 031-173-002, and -004, 026-065016, 032-090-013,\n"
+  },
+  {
+   "page_number": 5,
+   "text": "     and 023-686-016), and including direction to staff to investigate adding the carwash connector\n     bike trail spur and the chimney parcel beach access trail to the City’s CIP list.\n     Public Comment was heard from the following people:\n     1. Scott Loberg\n     2. Melissa Soderston\n     Written public comment was received from the following people:\n     1. Petra Kelley\n     2. Kim & Adam DeYoung and Gary Elrod\n\n\nRegular-New Business\n17. Request for Interest - Re-Use of Former Recreation and Swim Complex\n    Action: Moved/Seconded: Robbins/Horgan\n    Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n    Action: Passed Motion 2026-125 directing staff to 1. Add the demolition of the former\n    Recreation and Swim Complex to the Capital Improvement Program project list for FY2026-27\n    at an estimated cost of $2.1 million; and 2. Enter into discussions with El Dorado County,\n    TRPA and the South Lake Tahoe Boys and Girls Club about possible new construction of an\n    indoor athletic complex on the 56-acre parcel site; and direction to staff to undertake with all\n    due expediency shoring up the site against break-ins and unlawful habitation.\n    The following person addressed the Council:\n    Jude Wood, CEO, Boys & Girls Club\n    Public Comment was heard from the following people:\n    1. Ed Mosur\n    2. Melissa Soderston\n    3. Al Martinez\n    4. Astrid Mallein\n    5. JJ Mallein\n\n\n18. Discussion and Direction on General Plan 2027 - 2035 Housing Element Update\n    Action: Moved/Seconded: Robbins/Horgan\n    Yes: Bass, Roberts, Robbins, Jinkens, Horgan\n    Action: Passed Motion 2026-126 directing staff to submit the draft 2027-2035 Housing Element\n    to the California Department of Housing and Community Development for review.\n    The following person addressed the Council:\n    1. Cynthia Walsh, Placeworks\n\nAgenda Planning Calendar\n19. Agenda Planning Calendar\n    Action: Received and filed.\n    City Manager Roverud noted that a potential special meeting may be scheduled mid-October for\n    the glyphosate item. The Ice Arena item will be moved to November 3, and the Inclusionary\n    Housing Ordinance has been moved to pending.\nUpdates and Announcements (City Attorney, City Clerk, City Manager)\nCity Clerk Blankenship\n1. Soliciting applications to fill a vacancy on the Parks and Recreation Commission\n\nCity Manager Roverud\n1. Upcoming Multicultural Celebration Event\n\nCouncilmember Reports and Comments - Assignments to Boards, Committees,\nand Commissions\nCouncilmember Jinkens\n"
+  },
+  {
+   "page_number": 6,
+   "text": "1. Attended Park Avenue Development Project Plaza Maintenance Association Meeting\n2. Attended 1-year celebration for Cascade Kitchens\n\nCouncilmember Robbins\n1. Attended Tahoe Regional Planning Agency meeting on glyphosate, as a member of\n   the public\n\nMayor Pro Tem Roberts\n1. Requested an item banning ebike use once repairs are made to existing bike paths\n   for safety and City liability (Jinkens seconded)\n2. Request for decibel sound level review for special event permits (Horgan seconded).\n\nClosed Session\n20. Conference with Legal Counsel – Anticipated Litigation, Initiation of Litigation\n    under Gov. Code section 54956.9(d)(4) (one case).\nClosed Session Report\nYes: Bass, Roberts, Robbins, Horgan\nAbsent: Jinkens\nAction: The City Council authorized the initiation of litigation against Pierce Manufacturing Inc, Boise\nMobile Equipment Inc, and Rev Group and related corporate parties arising out of the City’s purchase\nof a fire apparatus and related equipment. The City will be represented by Renne Public Law Group,\nBaron Bud, and Simon Sussman.\nAdjournment\nMayor Pro Tem Roberts adjourned the meeting at 5:23 p.m.\n\n\nApproved by:\n\n                                                                           Sep 25, 2026\n_____________________\nKeith j roberts (Sep 25, 2026 15:32:59 MDT)                          Date:______________\nKeith Roberts, Mayor Pro Tem\n\n\n\nAttest:__________________\n       Susan Blankenship (Sep 25, 2026 09:06:58 PDT)                       Sep 25, 2026\n                                                                     Date:____________________\nSusan Carpenter, City Clerk\n"
+  },
+  {
+   "page_number": 7,
+   "text": ""
+  }
+ ]
+}

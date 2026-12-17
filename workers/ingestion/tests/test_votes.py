@@ -9,7 +9,7 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from tahoe_ingest import catalog, cli, scheduled, vote_check, votes
+from tahoe_ingest import catalog, cli, scheduled, vote_check, vote_formats, votes
 from tahoe_ingest.evaluate_topics import ModelReply
 from tahoe_ingest.vote_formats import REGISTRY, BoundFormat, agency_formats, check_config, member_key, slt_action
 
@@ -21,6 +21,7 @@ NOV17, NOV3, OCT13, OCT6, SEP22, PC_SEP17 = ("slt-council-2026-11-17", "slt-coun
                                               "slt-council-special-2026-10-13", "slt-council-2026-10-06",
                                               "slt-council-2026-09-22", "slt-planning-2026-09-17")
 SAMPLES = (NOV17, NOV3, OCT13, OCT6, SEP22, PC_SEP17)
+SEP8 = "slt-council-2026-09-08"  # read in production on 2026-12-16; deviations from the samples' layout
 # Per sample: attendance rows, motions, votes, item actions; no exceptions.
 EXPECTED = {NOV17: (5, 4, 22, 20), NOV3: (5, 7, 35, 18), OCT13: (5, 2, 10, 4), OCT6: (5, 5, 25, 14),
             SEP22: (5, 5, 25, 12), PC_SEP17: (5, 3, 15, 3)}
@@ -211,6 +212,32 @@ def test_remote_member_and_planning_commission_roll_call():
     result = vote_check.check(slt_action.parse(data["pages"], agenda=data["agenda_items"]), data["agenda_items"])
     assert sorted(a["present"] for a in result["attendance"]) == [False, True, True, True, True]
     assert next(a for a in result["attendance"] if not a["present"])["title"] == "Chair"
+
+
+def test_a_roll_call_missing_a_period_and_absent_recused_votes():
+    """The September 8, 2026 minutes, as published: "… Jinkens, and Horgan Mayor Bass was present over Zoom …" with no
+    period, and recusals printed as "Absent (Recused): Bass"."""
+    data = load(SEP8)
+    result = vote_check.check(slt_action.parse(data["pages"], agenda=data["agenda_items"]), data["agenda_items"])
+    assert {a["key"]: (a["present"], a["remote"]) for a in result["attendance"]} == {
+        "roberts": (True, False), "robbins": (True, False), "jinkens": (True, False), "horgan": (True, False),
+        "bass": (True, True)}
+    by_item = {m["itemNumber"]: {v["name"]: v["vote"] for v in m["votes"]} for m in result["motions"]}
+    assert by_item["7"] == {"Roberts": "yes", "Robbins": "yes", "Jinkens": "yes", "Horgan": "yes", "Bass": "recused"}
+    assert by_item["15"] == {"Roberts": "yes", "Robbins": "yes", "Horgan": "yes", "Jinkens": "no", "Bass": "recused"}
+    assert sorted(by_item, key=int) == ["7", "14", "15", "16", "17", "18"]
+    # Left as exceptions, not guessed: the consent result excludes item 18, which is not a consent item (the minutes
+    # mean item 6), and the closed session report lists Jinkens absent with no departure noted, outside a numbered item.
+    assert sorted(e["reason"] for e in result["exceptions"]) == [
+        "pulled item 18 is not a consent item",
+        "vote text outside a numbered agenda item: 'Yes: Bass, Roberts, Robbins, Horgan'"]
+
+
+def test_a_missing_period_before_a_titled_absence_sentence():
+    members, error = vote_formats.parse_roll_call(
+        "Present were Mayor Pro Tem Roberts, and Councilmembers Robbins and Horgan Mayor Bass was absent.")
+    assert error is None and [(m["name"], m["present"]) for m in members] == [
+        ("Roberts", True), ("Robbins", True), ("Horgan", True), ("Bass", False)]
 
 
 def check_variant(name, old, new):
@@ -546,7 +573,7 @@ def test_a_parser_version_bump_rereads_exceptions_from_stored_text(db, monkeypat
     def fixed(pages, *, agenda):  # a later parser version that reads "Yes -"
         pages = [{**p, "text": p["text"].replace("Yes -", "Yes:")} for p in pages]
         return slt_action.parse(pages, agenda=agenda)
-    bumped = {aid: BoundFormat(f.agency_id, f.format, "slt-action-minutes-2", f.config, fixed)
+    bumped = {aid: BoundFormat(f.agency_id, f.format, f"{f.version}-next", f.config, fixed)
               for aid, f in agency_formats().items()}
     monkeypatch.setattr(votes, "agency_formats", lambda: bumped)
     report = run(db, reader)
@@ -592,6 +619,26 @@ def test_claude_reads_a_block_the_parser_cannot_and_its_answer_is_validated(db):
     again = run(db, Reader([data]), clients={"claude-haiku-5-5": model})
     assert model.calls == 1 and again["unchanged"] == 1
     assert votes.read_votes(db, reader=Reader([data]), today=TODAY)["totals"]["motionsByMethod"] == {"parser": 6, "ai": 1}
+
+
+def test_a_consent_answer_cannot_cover_an_item_the_minutes_misnumber(db):
+    """September 8: the consent result excludes "Items 7 and 18" where item 6 was the one pulled (no action taken). Even
+    a well-quoted answer from Claude is rejected, so item 6 never gets the consent votes."""
+    data = load(SEP8)
+    store(db, data)
+    model = Model({"attendance": [], "motions": [{
+        "mover": "Jinkens", "seconder": "Robbins", "unanimous": False, "quote": "Moved/Seconded: Jinkens/Robbins",
+        "result": "Passed the Consent Agenda, excluding Items 7 and 18.",
+        "votes": [{"name": n, "vote": "yes", "itemNumber": None, "quote": "Yes: Bass, Roberts, Robbins, Jinkens, Horgan"}
+                  for n in ("Bass", "Roberts", "Robbins", "Jinkens", "Horgan")]}]})
+    report = run(db, Reader([data]), clients={"claude-haiku-5-5": model})
+    mid = data["meeting"]["id"]
+    assert model.calls == 1 and report["motionsStored"] == {"parser": 6, "ai": 0}
+    assert counts(db, mid) == {"attendance": 5, "motions": 6, "votes": 30, "actions": 19, "exceptions": 2}
+    covered = db.execute("""SELECT a.item_number FROM minutes_item_actions a WHERE a.meeting_id=%s
+        AND a.motion_id IS NOT NULL ORDER BY a.ordinal""", (mid,)).fetchall()
+    assert [r["item_number"] for r in covered] == ["7", "14", "15", "16", "17", "18"]
+    assert any("consent agenda" in n for n in notes(db, mid))
 
 
 @pytest.mark.parametrize("answer, reason", [

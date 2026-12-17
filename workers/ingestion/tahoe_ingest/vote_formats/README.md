@@ -9,7 +9,7 @@ a format by name in its registry entry, never the other way around:
 
 | Format | Module | Used by | Reads |
 | --- | --- | --- | --- |
-| `slt-action-minutes` | `slt_action.py` | `slt`, `slt-planning` | "Roll Call" sentences, `Moved/Seconded:` and `Yes:`/`No:`/`Abstain:`/`Recused:`/`Absent:` lines, consent exceptions such as `No: Robbins (item 6)`, `Action:` results |
+| `slt-action-minutes` | `slt_action.py` | `slt`, `slt-planning` | "Roll Call" sentences (also one whose period was left off before "Mayor Bass was present …"), `Moved/Seconded:` and `Yes:`/`No:`/`Abstain:`/`Recused:`/`Absent (Recused):`/`Absent:` lines, consent exceptions such as `No: Robbins (item 6)`, `Action:` results |
 
 ## How a format works
 

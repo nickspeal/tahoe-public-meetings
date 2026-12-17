@@ -34,7 +34,7 @@ from ..participation import loose
 from ..staff_reports import norm_number, title_overlap
 from . import VOTE_LINE, VoteFormat, collapse, parse_roll_call, presence_notes, records, vote_names
 
-VERSION = "slt-action-minutes-1"
+VERSION = "slt-action-minutes-2"
 TITLE_AGREEMENT = 0.6  # share of distinctive title words one title must find in the other
 MAX_TITLE_LINES = 4
 

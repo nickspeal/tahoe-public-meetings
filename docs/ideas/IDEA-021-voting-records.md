@@ -1,6 +1,6 @@
 # IDEA-021: Voting records from minutes
 
-Status: building; phases 1 and 2 implemented locally 2026-12-16 (collection, and display under past items); not deployed
+Status: building; phases 1 and 2 deployed 2026-12-16 and backfilled in production (South Lake Tahoe City Council and Planning Commission)
 Stage: Retention
 
 ## Problem and audience
@@ -85,4 +85,9 @@ None open. Phase 3's survey may raise new ones per agency.
   - Votes derived from "carried unanimously" or a count say "Passed unanimously (5–0)" or note "The minutes record this vote as 5–0 without naming each member; the names below come from the roll call." A count that could not be assigned to members shows the count and says the minutes do not name how each member voted.
   - Motions read with Claude's help look the same as parser motions: both passed the same validation.
   - Failed motions use the same blue as passed ones; red stays reserved for cancellations (decision 0031).
-
+- 2026-12-16: deployed (image `afbba7ac8b92` on both jobs) and backfilled in production with `read-votes --since 2026-01-01 --max-documents 12` on the `tahoe-backfill` job, before the votes step had run on a schedule. Production holds South Lake Tahoe minutes links from August 11 onward only, so the backlog was small:
+  - 12 minutes documents found: 10 downloaded and read, 2 not read because their draft minutes are linked to an item on a later agenda page rather than a packet (City Council December 1 and Planning Commission October 15; read once the approved minutes reach the listing). None waited for an agenda; none failed to download.
+  - 39 motions stored, all by the parser, with 197 votes; no "unanimous" or count-only votes and no motion read by Claude. Roster: 5 City Council and 5 Planning Commission members, each once, no near-duplicates. One Claude call ($0.0006); database statements as designed (the step writes in one bulk batch per run).
+  - One exception: the September 8 City Council minutes print the roll call without a period ("… and Horgan Mayor Bass was present over Zoom …"), so the roll call failed and nothing from that meeting was stored. Claude's answer was rejected too (it gave the singular title "Councilmember" where the minutes print "Councilmembers").
+  - Hand check against the PDFs of the August 11, August 20 (Planning Commission), August 25, October 6, and November 17 minutes, including every split vote, recusal, and consent exception in them: every stored vote matched. No wrong vote was found.
+  - Format `slt-action-minutes-2`: a roll-call sentence whose period was left off before "<Title> <Name> was present|absent" is split there, and `Absent (Recused): Bass` is read as a recusal. The September 8 minutes are a fixture (`slt-council-2026-09-08.json`). Read again from stored text, they give 6 motions and 30 votes (items 7 and 15 with the mayor recused; item 15 split 3–1) and leave two exceptions open on purpose: the consent result excludes "Items 7 and 18" where item 6 was the one pulled (18 is not a consent item), and a closed session vote lists a member absent with no departure noted, outside any numbered item. Neither is guessed, and a test checks that Claude's answer for that consent block is rejected so item 6 never gets the consent votes.

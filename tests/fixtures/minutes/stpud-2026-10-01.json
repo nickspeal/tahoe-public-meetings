@@ -1,0 +1,224 @@
+{
+ "description": "South Tahoe Public Utility District Board minutes, 2026-10-01: the draft in the October 15, 2026 agenda packet, pages 35-37 (first minutes page through the page with the adjournment). Production links the approved copy (https://www.stpud.us/files/f5c014962/10-01-2026+Minutes.pdf), a copier scan with no text layer, so this draft is the only readable text. Covers an Absent: line under the roll call and the absent member in every vote chain (Haven Absent). Page text from pdftotext -layout as staff_reports.read_pdf(url, columns=False) extracts it (public agency document, for tests).",
+ "text_scope": "Packet pages 35-37, from the first minutes page through the adjournment.",
+ "meeting": {
+  "id": "stpud:2026-10-01",
+  "agency_id": "stpud",
+  "source_id": "2026-10-01",
+  "title": "South Tahoe Public Utility District Board Meeting",
+  "local_date": "2026-10-01",
+  "official_url": "https://www.stpud.us/files/f1f1ffdda/2026.10.01+District+Board+Agenda+Packet.pdf",
+  "minutes_url": "https://www.stpud.us/files/11d99329b/2026.10.15+District+Board+Agenda+Packet.pdf#page=35",
+  "minutes_status": "draft",
+  "minutes_note": "In the October 15, 2026 agenda packet, page 35"
+ },
+ "url": "https://www.stpud.us/files/11d99329b/2026.10.15+District+Board+Agenda+Packet.pdf#page=35",
+ "sha256": "f42d09a4c263f04f73245bda08fa50cbb4ed265b698941408a69a817e6661f19",
+ "page_count": 60,
+ "agenda_items": [
+  {
+   "id": "stpud:2026-10-01:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER REGULAR MEETING – PLEDGE OF ALLEGIANCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "stpud:2026-10-01:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "COMMENTS FROM THE PUBLIC",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "stpud:2026-10-01:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "stpud:2026-10-01:4.a",
+   "source_key": "4.a",
+   "number": "4.a",
+   "title": "RECEIVE AND FILE PAYMENT OF CLAIMS",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "stpud:2026-10-01:4.b",
+   "source_key": "4.b",
+   "number": "4.b",
+   "title": "REGULAR BOARD MEETING MINUTES: September 3, 2026",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "stpud:2026-10-01:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION",
+   "full_title": null,
+   "section": null,
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "stpud:2026-10-01:6.a",
+   "source_key": "6.a",
+   "number": "6.a",
+   "title": "2027 Wastewater Treatment Plant Ballast Ponds 1 & 2 Interim Containment Design",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "stpud:2026-10-01:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "stpud:2026-10-01:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "BOARD MEMBER REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "stpud:2026-10-01:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "STAFF/ATTORNEY REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "stpud:2026-10-01:10.a",
+   "source_key": "10.a",
+   "number": "10.a",
+   "title": "Audit Update",
+   "full_title": null,
+   "section": "General Manager Report",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "stpud:2026-10-01:10.b",
+   "source_key": "10.b",
+   "number": "10.b",
+   "title": "Board Candidate Forum",
+   "full_title": null,
+   "section": "General Manager Report",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "stpud:2026-10-01:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "NOTICE OF PAST AND FUTURE MEETINGS/EVENTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "stpud:2026-10-01:12.a",
+   "source_key": "12.a",
+   "number": "12.a",
+   "title": "Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be held for conference with legal counsel regarding existing litigation: Yolo County Superior Court Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "stpud:2026-10-01:12.b",
+   "source_key": "12.b",
+   "number": "12.b",
+   "title": "Pursuant to Section 54956.9(d)(2) of the California Government code, Closed Session may be held for conference with legal counsel regarding anticipated litigation.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "stpud:2026-10-01:12.c",
+   "source_key": "12.c",
+   "number": "12.c",
+   "title": "Pursuant to Government Code Section 54957(b)(1) consider the appointment of public employee (Interim General Manager). Provide staff with recruitment direction.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "stpud:2026-10-01:12.d",
+   "source_key": "12.d",
+   "number": "12.d",
+   "title": "Pursuant to Government Code Section 54957(b)(1) consider the appointment of public employee (General Manager). Provide staff with recruitment direction.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "stpud:2026-10-01:13.a",
+   "source_key": "13.a",
+   "number": "13.a",
+   "title": "Interim General Manager Appointment",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "stpud:2026-10-01:unnumbered-19",
+   "source_key": "unnumbered-19",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 19,
+   "order": 19
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 35,
+   "text": "              SOUTH TAHOE PUBLIC UTILITY DISTRICT\n  Joel Henderson, Director                         BOARD MEMBERS                        Kelly Sheehan, Director\n  Nick Haven, Vice President                    Shane Romsos, President                    Nick Exline, Director\n\n  Ryan Lee, Acting General Manager                                       Andrea Salazar, Chief Financial Officer\n\n\n                               REGULAR MEETING OF THE BOARD OF DIRECTORS\n                                   SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                             October 1, 2026\n                                                MINUTES\n\nThe South Tahoe Public Utility District Board of Directors met in a regular session, 2:00 p.m., at the\nDistrict Office, located at 1275 Meadow Crest Drive, South Lake Tahoe, California.\n\nROLL CALL: Board of Directors: President Romsos, Directors Sheehan, Henderson and Exline\nAbsent: Director Haven\nStaff: Ryan Lee, Andrea Salazar, Robert Wakefield, Melonie Guttry, Shannon Chandler, Megan\nColvey, Brent Goligoski, Adrian Combes, Liz Kauffman, Vincent Stagnaro, Aaron Buckman, Chris\nSkelly, Anthony Gregorich, Greg Dupree, Donielle Morse, Ross Cole\n\n1. PLEDGE OF ALLEGIANCE:\n\n2. COMMENTS FROM THE PUBLIC: None\n\n3. CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR: None\n\n4. ADOPTION OF CONSENT CALENDAR:\n\n   Moved Exline/Second Sheehan/Haven Absent/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n   Yes to approve the Consent Calendar as presented.\n\n   a. RECEIVE AND FILE PAYMENT OF CLAIMS (Greg Dupree, Accounting Manager)\n      Received and filed Payment of Claims in the amount of $2,061,785.13.\n\n   b. REGULAR BOARD MEETING MINUTES: September 3, 2026\n       (Melonie Guttry, Executive Services Manager/Clerk of the Board)\n       Approved September 3, 2026, Minutes.\n\n5. CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION: None\n"
+  },
+  {
+   "page_number": 36,
+   "text": "REGULAR BOARD MEETING MINUTES: October 1, 2026                                           PAGE – 2\n\n\n6. ITEMS FOR BOARD ACTION:\n\n   a. 2027 Wastewater Treatment Plant Ballast Ponds 1 & 2 Interim Containment Design (Taylor Jaime,\n      Staff Engineer II and Brent Goligoski, Senior Engineer) – Brent Goligoski provided details regarding the\n      2027 Wastewater Treatment Plant Ballast Ponds 1 & 2 and addressed questions from the Board.\n      He further provided a PowerPoint Presentation outlining the planning history and escalating\n      urgency of this project. Aaron Buckman added that both ponds are required to accomplish\n      the Return Activated Sludge Project as well as during emergency situations. He further stated\n      that approximately 70% of wastewater treatment plants use ballast ponds.\n\n       Moved Sheehan/Second Romsos/Haven Absent/Romsos Yes/Henderson Yes/Sheehan\n       Yes/Exline Yes to 1) Approve the proposed Scope of Work by Water Systems Consulting, Inc.\n       for Engineering Services for the Wastewater Treatment Plant Ballast Ponds 1 and 2 Interim\n       Containment Design; and 2) Authorize the Acting General Manager to execute Task Order No.\n       14 with Water Systems Consulting, Inc. in an amount not to exceed $152,978.\n\n7. STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS:\n   Director Exline provided details regarding the Finance Committee meeting held on September\n   24, 2026. The Committee requested a stronger finance element associated with all Board\n   committees. President Romsos thanked Andrea Salazar, Greg Dupree and Chelsea Block for\n   accommodating the Finance Committee meeting. Overtime compensation details were\n   requested as this topic was discussed at the Employee Communications Committee meeting on\n   September 16, 2026, and the Finance Committee would like more departmental transparency\n   regarding overtime. Also the committee is asking for details on what, if any savings, the District is\n   realizing from the Solar Project. The Finance Committee will be looking toward a quarterly\n   meeting schedule going forward.\n\n8. BOARD MEMBER REPORTS:\n   Director Exline reported that he attended the Chamber Candidate Forum on September 30,\n   2026, and community members had questions regarding energy and the District changing its\n   name. Director Henderson participated in the District’s homecoming float which was well\n   received. President Romsos shared comments that there is a lot of appreciation in the community\n   for the District. He further reminded everyone that El Nino is anticipated for this winter, and the\n   District needs to prepare however possible. He provided kudos to Derek Kuusalu in Heavy\n   Maintenance for the painting he has been doing at the front of the Administration building.\n\n9. STAFF/ATTORNEY REPORTS: None\n\n10. ACTING GENERAL MANAGER REPORT:\n    Ryan Lee reported on several items:\n    • The Audit has been taking place over the last couple of months, and the auditors were on site\n       last week. Andrea Salazar added that as of now there are no material weaknesses or findings\n       and the auditors did meet with President Romsos and Director Exline. Previously the auditors\n       were Mann, Urrutia, Nelson CPA’s & Associates and have been acquired by Eide Bailly. She\n       provided kudos to Finance, Accounting, Grants and Customer Service Departments for their\n       work on the audit. She is hoping to have the Board accept the audit at the December 5th\n       Board meeting.\n    • The Board Candidate Forum will be held Tuesday, October 6 at 6:00 p.m. The Forum is open to\n       the public and there will be an opportunity to ask questions of the Candidates.\n"
+  },
+  {
+   "page_number": 37,
+   "text": "REGULAR BOARD MEETING MINUTES: October 1, 2026                                      PAGE – 3\n\n\n11. NOTICE OF PAST AND FUTURE MEETINGS/EVENTS\n\n12. BREAK AND ADJOURN TO CLOSED SESSION: 2:38 p.m.\n\nRECONVENE TO OPEN SESSION: 4:50 p.m.\n\n    a. Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be\n       held for conference with legal counsel regarding existing litigation: Yolo County Superior Court\n       Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.\n\nNo reportable Board Action\n\n    b. Pursuant to Section 54956.9(d)(2) of the California Government code, Closed Session may be\n       held for conference with legal counsel regarding anticipated litigation.\n\nNo reportable Board Action\n\n    c. Pursuant to Government Code Section 54957(b)(1) consider the appointment of public\n       employee (Interim General Manager). Provide staff with recruitment direction.\n\nNo reportable Board Action\n\n    d. Pursuant to Government Code Section 54957(b)(1) consider the appointment of public\n       employee (General Manager). Provide staff with recruitment direction.\n\nPresident Romsos reported that the Board provided direction to the Ad-Hoc General Manager\nRecruitment Committee and the Human Resources Director regarding the Interim General Manager\nposition and negotiating with the successful candidate.\n\n13. Interim General Manager Appointment (Liz Kauffman, Human Resources Director) – This Item was\n    pulled from the Agenda as no action was needed at this time.\n\nADJOURNMENT: 4:51 p.m.\n\n                                                       _______________________________________\n                                                       Shane Romsos, Board President\n                                                       South Tahoe Public Utility District\n\n___________________________________________\nMelonie Guttry, Executive Services Manager/\nBoard Clerk\nSouth Tahoe Public Utility District\n"
+  }
+ ]
+}

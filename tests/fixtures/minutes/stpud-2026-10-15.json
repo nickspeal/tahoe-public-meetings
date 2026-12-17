@@ -1,0 +1,278 @@
+{
+ "description": "South Tahoe Public Utility District Board minutes, 2026-10-15: the draft in the November 5, 2026 agenda packet, pages 65-68 (first minutes page through the page with the adjournment). Production links the approved copy (https://www.stpud.us/files/0ab70bf17/10-15-2026+Minutes.pdf), a copier scan with no text layer, so this draft is the only readable text. Covers five motions and a member leaving during closed session, after every vote. Page text from pdftotext -layout as staff_reports.read_pdf(url, columns=False) extracts it (public agency document, for tests).",
+ "text_scope": "Packet pages 65-68, from the first minutes page through the adjournment.",
+ "meeting": {
+  "id": "stpud:2026-10-15",
+  "agency_id": "stpud",
+  "source_id": "2026-10-15",
+  "title": "South Tahoe Public Utility District Board Meeting",
+  "local_date": "2026-10-15",
+  "official_url": "https://www.stpud.us/files/11d99329b/2026.10.15+District+Board+Agenda+Packet.pdf",
+  "minutes_url": "https://www.stpud.us/files/a527f82da/2026.11.05+District+Board+Agenda+Packet.pdf#page=65",
+  "minutes_status": "draft",
+  "minutes_note": "In the November 5, 2026 agenda packet, page 65"
+ },
+ "url": "https://www.stpud.us/files/a527f82da/2026.11.05+District+Board+Agenda+Packet.pdf#page=65",
+ "sha256": "236e1fb010a3e5f69941af01cc7799aac3a1a8358b8e7d1a58b96c1d00bd7a42",
+ "page_count": 92,
+ "agenda_items": [
+  {
+   "id": "stpud:2026-10-15:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER REGULAR MEETING – PLEDGE OF ALLEGIANCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "stpud:2026-10-15:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "COMMENTS FROM THE PUBLIC",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "stpud:2026-10-15:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "stpud:2026-10-15:4.a",
+   "source_key": "4.a",
+   "number": "4.a",
+   "title": "ENVIRONMENTAL SCIENCE RESEARCH INSTITUTE GEOGRAHIC INFORMATION SYSTEM SMALL UTILITY ENTERPRISE LICENSE AGREEMENT RENEWAL",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "stpud:2026-10-15:4.b",
+   "source_key": "4.b",
+   "number": "4.b",
+   "title": "ESTABLISH DISTRICT SOFTWARE SUBSCRIPTION-BASED INFORMATION TECHNOLOGY ARRANGEMENT CAPITLIZATION POLICY",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "stpud:2026-10-15:4.c",
+   "source_key": "4.c",
+   "number": "4.c",
+   "title": "CALPERS REQUIRED PAY LISTING BY POSITION",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "stpud:2026-10-15:4.d",
+   "source_key": "4.d",
+   "number": "4.d",
+   "title": "RECEIVE AND FILE PAYMENT OF CLAIMS",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "stpud:2026-10-15:4.e",
+   "source_key": "4.e",
+   "number": "4.e",
+   "title": "REGULAR BOARD MEETING MINUTES: September 17, September 23, and October 1, 2026",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "stpud:2026-10-15:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "stpud:2026-10-15:6.a",
+   "source_key": "6.a",
+   "number": "6.a",
+   "title": "Capital Outlay Rollover Accounts",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "stpud:2026-10-15:6.b",
+   "source_key": "6.b",
+   "number": "6.b",
+   "title": "Cash Rounding Authorization",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "stpud:2026-10-15:6.c",
+   "source_key": "6.c",
+   "number": "6.c",
+   "title": "2026 Water Meter Installation Project",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "stpud:2026-10-15:6.d",
+   "source_key": "6.d",
+   "number": "6.d",
+   "title": "Asphalt Patching and Trench Paving Services",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "stpud:2026-10-15:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "stpud:2026-10-15:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "BOARD MEMBER REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "stpud:2026-10-15:9.a",
+   "source_key": "9.a",
+   "number": "9.a",
+   "title": "CAPIO Star Award (Lauren Benefield, Water Conservation Specialist)",
+   "full_title": null,
+   "section": "Staff/attorney Reports",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "stpud:2026-10-15:10.a",
+   "source_key": "10.a",
+   "number": "10.a",
+   "title": "Candidate Forum Update",
+   "full_title": null,
+   "section": "General Manager Report",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "stpud:2026-10-15:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "NOTICE OF PAST AND FUTURE MEETINGS/EVENTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "stpud:2026-10-15:12.a",
+   "source_key": "12.a",
+   "number": "12.a",
+   "title": "Pursuant to Section 54956.9(d)(2) of the California Government Code, Closed Session may be held for conference with legal counsel regarding potential litigation.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "stpud:2026-10-15:12.b",
+   "source_key": "12.b",
+   "number": "12.b",
+   "title": "Pursuant to Section 54956.9(d)(2) of the California Government Code, Closed Session may be held for conference with legal counsel regarding potential litigation.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "stpud:2026-10-15:12.c",
+   "source_key": "12.c",
+   "number": "12.c",
+   "title": "Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be held for conference with legal counsel regarding existing litigation: Yolo County Superior Court Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "stpud:2026-10-15:12.d",
+   "source_key": "12.d",
+   "number": "12.d",
+   "title": "Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public employee (Interim General Manager). Provide staff with recruitment direction.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "stpud:2026-10-15:12.e",
+   "source_key": "12.e",
+   "number": "12.e",
+   "title": "Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public employee (General Manager). Provide staff with recruitment direction.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "stpud:2026-10-15:unnumbered-24",
+   "source_key": "unnumbered-24",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 24,
+   "order": 24
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 65,
+   "text": "               SOUTH TAHOE PUBLIC UTILITY DISTRICT\n  Joel Henderson, Director                         BOARD MEMBERS                    Kelly Sheehan, Director\n  Nick Haven, Vice President                    Shane Romsos, President                Nick Exline, Director\n\n  Ryan Lee, Acting General Manager                                   Andrea Salazar, Chief Financial Officer\n\n\n                               REGULAR MEETING OF THE BOARD OF DIRECTORS\n                                   SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                            October 15, 2026\n                                                MINUTES\n\nThe South Tahoe Public Utility District Board of Directors met in a regular session, 2:00 p.m., at the\nDistrict Office, located at 1275 Meadow Crest Drive, South Lake Tahoe, California.\n\nROLL CALL: Board of Directors: President Romsos, Directors Haven, Sheehan, Henderson and Exline\nStaff: Ryan Lee, Andrea Salazar, Robert Wakefield, Melonie Guttry, Shannon Chandler, Megan\nColvey, Laura Hendrickson, Anthony Gregorich, Adrian Combes, Chris Skelly, Sara Nelson, Shelly\nThomsen, Lauren Benefield, Liz Kauffman, Greg Dupree, Mark Seelos\n\n1. PLEDGE OF ALLEGIANCE:\n\n2. COMMENTS FROM THE PUBLIC: None\n\n3. CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR: None\n\n4. ADOPTION OF CONSENT CALENDAR:\n\n   Moved Sheehan/Second Henderson/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n   Yes to approve the Consent Calendar as presented.\n\n   a. ENVIRONMENTAL SCIENCE RESEARCH INSTITUTE GEOGRAHIC INFORMATION SYSTEM SMALL\n      UTILITY ENTERPRISE LICENSE AGREEMENT RENEWAL\n       (Chris Skelly, Information Technology Manager)\n       Authorized staff to renew the Small Utility Enterprise License Agreement for three additional\n       years with the Environmental Science Research Institute for access to the ESRI term license\n       software in the amount of $112,800.\n\n   b. ESTABLISH DISTRICT SOFTWARE SUBSCRIPTION-BASED INFORMATION TECHNOLOGY\n      ARRANGEMENT CAPITLIZATION POLICY\n       (Greg Dupree, Accounting Manager)\n       Adopted Resolution No. 3346-26 in accordance with Governmental Accounting Standards\n       Board Statement No. 96, to establish District software subscription-based information\n       technology arrangement capitalization policy.\n"
+  },
+  {
+   "page_number": 66,
+   "text": "REGULAR BOARD MEETING MINUTES: October 15, 2026                                      PAGE – 2\n\n\n  c. CALPERS REQUIRED PAY LISTING BY POSITION\n      (Greg Dupree, Accounting Manager)\n      Adopted Resolution No. 3348-26 which incorporates the Pay Listing by Position for the pay\n      listing effective September 02, 2026.\n\n  d. RECEIVE AND FILE PAYMENT OF CLAIMS\n      (Greg Dupree, Accounting Manager)\n      Received and filed Payment of Claims in the amount of $2,649,771.70.\n\n   e. REGULAR BOARD MEETING MINUTES: September 17, September 23, and October 1, 2026\n      (Melonie Guttry, Executive Services Manager/Clerk of the Board)\n      Approved September 17, September 23 and October 1, 2026, Minutes.\n\n5. CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION: None\n\n6. ITEMS FOR BOARD ACTION:\n\n  a. Capital Outlay Rollover Accounts (Greg Dupree, Accounting Manager) – Greg Dupree provided\n     details regarding the Capital Outlay Rollover Accounts and addressed questions from the\n     Board.\n\n      Moved Haven/Second Romsos/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n      Yes to authorize staff to direct rollover funds budgeted in 2025/2026 Fiscal Year to the\n      2026/2027 Fiscal Year.\n\n  b. Cash Rounding Authorization (Sara Nelson, Customer Service Supervisor) – Sara Nelson provided\n     details regarding cash rounding and addressed questions from the Board.\n\n      Moved Henderson/Second Romsos/Haven Yes/Romsos Yes/Henderson Yes/Sheehan\n      Yes/Exline Yes to approve Resolution No. 3347-26, authorizing rounding of certain cash\n      payments to the nearest five cents and establishing related administrative procedures.\n\n  c. 2026 Water Meter Installation Project (Laura Hendrickson, Associate Engineer) – Laura Hendrickson\n     provided details regarding the 2026 Water Meter Installation Project and addressed questions\n     from the Board.\n\n      Moved Sheehan/Second Romsos/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n      Yes to 1) Approve Change Order No. 2 to White Rock Construction, Inc. in the amount of\n      $28,137.76; and 2) Authorize the Acting General Manager to execute Change Order No. 2.\n\n  d. Asphalt Patching and Trench Paving Services (Adrian Combes, Director of Operations) – Adrian\n     Combes provided details regarding the Asphalt Patching and Trench Paving Services and\n     addressed questions from the Board.\n\n      Moved Exline/Second Henderson/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n      Yes to 1) Approve Change Order No. 1 in the amount of $132,875 to Alcorn General\n      Engineering.\n"
+  },
+  {
+   "page_number": 67,
+   "text": "REGULAR BOARD MEETING MINUTES: October 15, 2026                                         PAGE – 3\n\n\n7. STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS:\n   Director Sheehan reported that she and Director Henderson attended the Operations Committee\n   meeting on October 6, 2026. She explained that there was lots of discussion regarding the Fleet\n   Electrification project and it is believed that the first couple of compliance years will be focused\n   on education. There will likely be no fines or retribution, but the committee members agreed that\n   the District needs to err on the side of caution to keep the District compliant. Director Henderson\n   provided updates regarding several projects including the stormwater pollution prevention plan\n   and the spill prevention plan which will be coming to a close soon with a potential presentation to\n   the Board. The October 14, 2026, El Dorado Water Agency meeting was cancelled. Director Exline\n   and President Romsos thanked staff for the Candidate Forum held on October 6, 2026.\n\n8. BOARD MEMBER REPORTS:\n   President Romsos reported that there was a 66.1% response rate on the Employee Survey to\n   develop the profile for the permanent General Manager. Director Haven reported that there is a\n   lot of discussion regarding super El Nino this winter and encourages District staff to get out in front\n   of this potential Emergency as much as possible.\n\n9. STAFF/ATTORNEY REPORTS:\n   Lauren Benefield provided an update regarding the District’s social media and a recent\n   recognition through the California Association of Public Information Officials (CAPIO) Award. The\n   District submitted two videos and was awarded the short-story CAPIO Award for a video she\n   shared with the Board. The Board congratulated staff on this award.\n\n10. ACTING GENERAL MANAGER REPORT:\n    Ryan Lee reported that the Board Candidate Forum had three members of the public and ten\n    staff who attended. There is a link on the website to watch on YouTube if you were unable to\n    attend. He thanked Shannon Chandler for coordinating this event.\n\n11. NOTICE OF PAST AND FUTURE MEETINGS/EVENTS\n\n12. BREAK AND ADJOURN TO CLOSED SESSION: 2:25 p.m.\n\nDirector Henderson left the meeting at 3:14 p.m.\n\nRECONVENE TO OPEN SESSION: 3:49 p.m.\n\n    a. Pursuant to Section 54956.9(d)(2) of the California Government Code, Closed Session may be\n       held for conference with legal counsel regarding potential litigation.\n\nNo reportable Board Action\n\n    b. Pursuant to Section 54956.9(d)(2) of the California Government Code, Closed Session may be\n       held for conference with legal counsel regarding potential litigation.\n\nNo reportable Board Action\n\n    c. Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be\n       held for conference with legal counsel regarding existing litigation: Yolo County Superior Court\n       Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.\n"
+  },
+  {
+   "page_number": 68,
+   "text": "REGULAR BOARD MEETING MINUTES: October 15, 2026                                PAGE – 4\n\n\nNo reportable Board Action\n\n    d. Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public\n       employee (Interim General Manager). Provide staff with recruitment direction.\n\nNo reportable Board Action\n\n    e. Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public\n       employee (General Manager). Provide staff with recruitment direction.\n\nNo reportable Board Action\n\nADJOURNMENT: 3:50 p.m.\n\n                                                   _______________________________________\n                                                   Shane Romsos, Board President\n                                                   South Tahoe Public Utility District\n\n___________________________________________\nMelonie Guttry, Executive Services Manager/\nBoard Clerk\nSouth Tahoe Public Utility District\n"
+  }
+ ]
+}

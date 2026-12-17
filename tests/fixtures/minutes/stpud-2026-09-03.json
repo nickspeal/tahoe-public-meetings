@@ -1,0 +1,282 @@
+{
+ "description": "South Tahoe Public Utility District Board minutes, 2026-09-03: the draft in the October 1, 2026 agenda packet, pages 20-24 (first minutes page through the page with the adjournment). Production links the approved copy (https://www.stpud.us/files/b6e63df34/2026.09.03+Minutes.pdf), a copier scan with no text layer, so this draft is the only readable text. Covers a recusal noted before the item's title and printed in the vote chain (Henderson Recused), the member's return noted after the motion, a split vote (Exline No), and a second Items for Board Action section after closed session. Page text from pdftotext -layout as staff_reports.read_pdf(url, columns=False) extracts it (public agency document, for tests).",
+ "text_scope": "Packet pages 20-24, from the first minutes page through the adjournment.",
+ "meeting": {
+  "id": "stpud:2026-09-03",
+  "agency_id": "stpud",
+  "source_id": "2026-09-03",
+  "title": "South Tahoe Public Utility District Board Meeting",
+  "local_date": "2026-09-03",
+  "official_url": "https://www.stpud.us/files/c2c851cf7/2026.09.03+District+Board+Agenda+Packet.pdf",
+  "minutes_url": "https://www.stpud.us/files/f1f1ffdda/2026.10.01+District+Board+Agenda+Packet.pdf#page=20",
+  "minutes_status": "draft",
+  "minutes_note": "In the October 1, 2026 agenda packet, page 20"
+ },
+ "url": "https://www.stpud.us/files/f1f1ffdda/2026.10.01+District+Board+Agenda+Packet.pdf#page=20",
+ "sha256": "55000604e642169d15b8fde0966c592776ac11580621601ff5a39a1c9d30bc8c",
+ "page_count": 61,
+ "agenda_items": [
+  {
+   "id": "stpud:2026-09-03:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER REGULAR MEETING – PLEDGE OF ALLEGIANCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "stpud:2026-09-03:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "COMMENTS FROM THE PUBLIC",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "stpud:2026-09-03:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "stpud:2026-09-03:4.a",
+   "source_key": "4.a",
+   "number": "4.a",
+   "title": "2026 WATER METER INSTALLATION PROJECT",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "stpud:2026-09-03:4.b",
+   "source_key": "4.b",
+   "number": "4.b",
+   "title": "AL TAHOE WELL REHABILITATION AND EMERGENCY POWER PROJECT",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "stpud:2026-09-03:4.c",
+   "source_key": "4.c",
+   "number": "4.c",
+   "title": "JUNE 30, 2026 PRELIMINARY FISCAL YEAR END FINANCIAL STATEMENTS",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "stpud:2026-09-03:4.d",
+   "source_key": "4.d",
+   "number": "4.d",
+   "title": "RECEIVE AND FILE PAYMENT OF CLAIMS",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "stpud:2026-09-03:4.e",
+   "source_key": "4.e",
+   "number": "4.e",
+   "title": "REGULAR BOARD MEETING MINUTES: August 6, 2026",
+   "full_title": null,
+   "section": "Adoption Of Consent Calendar",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "stpud:2026-09-03:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION",
+   "full_title": null,
+   "section": null,
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "stpud:2026-09-03:6.a",
+   "source_key": "6.a",
+   "number": "6.a",
+   "title": "VertexOne VXsmart Customer Platform Contract Renewal",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "stpud:2026-09-03:6.b",
+   "source_key": "6.b",
+   "number": "6.b",
+   "title": "Consideration of Revision to Board Policy Regarding Designation of an Acting General Manager (Shane Romsos, Board President) Adopt revised Board Policy Manual Section 4.1.5 – General Manager Absence, Vacancy,",
+   "full_title": "Consideration of Revision to Board Policy Regarding Designation of an Acting General Manager (Shane Romsos, Board President) Adopt revised Board Policy Manual Section 4.1.5 – General Manager Absence, Vacancy, and Succession.",
+   "section": "Items For Board Action",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "stpud:2026-09-03:6.c",
+   "source_key": "6.c",
+   "number": "6.c",
+   "title": "Resolution No. 3344-26 in Appreciation of General Manager, Paul Hughes",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "stpud:2026-09-03:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "stpud:2026-09-03:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "BOARD MEMBER REPORTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "stpud:2026-09-03:9.a",
+   "source_key": "9.a",
+   "number": "9.a",
+   "title": "Civic Sparks Year in Review (Madilynn Chavarria and Thea Ragsdale)",
+   "full_title": null,
+   "section": "Staff/attorney Reports",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "stpud:2026-09-03:9.b",
+   "source_key": "9.b",
+   "number": "9.b",
+   "title": "Plant Operations Update (Aaron Buckman, Manager of Plant Operations)",
+   "full_title": null,
+   "section": "Staff/attorney Reports",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "stpud:2026-09-03:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "GENERAL MANAGER REPORT",
+   "full_title": null,
+   "section": null,
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "stpud:2026-09-03:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "NOTICE OF PAST AND FUTURE MEETINGS/EVENTS",
+   "full_title": null,
+   "section": null,
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "stpud:2026-09-03:12.a",
+   "source_key": "12.a",
+   "number": "12.a",
+   "title": "Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be held for conference with legal counsel regarding existing litigation: Yolo County Superior Court Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "stpud:2026-09-03:12.b",
+   "source_key": "12.b",
+   "number": "12.b",
+   "title": "Pursuant to Section 54956.9(d)(2) of the California Government code, Closed Session may be held for conference with legal counsel regarding anticipated litigation.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "stpud:2026-09-03:12.c",
+   "source_key": "12.c",
+   "number": "12.c",
+   "title": "Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public employee. Provide staff with recruitment direction.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "stpud:2026-09-03:12.d",
+   "source_key": "12.d",
+   "number": "12.d",
+   "title": "Pursuant to Government Code Section 54957(a), discuss matters involving threat prevention of essential public services or facilities, in consultation with South Tahoe Public Utility District Information Technology Manager, Chris Skelly.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "stpud:2026-09-03:13.a",
+   "source_key": "13.a",
+   "number": "13.a",
+   "title": "Backup and Disaster Recovery Software Maintenance and Support Renewal",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 23,
+   "order": 23
+  },
+  {
+   "id": "stpud:2026-09-03:unnumbered-24",
+   "source_key": "unnumbered-24",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 24,
+   "order": 24
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 20,
+   "text": "              SOUTH TAHOE PUBLIC UTILITY DISTRICT\n  Joel Henderson, Director                          BOARD MEMBERS                    Kelly Sheehan, Director\n  Nick Haven, Vice President                     Shane Romsos, President                Nick Exline, Director\n\n  Ryan Lee, Acting General Manager                                    Andrea Salazar, Chief Financial Officer\n\n\n                               REGULAR MEETING OF THE BOARD OF DIRECTORS\n                                   SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                           September 3, 2026\n                                                MINUTES\n\nThe South Tahoe Public Utility District Board of Directors met in a regular session, 2:00 p.m., at the\nDistrict Office, located at 1275 Meadow Crest Drive, South Lake Tahoe, California.\n\nROLL CALL: Board of Directors: President Romsos, Directors Haven, Sheehan, Henderson and Exline\nStaff: Ryan Lee, Andrea Salazar, Robert Wakefield, Melonie Guttry, Shannon Chandler, Shelly\nThomsen, Alex Tyler, Chris Skelly, Aaron Buckman, Greg Dupree, Lauren Benefield, Brent Goligoski,\nAdrian Combes, Anthony Gregorich, Mark Seelos, Madilynn Chavarria, Thea Ragsdale, Jennifer\nMarshall, Jim Kelly, Phil Trella, Luara Hendrickson, Star Glaze\n\n1. PLEDGE OF ALLEGIANCE:\n\n2. COMMENTS FROM THE PUBLIC: None\n\n3. CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR: None\n\n4. ADOPTION OF CONSENT CALENDAR:\n\n   Moved Exline/Second Sheehan/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline Yes\n   to approve the Consent Calendar as presented.\n\n   a. 2026 WATER METER INSTALLATION PROJECT\n       (Laura Hendrickson, Associate Engineer)\n       (1) Approved Change Order No. 1 to White Rock Construction, Inc. in the amount of\n           $24,383.22; and (2) Authorized the Acting General Manager to execute Change Order No.\n           1.\n\n   b. AL TAHOE WELL REHABILITATION AND EMERGENCY POWER PROJECT\n       (Mark Seelos, Water Resources Manager)\n       (1) Approved Change Order No. 3 with Resource Development Company in the amount of\n       ($545,650.10); and (2) Authorized the Acting General Manager to execute Change Order.\n       No. 3.\n"
+  },
+  {
+   "page_number": 21,
+   "text": "REGULAR BOARD MEETING MINUTES: September 3 , 2026                                   PAGE – 2\n\n\n   c. JUNE 30, 2026 PRELIMINARY FISCAL YEAR END FINANCIAL STATEMENTS\n      (Andrea Salazar, Chief Financial Officer)\n      Received and filed the June 30, 2026, Preliminary Income Statement and Balance Sheet\n      Reports.\n\n   d. RECEIVE AND FILE PAYMENT OF CLAIMS (Greg Dupree, Accounting Manager)\n      Received and filed Payment of Claims in the amount of $5,758,105.41.\n\n   e. REGULAR BOARD MEETING MINUTES: August 6, 2026\n      (Melonie Guttry, Executive Services Manager/Clerk of the Board)\n      Approved August 6, 2026, Minutes.\n\n5. CONSENT ITEMS BROUGHT FORWARD FOR SEPARATE DISCUSSION/ACTION: None\n\n6. ITEMS FOR BOARD ACTION:\n\n   a. Director Henderson recused himself at 2:01 p.m. as his wife works for VertexOne and for the\n      record he stated that she does not receive any compensation from this contract.\n\n      VertexOne VXsmart Customer Platform Contract Renewal - Chris Skelly provided details\n      regarding the Vertex One VXsmart Customer Platform Contract Renewal and addressed\n      questions from the Board.\n\n      Moved Sheehan/Second Romsos/Haven Yes/Romsos Yes/Henderson Recused/Sheehan\n      Yes/Exline Yes to authorize the Acting General Manager to execute a three-year Contract\n      with VertexOne with a total value of $106,304.09.\n\n      Director Henderson returned to the meeting at 2:04 p.m.\n\n   b. Consideration of Revision to Board Policy Regarding Designation of an Acting General\n      Manager – President Romsos provided details regarding the Revision to Board Policy regarding\n      designation of an Acting General Manager and indicated that these changes include more\n      continuity in executive leadership. The Board discussed the revision and the need for the\n      change.\n\n      Moved Sheehan/Second Haven/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n      Yes to adopt revised Board Policy Manual Section 4.1.5 – General Manager Absence,\n      Vacancy, and Succession.\n\n   c. Resolution No. 3344-26 in Appreciation of General Manager, Paul Hughes – President Romsos\n      read Resolution No. 3344-26 in appreciation of prior General Manager, Paul Hughes.\n\n      Moved Sheehan/Second Henderson/Haven Yes/Romsos Yes/Henderson Yes/Sheehan\n      Yes/Exline No to adopt Resolution No. 3344-26 in Appreciation of General Manager, Paul\n      Hughes, for 18 Years of Service.\n"
+  },
+  {
+   "page_number": 22,
+   "text": "REGULAR BOARD MEETING MINUTES: September 3 , 2026                                        PAGE – 3\n\n\n7. STANDING AND AD-HOC COMMITTEES AND LIAISON REPORTS:\n   Director Sheehan welcomed Ryan Lee and thanked him for serving as Acting General Manager.\n   Director Haven provided an update from the Ad-Hoc General Manager Recruitment Committee\n   stating that they are working closely with Human Resources on the longer-term recruitment. The\n   process is proceeding with Ryan Lee as Acting General Manager for approximately four weeks.\n   The next appointment will be for the Interim General Manager for a period of approximately six\n   months, while the Board works with CPS Recruiting and Human Resources to recruit the\n   permanent General Manager. The Board is inviting external as well as internal candidates for the\n   interim position, while soliciting information from staff through a survey regarding staff needs. The\n   Board is looking at measuring organizational health as a focus for the new General Manager.\n   President Romsos added that he is communicating this process where necessary. Director\n   Sheehan thanked President Romsos and Vice President Haven for thinking through this process\n   and allowing adequate time to make the right decision while soliciting staff’s input. Applications\n   are due Sunday, September 13 for the Interim General Manager position.\n   Director Haven reported that El Dorado Water Agency will be at the District on Wednesday,\n   September 9, for their Regular Board meeting at 10:00 a.m. in the Board Room.\n\n8. BOARD MEMBER REPORTS:\n   Director Exline appreciates all the timely communication regarding the Wastewater Treatment\n   Plant (WWTP) odors.\n   President Romsos reported that he attended the Lake Tahoe Summit, which was well attended.\n   Two days prior to the Summit he and District staff met with Congressman Ami Bera to discuss the\n   District’s needs. There was a nice sendoff for Paul Hughes on Tuesday, September 1, 2026.\n   Director Henderson and Aaron Buckman attended the recent California Association of Sanitation\n   Agencies Conference, which was good but there was not a lot of new information in terms of\n   legislature.\n\n9. STAFF/ATTORNEY REPORTS:\n   Madilynn Chavarria and Thea Ragsdale introduced themselves and provided a presentation\n   regarding their work at the District over the past year. Thea Ragsdale will be working for Tahoe\n   Transportation District after leaving the District today and Madilynn Chavarria will be at the District\n   for another year. This is the fourth year that the District has hosted CivicSpark Fellows, which is an\n   11-month, federally funded internship. They thanked District staff for their mentorship during their\n   time at the District. The Board thanked them both for their efforts and thanked staff for providing a\n   meaningful experience, as well as the presence in the community, over the past year.\n\n   Aaron Buckman and Phil Trella reported that approximately four weeks ago the Wastewater\n   Treatment Plant experienced a significant upset that severely affected the activated sludge\n   process. Activated sludge treatment relies on a stable, healthy population of microorganisms to\n   remove organic material and other constituents from the wastewater. Because this is a biological\n   process, recovery requires careful management of many factors. During the first week of upset,\n   staff adjusted plant processes and allowed the activated sludge time to recover naturally. Under\n   typical conditions these operational adjustments support recovery of the biological treatment\n   process. However, in this instance, the system did not recover as expected. As a result, secondary\n   treated effluent was diverted to the Emergency Retention Basins (ERB). Staff then proceeded to\n   reseed the activated sludge process with healthy biomass from our neighbors at Douglas County\n   Sewer Authority. After three days, biological growth remained limited while elevated influent\n   began to continue to exceed the recovering system’s treatment capacity. As a final operational\n   measure, staff began to split the primary effluent flow to the ERBs. This reduced the loading on the\n   activated sludge process allowing it to continue treating wastewater while providing the\n"
+  },
+  {
+   "page_number": 23,
+   "text": "REGULAR BOARD MEETING MINUTES: September 3 , 2026                                     PAGE – 4\n\n\n   biological system an opportunity to rebuild and regain capacity. These actions were taken to\n   protect public health and the environment while meeting our waste discharge requirements\n   without violating our permit. On August 22, the treatment plant regained capacity to process all\n   of the incoming flow and routing to the ERBs was discontinued. On September 2, staff began\n   returning water from the ERBs to the treatment pond. This drawdown will be managed gradually\n   to avoid overloading the recovering biological systems and maintain stable treatment\n   performance. This process will take anywhere between two and four weeks. Buckman and Trella\n   thanked Operations staff for their dedication and technical expertise and close attention to the\n   process, which was critical throughout this recovery effort. They further thanked all departments\n   as it was a team effort and all are greatly appreciated.\n\n   The Board thanked staff for their efforts and for providing a report today. This was a dramatic\n   event that could have been much worse. There are odor and other issues, but the alternative\n   would have been far worse in terms of significant environmental impacts. The issue happened so\n   quickly that it’s hard to determine what exactly caused it.\n\n10. ACTING GENERAL MANAGER REPORT:\n    Ryan Lee reported on several items:\n    • He thanked the Board for the opportunity to serve as Acting General Manager and thanked\n       staff for the support that he has received.\n    • It’s been a busy summer, with high profile and impactful projects out in the community. He\n       thanked the Engineering Department for all their efforts with special emphasis on customer\n       communication. Laura Hendrickson has been on the Tahoe Keys Cured-in-Place Pipe (CIPP)\n       Project and doing a great job. Customer Service is receiving good feedback on the outreach\n       of these projects. There is a new well being drilled at Tanglewood, and there has been lots of\n       customer interest and lots of questions. Brent Goligoski addressed questions regarding the\n       timeline at the Tanglewood Well, and once finished, staff will then be mobilizing to the Sunset\n       Well.\n    • August is one of the District’s busiest times operationally and there were a few absences with\n       Jeremy Rutherdale, Frank Abbondandolo and Adrian Combes all out at the same time, so\n       thank you to staff including Francisco Avina, Ron Goralski and Chris Stanley for stepping up\n       during these absences.\n\n11. NOTICE OF PAST AND FUTURE MEETINGS/EVENTS\n\n12. BREAK AND ADJOURN TO CLOSED SESSION: 2:58 p.m.\n\nRECONVENE TO OPEN SESSION: p.m.\n\n    a. Pursuant to Section 54956.9(d)(1) of the California Government code, Closed Session may be\n       held for conference with legal counsel regarding existing litigation: Yolo County Superior Court\n       Case CV 2021-1686, Alpine County vs. South Tahoe Public Utility District; et al.\n\nNo reportable Board Action.\n\n      b. Pursuant to Section 54956.9(d)(2) of the California Government code, Closed Session may\n         be held for conference with legal counsel regarding anticipated litigation.\n\nNo reportable Board Action.\n"
+  },
+  {
+   "page_number": 24,
+   "text": "REGULAR BOARD MEETING MINUTES: September 3 , 2026                                       PAGE – 5\n\n\n      c. Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public\n         employee. Provide staff with recruitment direction.\n\nNo reportable Board Action.\n\n      a. Pursuant to Government Code Section 54957(a), discuss matters involving threat\n         prevention of essential public services or facilities, in consultation with South Tahoe Public\n         Utility District Information Technology Manager, Chris Skelly.\n\nNo reportable Board Action.\n\nRECONVENE TO OPEN SESSION: 4:12 p.m.\n\n13. ITEMS FOR BOARD ACTION\n\n      a. Backup and Disaster Recovery Software Maintenance and Support Renewal – Chris Skelly\n         provided details regarding the Backup and Disaster Recovery Software Maintenance and\n         Support Renewal.\n\n      Moved Haven/Second Sheehan/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n      Yes to authorize the Acting General Manager to execute a Contract for the District’s backup\n      and disaster recovery solution in the amount of $78,032.99.\n\n\nADJOURNMENT: 4:14 p.m.\n\n                                                       _______________________________________\n                                                       Shane Romsos, Board President\n                                                       South Tahoe Public Utility District\n\n___________________________________________\nMelonie Guttry, Executive Services Manager/\nBoard Clerk\nSouth Tahoe Public Utility District\n"
+  }
+ ]
+}

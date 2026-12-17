@@ -1,0 +1,90 @@
+{
+ "description": "South Tahoe Public Utility District Board minutes, 2026-08-26: the draft in the September 17, 2026 agenda packet, pages 38-39 (first minutes page through the page with the adjournment). Production links the approved copy (https://www.stpud.us/files/660047aa6/2026.08.26+Minutes.pdf), a copier scan with no text layer, so this draft is the only readable text. Covers a special meeting whose only motion is printed under a closed session item (6.a), matched to the agenda by its title. Page text from pdftotext -layout as staff_reports.read_pdf(url, columns=False) extracts it (public agency document, for tests).",
+ "text_scope": "Packet pages 38-39, from the first minutes page through the adjournment.",
+ "meeting": {
+  "id": "stpud:2026-08-26-special",
+  "agency_id": "stpud",
+  "source_id": "2026-08-26-special",
+  "title": "South Tahoe Public Utility District Special Board Meeting",
+  "local_date": "2026-08-26",
+  "official_url": "https://www.stpud.us/files/a5bca233f/2026-08-26+Special+Meeting+Agenda+Packet.pdf",
+  "minutes_url": "https://www.stpud.us/files/d52c7d6ca/2026.09.17+District+Board+Agenda+Packet.pdf#page=38",
+  "minutes_status": "draft",
+  "minutes_note": "In the September 17, 2026 agenda packet, page 38"
+ },
+ "url": "https://www.stpud.us/files/d52c7d6ca/2026.09.17+District+Board+Agenda+Packet.pdf#page=38",
+ "sha256": "8864d9f8c528075cbf1381b974d85ed281334ea533a46363315d3d11d03d5c07",
+ "page_count": 50,
+ "agenda_items": [
+  {
+   "id": "stpud:2026-08-26-special:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "CALL TO ORDER SPECIAL MEETING – PLEDGE OF ALLEGIANCE",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "stpud:2026-08-26-special:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "COMMENTS FROM THE PUBLIC",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "stpud:2026-08-26-special:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "CORRECTIONS TO THE AGENDA",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "stpud:2026-08-26-special:4.a",
+   "source_key": "4.a",
+   "number": "4.a",
+   "title": "Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public employee. Provide staff with direction.",
+   "full_title": null,
+   "section": "Items For Closed Session",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "stpud:2026-08-26-special:5.a",
+   "source_key": "5.a",
+   "number": "5.a",
+   "title": "Appoint an Acting General Manager effective September 2, 2026, through selection and appointment of an Interim General Manager.",
+   "full_title": null,
+   "section": "Items For Board Action",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "stpud:2026-08-26-special:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 6,
+   "order": 6
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 38,
+   "text": "              SOUTH TAHOE PUBLIC UTILITY DISTRICT\n  Joel Henderson, Director                     BOARD MEMBERS                     Kelly Sheehan, Director\n  Nick Haven, Vice President                Shane Romsos, President                 Nick Exline, Director\n\n  Ryan Lee, Acting General Manager                                Andrea Salazar, Chief Financial Officer\n\n\n                               REGULAR MEETING OF THE BOARD OF DIRECTORS\n                                   SOUTH TAHOE PUBLIC UTILITY DISTRICT\n                                             August 26, 2026\n                                                MINUTES\n\nThe South Tahoe Public Utility District Board of Directors met in a regular session, 2:00 p.m., at the\nDistrict Office, located at 1275 Meadow Crest Drive, South Lake Tahoe, California.\n\nROLL CALL: Board of Directors: President Romsos, Directors Haven, Sheehan, Henderson and Exline\nStaff: Paul Hughes, Ryan Jones, Melonie Guttry, Shannon Chandler, Ryan Lee, Greg Dupree, Shelly\nThomsen, Alex Tyler, Liz Kauffman, Anthony Gregorich, Adrian Combes\nGuests: David Peterson\n\n1. PLEDGE OF ALLEGIANCE:\n\n2. COMMENTS FROM THE PUBLIC: David Peterson commented that hiring the next General Manager\n   is the biggest decision the Board will make, and he recommends hiring a consultant to assist with\n   the process. He further recommends that the Board let the consultant guide the process and not\n   be concerned with interpersonal relationships within the District.\n\n3. CORRECTIONS TO THE AGENDA OR CONSENT CALENDAR: None\n\n6. ADJOURN TO CLOSED SESSION: 4:03 p.m.\n\nRECONVENE TO OPEN SESSION: 4:57 p.m.\n\n    a. Pursuant to Government Code Section 54957(b)(1) consider the appointment of a public\n       employee. Provide staff with direction.\n\n       Moved Romsos/Second Exline/Haven Yes/Romsos Yes/Henderson Yes/Sheehan Yes/Exline\n       Yes to appoint Ryan Lee, currently serving as the Manager of Customer Service, as Acting\n       General Manager, effective September 2, 2026, to perform the duties and exercise the\n       authority of the General Manager consistent with District policy and Board direction, until the\n       Interim General Manager is appointed and assumes the duties of the position, or until\n       otherwise directed by the Board.\n"
+  },
+  {
+   "page_number": 39,
+   "text": "REGULAR BOARD MEETING MINUTES: August 26, 2026                                  PAGE – 2\n\n\n      President Romsos further outlined the proposed schedule for appointment of the Interim\n      General Manager:\n\n      September 13 – Letter of Interest and Resume/Curriculum Vitae due for Interim General\n      Manager Candidates\n\n      September 14 – Human Resources to provide list of candidates to the Board for review\n\n      September 17 – Closed Session Interim General Manager discussion\n\n      September 21 – Closed Session Potential Interim General Manager Interviews\n\n      October 1 – Closed Session final discussion regarding interviews\n\n      October 1 – Open Session – Appoint Interim General Manager\n\nProceed with the process to select the Permanent General Manager, hoping for selection by March\n2027.\n\n\nADJOURNMENT: 4:58 p.m.\n\n\n                                                      _______________________________________\n                                                      Shane Romsos, Board President\n                                                      South Tahoe Public Utility District\n\n___________________________________________\nMelonie Guttry, Executive Services Manager/\nBoard Clerk\nSouth Tahoe Public Utility District\n"
+  }
+ ]
+}

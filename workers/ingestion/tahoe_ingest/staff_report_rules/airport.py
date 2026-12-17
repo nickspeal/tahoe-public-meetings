@@ -23,13 +23,17 @@ meeting's date, or no header at all (minutes, bills, budget workbooks, letters) 
 nothing, and so do "TAB 00" late files the agenda never names. The report's action
 labels are "RECOMMENDED ACTION:" and "ACTION RECOMMENDED:"; "MOTION:" and "SAMPLE
 MOTION(S):" are motion wording, not the recommendation.
+
+Minutes items ("1. Minutes: September 23, 2026, Special Meeting ---- TAB 01") list their TAB's one file, named as
+minutes, as the item's attachment, so ``draft_minutes`` can link it; the attachments page is read for them even when
+no other item has a report.
 """
 from __future__ import annotations
 
 import re
 from datetime import date
 
-from ..staff_reports import (PRINTED_DATE, Context, Item, Mapping, Uncertain, linked_reports, norm_number, parse_printed_date,
+from ..staff_reports import (PRINTED_DATE, Attachments, Context, Item, Mapping, Uncertain, linked_reports, norm_number, parse_printed_date,
                              title_overlap)
 
 TITLE_FALLBACK = 0.8
@@ -96,7 +100,12 @@ def map_airport(ctx: Context) -> list[Mapping]:
         else:
             wanted[item.id] = next(iter(tabs))
             candidates.append(item)
-    if not candidates:
+    minutes = {}  # minutes items ("Minutes: September 23, 2026, Special Meeting") and their TAB, for draft_minutes
+    for item in ctx.minutes_items():
+        found = rows.get(str(int(norm_number(item.number))) if norm_number(item.number).isdigit() else "", [])
+        if len(found) == 1 and len(found[0][1]) == 1 and title_overlap(item.title, found[0][0]) >= ROW_TITLE_OVERLAP:
+            minutes[item.id] = (item, next(iter(found[0][1])))
+    if not candidates and not minutes:
         return []
     if not ctx.meeting.official_url:
         raise Uncertain("meeting has no attachments page")
@@ -105,6 +114,16 @@ def map_airport(ctx: Context) -> list[Mapping]:
         tab = _FILE_TAB.match(link["text"])
         if tab and int(tab.group(1)) > 0:
             files.setdefault(str(int(tab.group(1))), {})[link["url"]] = " ".join(link["text"].split())
+    for item, tab in minutes.values():
+        # The row's one TAB and the one base file with that TAB, its name saying minutes ("TAB 02 - SEPTEMBER 23, 2026
+        # REGULAR MEETING MINUTES.pdf"); the date and the special or regular label are left to draft_minutes.
+        named = [(url, name) for url, name in files.get(tab, {}).items() if re.search(r"\bminutes\b", name, re.I)]
+        if len(named) == 1 and len(files[tab]) == 1:
+            url, name = named[0]
+            ctx.attachments.append(Attachments(item.id, item.fingerprint, [{"url": url, "name": name, "label": name}],
+                                               {"agendaTab": f"TAB {int(tab):02d}", "agendaLink": name}))
+    if not candidates:
+        return []
     links = {norm_number(item.number): set(files.get(wanted[item.id], {})) for item in candidates}
 
     def verify(item: Item, report: dict) -> dict | str:

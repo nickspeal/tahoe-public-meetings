@@ -309,6 +309,20 @@ DATABASE_URL=... tahoe-ingest clean-retired-warnings --apply    # one read and o
 
 The next scheduled run's export publishes the result. A second dry run should report `"meetings": 0`.
 
+## Minutes links that open an agenda item (one-time, 2026-12-17)
+
+The image with the [decision 0025 update of 2026-12-17](../decisions/0025-minutes-and-recording-links.md#update-2026-12-17-minutes-files-attached-to-agenda-items) links draft minutes to the minutes file attached to the later agenda's minutes item, instead of the agenda item itself, and stores no minutes link for bodies whose registry entry says `"minutes": {"published": false}` (Tahoe RCD, the State Lands Commission). Two commands finish the change for what is already stored; run them from a checkout of the same commit against the production database, dry run first. Neither downloads anything.
+
+```sh
+DATABASE_URL=... tahoe-ingest clean-unpublished-minutes            # report only: the meetings whose minutes link would be cleared
+DATABASE_URL=... tahoe-ingest clean-unpublished-minutes --apply    # one read and one write (about 6 meetings); idempotent
+
+DATABASE_URL=... tahoe-ingest rescan-minutes-items                 # report only: later meetings whose minutes item still gives an agenda-item link
+DATABASE_URL=... tahoe-ingest rescan-minutes-items --apply         # marks their staff report scans out of date, in one write
+```
+
+`rescan-minutes-items` does not scan anything itself. It marks the staff report scans of the later meetings (the ones holding the minutes items) so the scheduled `staff-reports` step scans them again within its usual limit of `--staff-report-meetings` (6) per run, nearest to today first; the `draft-minutes` step of the run after that links the files found. Expect it to name about 15 meetings, so the rescans spread over about three runs, alongside new meetings. A rescan downloads the meeting's staff reports again (a Washoe meeting has 30 to 40), which is why it is limited to these meetings instead of bumping the rule version, which would rescan every meeting of every agency. Each meeting is marked once: running the command again marks only meetings whose scan has completed since and that still give an agenda-item link (a rule that found no file for them). A second dry run a day later should list only those. The run summary's `staff-reports.detail.itemsWithAttachments` counts the lists stored.
+
 ## Review notes apart from warnings (decision 0041)
 
 [Decision 0041](../decisions/0041-review-notes-apart-from-warnings.md) adds `meetings.review_notes`. Nothing needs to be run by hand: the first scheduled run of the new image applies the schema (`init-db`) and moves the review notes stored among warnings once, in two statements. The website reads exports with or without `reviewNotes`, so the website and the worker image can be deployed in either order. After that run, the published `/data/public-export.json` should show `reviewNotes` on every confirmed meeting and no "review required" text in any `warnings`. If `clean-retired-warnings` has not been run yet, run it after this change; it looks in both columns.

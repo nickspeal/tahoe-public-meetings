@@ -255,6 +255,13 @@ def _parser() -> argparse.ArgumentParser:
     clean.add_argument("--root", default=".", help="Repository checkout holding tests/fixtures/meetings.json and "
                        "docs/research/verified-agency-meetings/ (default: the working directory)")
     clean.add_argument("--apply", action="store_true", help="Write the changes (default: report only)")
+    unpublished = sub.add_parser("clean-unpublished-minutes", help="Clear minutes links stored for agencies whose registry "
+                                 "entry says \"minutes\": {\"published\": false}; dry run unless --apply")
+    unpublished.add_argument("--apply", action="store_true", help="Write the changes (default: report only)")
+    rescan = sub.add_parser("rescan-minutes-items", help="Mark for the staff-reports step the meetings whose minutes item "
+                            "still gives an earlier meeting an agenda-item minutes link, so their attached minutes files are "
+                            "listed; dry run unless --apply")
+    rescan.add_argument("--apply", action="store_true", help="Mark the scans (default: report only)")
     retired = sub.add_parser("clean-retired-warnings", help="Remove stored meeting warnings no code writes any more "
                              "(decision 0039); dry run unless --apply")
     retired.add_argument("--apply", action="store_true", help="Write the changes (default: report only)")
@@ -390,6 +397,12 @@ def main(argv=None) -> int:
             return 1 if result["failed"] else 0
         elif args.command == "clean-hand-built":
             print(json.dumps(hand_built.clean_hand_built(conn, Path(args.root), dry_run=not args.apply), indent=2, default=str))
+        elif args.command == "clean-unpublished-minutes":
+            from .records import clean_unpublished_minutes
+            print(json.dumps(clean_unpublished_minutes(conn, dry_run=not args.apply), indent=2, default=str))
+        elif args.command == "rescan-minutes-items":
+            from .draft_minutes import request_minutes_rescans
+            print(json.dumps(request_minutes_rescans(conn, since=scheduled.COVERAGE_START, dry_run=not args.apply), indent=2))
         elif args.command == "clean-retired-warnings":
             print(json.dumps(retired_warnings.clean_retired_warnings(conn, dry_run=not args.apply), indent=2))
         elif args.command == "learn-schedules":

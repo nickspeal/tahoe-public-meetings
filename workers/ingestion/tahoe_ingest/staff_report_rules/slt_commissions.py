@@ -10,7 +10,9 @@ name says so ("01-Staff Report - Parks Foundation Update.docx", "01 - Staff Repo
 2. otherwise Granicus's HTML agenda for the meeting's video clip
    (``GeneratedAgendaViewer.php?view_id=6&clip_id=N``: an "N)" cell, the item title, then
    ``MetaViewer.php`` document links), whose titles must match the captured items; an
-   empty page (an agenda posted before its clip exists) counts as unavailable;
+   empty page (an agenda posted before its clip exists) counts as unavailable. The clip comes
+   from the stored agenda's URL, else from the meeting's official URL, and this path is taken
+   too when the stored agenda's event URL no longer serves the PDF;
 3. otherwise the captured agenda packet, whose opening pages are the agenda with links,
    after checking that they print the captured agenda.
 
@@ -28,7 +30,7 @@ from __future__ import annotations
 import html
 import re
 
-from ..staff_reports import (MIN_TITLE_OVERLAP, Attachments, Context, Mapping, Regex, Uncertain, linked_reports,
+from ..staff_reports import (MIN_TITLE_OVERLAP, Attachments, Context, FetchFailed, Mapping, Regex, Uncertain, linked_reports,
                              long_date, norm_number, title_overlap, words)
 from . import _granicus
 from .slt import attachment_label, slt_attachments
@@ -81,12 +83,22 @@ def gav_rows(markup: str, clip: str) -> dict[str, dict]:
     return rows
 
 
+def _clip_url(ctx: Context, agenda) -> str | None:
+    """A Granicus URL naming the meeting's clip and view: the stored agenda's, else the meeting's official page's (an
+    agenda stored under its event URL, ``AgendaViewer.php?view_id=6&event_id=1381``, before the clip existed)."""
+    for url in (agenda.url, ctx.meeting.official_url or ""):
+        if _granicus.query(url, "clip_id") and _granicus.query(url, "view_id") and re.match(r"https://[^/]+", url):
+            return url
+    return None
+
+
 def _from_gav(ctx: Context, agenda) -> list[Attachments] | None:
     """Attachment lists from the clip's HTML agenda, or None when there is none (no clip, or an empty page)."""
-    clip, view = _granicus.query(agenda.url, "clip_id"), _granicus.query(agenda.url, "view_id")
-    if not clip or not view:
+    url = _clip_url(ctx, agenda)
+    if url is None:
         return None
-    host = re.match(r"https://[^/]+", agenda.url).group()
+    clip, view = _granicus.query(url, "clip_id"), _granicus.query(url, "view_id")
+    host = re.match(r"https://[^/]+", url).group()
     page = ctx.html(f"{host}/GeneratedAgendaViewer.php?view_id={view}&clip_id={clip}")
     rows = gav_rows(page, clip)
     if not rows:
@@ -126,7 +138,14 @@ def _from_packet(ctx: Context, agenda) -> list[Attachments]:
 
 def map_slt_commission(ctx: Context, *, body: str, heading: Regex = DEFAULT_HEADING) -> list[Mapping]:
     agenda = _agenda(ctx)
-    fetched = ctx.read(agenda.url, last_page=1, links=True)
+    try:
+        fetched = ctx.read(agenda.url, last_page=1, links=True)
+    except (FetchFailed, Uncertain):
+        # The event URL an agenda was stored under can stop serving it once the clip exists (a 404 page): the clip's
+        # HTML agenda, whose titles must match the captured items, still lists the files.
+        if _clip_url(ctx, agenda) in (None, agenda.url):
+            raise
+        fetched = {"sha256": agenda.sha256, "links": []}
     if fetched["sha256"] != agenda.sha256:
         raise Uncertain("the agenda PDF changed since it was captured")
     if any("/services/legistar/download/" in link["url"] for link in fetched["links"]):

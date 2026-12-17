@@ -1360,6 +1360,10 @@
       "published": false,
       "note": "The agenda's page column refers to a packet the district does not publish."
     },
+    "minutes": {
+      "published": false,
+      "note": "The district publishes no minutes or packet; its agendas list the minutes to approve without linking them."
+    },
     "schedule": {
       "source": "configured",
       "note": "Derived on 2026-11-02 from 2026 public-export dates: May 21, June 18, and October 15, each the third Thursday at 1:00 PM (the August 4 special meeting excluded). The export has no July-September regular meeting, so the board may not meet every month. Needs confirmation against the agency's published meeting calendar.",
@@ -1531,6 +1535,10 @@
         "Brockway"
       ],
       "note": "Most items are leases elsewhere in California, so only Tahoe items get staff reports and summaries. Each agenda row names the water body, the nearest town, and the county; every Lake Tahoe row says \"Lake Tahoe\", which \"Tahoe\" also matches in South Lake Tahoe, Tahoe City, Tahoe Vista, Tahoe Keys, and the Lake Tahoe Basin. The other terms are Tahoe and Truckee places named without the word. El Dorado, Placer, and Nevada County alone do not qualify: those counties reach Folsom Lake, the American River, and the Sacramento Valley edge, and their Tahoe rows always name the lake too. The Commission has no Nevada jurisdiction, so Nevada shore names are not listed."
+    },
+    "minutes": {
+      "published": false,
+      "note": "The Commission posts no minutes; each meeting's page carries a voting record instead."
     },
     "legacy": {
       "sourceFile": "agencies-to-follow.csv",

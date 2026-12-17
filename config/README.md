@@ -44,7 +44,7 @@ python3 scripts/project.py refresh
 python3 scripts/project.py worker agencies
 ```
 
-`worker agencies` prints followed entries as the worker reads them, with `extends` applied. Keep the file in canonical form: two-space JSON whose entry keys follow `AGENCY_KEYS` in `tahoe_ingest/catalog.py` (`id`, `name`, `shortName`, `page`, `aliases`, `extends`, `follow`, `meetingHost`, `officialUrl`, `sourceUrl`, `coverageNote`, `participation`, `participationTypes`, `discovery`, `agenda`, `staffReports`, `itemScope`, `planningCalendar`, `topicHints`, `schedule`, `duration`, `legacy`). A test checks it, and `learn-schedules --write` writes it that way.
+`worker agencies` prints followed entries as the worker reads them, with `extends` applied. Keep the file in canonical form: two-space JSON whose entry keys follow `AGENCY_KEYS` in `tahoe_ingest/catalog.py` (`id`, `name`, `shortName`, `page`, `aliases`, `extends`, `follow`, `meetingHost`, `officialUrl`, `sourceUrl`, `coverageNote`, `participation`, `participationTypes`, `discovery`, `agenda`, `staffReports`, `itemScope`, `planningCalendar`, `minutes`, `votes`, `topicHints`, `schedule`, `duration`, `legacy`). A test checks it, and `learn-schedules --write` writes it that way.
 
 An entry has live discovery when it carries a `discovery` block: its `type` names one of the source formats [below](#reviewed-source-configuration-and-repeatable-acquisition), and the rest of the block says where and how to read it. Adding a body whose source uses a supported format needs only that block, a fixture test, and a source-review record; code never branches on an agency ID to discover meetings. Setting `follow` alone does not implement discovery: entries without a `discovery` block remain manual sources. Body-specific filters keep unrelated commissions out. Operational URLs were verified during the source review where possible; `legacy` cells remain unverified and are never fetched automatically.
 
@@ -102,6 +102,16 @@ Some agencies publish a tentative calendar of the subjects planned for their nex
 - The block is never inherited through `extends`: it belongs to the body whose agenda carries the calendar, and its `bodies` map covers the siblings.
 
 Each calendar is parsed whole by deterministic rules. If any heading, column, or quote fails, nothing of it is published, the previous calendar's previews stay current, and the run summary names the calendar. A calendar redesign therefore stops that agency's previews until its format is updated. To add an agency on a known format, add the block, a reviewed fixture under `tests/fixtures/planning-calendars/`, and a test; then run `python3 scripts/project.py worker read-planning-calendars --agency ID --dry-run`, then without `--dry-run`. A new layout needs a format module (see the rules README). After fixing a format, `--force` reads stored calendars again from their stored text (see "Fixing a format after a bad calendar" in the rules README).
+
+### Bodies that publish no minutes
+
+A body that never posts minutes, draft or approved, says so in an optional `minutes` block, with a note on why:
+
+```json
+"minutes": {"published": false, "note": "The district publishes no minutes or packet; its agendas list the minutes to approve without linking them."}
+```
+
+No source then stores a minutes link for its meetings: not a listing, a feed, or `draft-minutes`, whose fallback would otherwise link the later agenda's "Approval of minutes" item, which is not the minutes. Only `"published": false` is accepted (a body that publishes minutes needs no block), with an optional `note`. The block describes the body's own practice, so it is not inherited through `extends`. Tahoe RCD and the State Lands Commission carry it. After adding it to an entry, clear the links stored before with `tahoe-ingest clean-unpublished-minutes` (a dry run; add `--apply` to write).
 
 ### Votes from minutes
 
@@ -372,5 +382,7 @@ Run `python3 scripts/project.py worker ingest-comment-periods` and then `refresh
 
 - `youtube`: `agency`, exactly one of `channelId` (`UC…`) or `playlistId`, an `include` title pattern, and optional `exclude` and `meetingPattern` (only meetings whose title matches). A video matches the agency's meeting on the date written in its title, once that date has passed. Use a channel feed unless a playlist is known to be current: several agencies' playlists stopped years ago, and their feeds return the oldest videos. Pin the channel that actually carries meetings; several agencies' obvious channels are empty or unrelated (see the [research](../docs/research/minutes-and-recordings-sources-2026-10-27.md)).
 - `laserfiche`: `agency`, `repo`, and `folderId` of a folder of year folders whose documents are named `YYYY-MM-DD - Regular`, `- Special and Joint`, and so on.
+
+Draft minutes found through a later agenda link, in order of preference, the packet page where they begin, the minutes file the agenda attaches to the minutes item (listed by the agency's staff report rule and chosen by the date its name writes), or the agenda item itself. When a rule starts listing minutes files, `tahoe-ingest rescan-minutes-items` (dry run unless `--apply`) asks the staff report step to scan again only the meetings whose minutes item still gives an agenda-item link (see the deployment runbook).
 
 `tahoe-ingest meeting-records --dry-run` reports matches without storing them. Every entry must name a followed agency; the file is checked when the step loads it, and a test checks that every agency named anywhere in `config/` exists in the registry. It stays a separate file because it is read from the source root at run time, entry by entry in file order, and several bodies share one channel's feed.

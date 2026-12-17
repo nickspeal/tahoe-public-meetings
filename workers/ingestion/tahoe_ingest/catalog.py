@@ -57,12 +57,13 @@ def agency_catalog_path() -> Path:
 
 # Every key an agency entry may have, in the order the registry file keeps them (`registry_text`).
 AGENCY_KEYS = ("id", "name", "shortName", "page", "aliases", "extends", "follow", "meetingHost", "officialUrl", "sourceUrl", "coverageNote", "participation",
-               "participationTypes", "discovery", "agenda", "staffReports", "itemScope", "planningCalendar", "votes", "topicHints", "schedule", "duration", "legacy")
+               "participationTypes", "discovery", "agenda", "staffReports", "itemScope", "planningCalendar", "minutes", "votes", "topicHints", "schedule", "duration", "legacy")
 # What an entry says about its own body, never inherited through `extends`: its identity and public page, the decision to follow it,
 # what this website cannot show for it, how readers take part, when and how long it meets, and its research record. The rest describes the publisher's
 # website and document formats, which sibling bodies share.
-# A planning calendar belongs to the body whose agenda carries it; its `bodies` map covers sibling bodies.
-OWN_KEYS = frozenset({"id", "name", "page", "aliases", "extends", "follow", "meetingHost", "coverageNote", "participation", "planningCalendar", "schedule", "duration", "legacy"})
+# A planning calendar belongs to the body whose agenda carries it; its `bodies` map covers sibling bodies. Whether a
+# body publishes minutes (`minutes`) is its own practice too.
+OWN_KEYS = frozenset({"id", "name", "page", "aliases", "extends", "follow", "meetingHost", "coverageNote", "participation", "planningCalendar", "minutes", "schedule", "duration", "legacy"})
 
 
 def registry_text(entries: list[dict]) -> str:
@@ -127,6 +128,18 @@ def validate_page(agency: dict) -> None:
         raise ValueError(f"invalid page: {agency['id']}")
 
 
+def validate_minutes(agency: dict) -> None:
+    """``"minutes": {"published": false, "note": "..."}``: the body publishes no minutes, so no minutes link is stored
+    for its meetings (an agenda item approving them is not the minutes). Only ``published: false`` is accepted; a body
+    that publishes minutes needs no entry."""
+    if "minutes" not in agency:
+        return
+    block = agency["minutes"]
+    if not (isinstance(block, dict) and block.get("published") is False and set(block) <= {"published", "note"}
+            and ("note" not in block or (isinstance(block["note"], str) and block["note"].strip()))):
+        raise ValueError(f"invalid minutes: {agency['id']} (give \"published\": false and an optional note)")
+
+
 @lru_cache(maxsize=1)
 def agency_catalog() -> tuple[dict, ...]:
     """The validated registry, with ``extends`` resolved (see config/README.md, "Sibling bodies")."""
@@ -154,6 +167,7 @@ def agency_catalog() -> tuple[dict, ...]:
         if "coverageNote" in agency and not (isinstance(agency["coverageNote"], str) and agency["coverageNote"].strip()):
             raise ValueError(f"invalid coverageNote: {agency['id']}")
         validate_page(agency)
+        validate_minutes(agency)
         validate_discovery(agency)
         if "meetingHost" in agency:
             # Such an entry is not a body: its records name their own host, so nothing is discovered or forecast for it.

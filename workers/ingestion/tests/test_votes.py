@@ -684,6 +684,19 @@ def test_claude_reads_a_roll_call_the_parser_cannot(db):
     assert methods == {"ai"}
 
 
+def test_claude_may_give_the_singular_of_a_plural_title_the_roll_call_prints():
+    """September 8 in production: Claude answered "Councilmember" for "Councilmembers Robbins, Jinkens, and Horgan"."""
+    roll = "Present were Mayor Pro Tem Roberts, and Councilmembers Robbins, Jinkens, and Horgan Mayor Bass was present."
+    quote = "Present were Mayor Pro Tem Roberts, and Councilmembers Robbins, Jinkens, and Horgan"
+
+    def answer(title):
+        return {"attendance": [{"name": "Robbins", "title": title, "present": True, "quote": quote}]}
+    members, reason = votes.ai_attendance(answer("Councilmember"), roll)
+    assert reason is None and members[0]["title"] == "Councilmember"
+    assert votes.ai_attendance(answer("Councilmembers"), roll)[0][0]["title"] == "Councilmember"
+    assert votes.ai_attendance(answer("Commissioner"), roll)[1] == "title 'Commissioner' is not in the roll call"
+
+
 def test_the_cost_limit_defers_claude_and_a_later_run_reads_stored_text(db):
     data = variant(load(NOV3), NOV3_CONSENT_VOTE, UNREADABLE)
     store(db, data)

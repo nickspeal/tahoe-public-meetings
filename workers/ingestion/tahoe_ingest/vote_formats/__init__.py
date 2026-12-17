@@ -112,6 +112,11 @@ def singular(title: str | None) -> str | None:
     return _SINGULAR.get(title, title) if title else None
 
 
+def plurals(title: str) -> list[str]:
+    """The printed forms whose singular is ``title`` ("Councilmember" -> ["Councilmembers"])."""
+    return [plural for plural, one in _SINGULAR.items() if one == title]
+
+
 def split_names(text: str) -> list[str]:
     """The names of a printed list ("Roberts, Robbins, Jinkens, and Horgan"), never splitting inside parentheses."""
     parts, depth, current = [], 0, ""

@@ -51,7 +51,7 @@ from .evaluate_topics import AnthropicTopicModel, ModelError, USAGE_FIELDS, cost
 from .http import EndpointSkipped
 from .participation import loose
 from .staff_reports import FetchFailed, Uncertain, norm_number, read_pdf
-from .vote_formats import VOTES, agency_formats, edit_distance, member_key, records
+from .vote_formats import VOTES, agency_formats, edit_distance, member_key, plurals, records, singular
 
 PURPOSE = "votes"
 PROMPT = Path(__file__).with_name("prompts") / "vote_extraction.md"
@@ -142,9 +142,11 @@ def ai_attendance(answer: dict, block_text: str) -> tuple[list[dict] | None, str
             return None, f"quote for {entry['name']!r} is not in the roll call"
         if not _verbatim(entry["name"], loose(entry["quote"])):
             return None, f"{entry['name']!r} is not in its quote"
-        if entry.get("title") and not _verbatim(entry["title"], block):
+        title = " ".join(entry["title"].split()) if isinstance(entry.get("title"), str) and entry["title"].strip() else None
+        # The singular of a plural the roll call prints counts ("Councilmember" for "Councilmembers Robbins, …").
+        if title and not any(_verbatim(t, block) for t in [title, *plurals(title)]):
             return None, f"title {entry['title']!r} is not in the roll call"
-        members.append({"name": " ".join(entry["name"].split()), "title": entry.get("title"), "present": entry["present"],
+        members.append({"name": " ".join(entry["name"].split()), "title": singular(title), "present": entry["present"],
                         "remote": False, "satFor": None})
     if not members:
         return None, "no members"

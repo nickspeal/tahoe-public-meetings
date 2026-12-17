@@ -67,6 +67,9 @@ None. Even Douglas County's near-verbatim transcripts and TRPA's narrative minut
 
 ## Questions for the maintainer
 
+Decided on 2026-12-17 (recorded in [IDEA-021](../ideas/IDEA-021-voting-records.md)): 1 yes, 2 yes, 3 no, 4 yes, 5 agreed, 6 yes. The Legistar API is not to be queried.
+
+
 1. May items with no printed number be matched by title alone, when the title agrees with exactly one agenda item of the meeting (airport, Northstar, Lahontan)?
 2. When minutes print votes but no outcome, should the outcome be inferred from the votes (more yes than no is "passed"), or left unstated?
 3. Should a vote under an unnumbered procedural heading (approval of the agenda or minutes) be stored against the meeting with no agenda item, or keep being logged only?

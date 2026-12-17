@@ -49,7 +49,7 @@ Once South Lake Tahoe works, Opus agents survey the minutes of every other follo
 - Each agency's report: how many minutes were sampled; whether a roll call is printed and how alternates appear; how motions and votes are worded (named votes, "ayes/noes", "unanimous", counts only); how items are numbered against the agenda; how consistent the layout is across the sample; whether it matches a format another agency already uses.
 - Output: a research note ranking agencies as ready for an existing format, needing a new simple format, or too narrative for a parser, with example excerpts to use as fixtures.
 
-Formats are then added in that order, one per publishing style, each with fixtures. Legistar's API may expose roll calls directly for El Dorado and Washoe; unverified.
+Formats are then added in that order, one per publishing style, each with fixtures. Legistar's API may expose roll calls directly for El Dorado and Washoe; unverified, and not pursued (**decided** 2026-12-17: the minutes are enough).
 
 ### Deferred
 Member pages, agreement between members, votes by topic (a join with `item_topics`), a public data download, and votes read from recordings or transcripts.
@@ -65,13 +65,7 @@ Depends on `minutes_url` being set, so votes arrive when minutes do: about two w
 Fixtures built from the six sampled documents produce the expected attendance, motions, and votes, including a consent motion with per-item exceptions, a pulled item, an item with two motions, a recusal, and an absent member, with no model call. The roster after those fixtures holds each member once. A fixture with "carried unanimously" yields derived votes for the members present, and none when an unplaced departure is noted. A document with a name outside the roll call, or a tally that does not add up, records an exception; with a stubbed model, a valid answer is stored as `ai` and an invalid one stores nothing and leaves a review note. Re-running stores nothing new and calls no model. The export's query count does not grow with the archive.
 
 ## Open questions
-From the phase 3 survey ([research note](../research/minutes-vote-formats-2026-12-17.md#questions-for-the-maintainer)):
-1. May items with no printed number be matched by title alone, when the title agrees with exactly one agenda item of the meeting?
-2. When minutes print votes but no outcome, should the outcome be inferred from the votes or left unstated?
-3. Should a vote under an unnumbered procedural heading (approval of the agenda or minutes) be stored against the meeting, or keep being logged only?
-4. Should an approved copy that yields no text, or worse text than the draft, keep the draft's rows? (Proposed: yes.)
-5. OCR stays out (proposed): read drafts from packets where they exist.
-6. May one module serve several closely related layouts?
+None open. The phase 3 survey's six questions were decided on 2026-12-17 (see the update below).
 
 ## Links and updates
 - 2026-12-16: proposed after the maintainer asked to collect members' votes over time and show them under past items. Related: [decision 0025](../decisions/0025-minutes-and-recording-links.md), [IDEA-017](IDEA-017-minutes-and-recordings.md).
@@ -105,3 +99,12 @@ From the phase 3 survey ([research note](../research/minutes-vote-formats-2026-1
   - **Not readable:** Tahoe City PUD and its committee, and PCTPA (scans; the pipeline has no OCR); Tahoe RCD (no minutes published).
   - The Legistar API question is still unverified: every Legistar host returned 403 to the development environment.
   - The survey raised the six open questions above.
+- 2026-12-17: the maintainer decided the survey's questions:
+  - **Legistar API.** Not queried: El Dorado's and Washoe's minutes give enough.
+  - **Matching by title.** An item with no printed number may be matched by its title alone, when the title agrees with exactly one agenda item of the meeting.
+  - **Inferred outcomes.** When minutes print votes but no outcome, the outcome is inferred from the votes.
+  - **Procedural votes.** A vote under an unnumbered procedural heading (approval of the agenda or minutes) is not stored; it stays logged.
+  - **Approved copies.** An approved copy that yields no text, or worse text than the draft, keeps the draft's rows.
+  - **No OCR.** Drafts are read from packets where they exist.
+  - **Shared modules.** One module may serve several closely related layouts.
+  - **Next step.** The links that point at an agenda page or item instead of the minutes are being investigated before formats are added.

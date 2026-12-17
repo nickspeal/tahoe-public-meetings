@@ -1,6 +1,6 @@
 # IDEA-021: Voting records from minutes
 
-Status: building; phases 1 and 2 deployed 2026-12-16 and backfilled in production (South Lake Tahoe City Council and Planning Commission)
+Status: building; phases 1 and 2 deployed 2026-12-16 and backfilled in production (South Lake Tahoe City Council and Planning Commission); phase 3 survey done 2026-12-17, formats not yet added
 Stage: Retention
 
 ## Problem and audience
@@ -65,7 +65,13 @@ Depends on `minutes_url` being set, so votes arrive when minutes do: about two w
 Fixtures built from the six sampled documents produce the expected attendance, motions, and votes, including a consent motion with per-item exceptions, a pulled item, an item with two motions, a recusal, and an absent member, with no model call. The roster after those fixtures holds each member once. A fixture with "carried unanimously" yields derived votes for the members present, and none when an unplaced departure is noted. A document with a name outside the roll call, or a tally that does not add up, records an exception; with a stubbed model, a valid answer is stored as `ai` and an invalid one stores nothing and leaves a review note. Re-running stores nothing new and calls no model. The export's query count does not grow with the archive.
 
 ## Open questions
-None open. Phase 3's survey may raise new ones per agency.
+From the phase 3 survey ([research note](../research/minutes-vote-formats-2026-12-17.md#questions-for-the-maintainer)):
+1. May items with no printed number be matched by title alone, when the title agrees with exactly one agenda item of the meeting?
+2. When minutes print votes but no outcome, should the outcome be inferred from the votes or left unstated?
+3. Should a vote under an unnumbered procedural heading (approval of the agenda or minutes) be stored against the meeting, or keep being logged only?
+4. Should an approved copy that yields no text, or worse text than the draft, keep the draft's rows? (Proposed: yes.)
+5. OCR stays out (proposed): read drafts from packets where they exist.
+6. May one module serve several closely related layouts?
 
 ## Links and updates
 - 2026-12-16: proposed after the maintainer asked to collect members' votes over time and show them under past items. Related: [decision 0025](../decisions/0025-minutes-and-recording-links.md), [IDEA-017](IDEA-017-minutes-and-recordings.md).
@@ -92,3 +98,10 @@ None open. Phase 3's survey may raise new ones per agency.
   - Hand check against the PDFs of the August 11, August 20 (Planning Commission), August 25, October 6, and November 17 minutes, including every split vote, recusal, and consent exception in them: every stored vote matched. No wrong vote was found.
   - Format `slt-action-minutes-2`: a roll-call sentence whose period was left off before "<Title> <Name> was present|absent" is split there, and `Absent (Recused): Bass` is read as a recusal. The September 8 minutes are a fixture (`slt-council-2026-09-08.json`). Read again from stored text, they give 6 motions and 30 votes (items 7 and 15 with the mayor recused; item 15 split 3–1) and leave two exceptions open on purpose: the consent result excludes "Items 7 and 18" where item 6 was the one pulled (18 is not a consent item), and a closed session vote lists a member absent with no departure noted, outside any numbered item. Neither is guessed, and a test checks that Claude's answer for that consent block is rejected so item 6 never gets the consent votes.
 - 2026-12-16: the maintainer decided to leave the two September 8 exceptions unstored, to accept a roll-call title from Claude that is the singular of a plural the minutes print ("Councilmember" for "Councilmembers"; stored singular, as the parser stores it), and not to collect South Lake Tahoe minutes from before August for now.
+- 2026-12-17: phase 3 survey done: [research note](../research/minutes-vote-formats-2026-12-17.md), with one report per agency and fixture excerpts in [`minutes-vote-formats-2026-12-17/`](../research/minutes-vote-formats-2026-12-17/). Six Opus agents read up to five recent minutes documents for each of the 37 other agencies with a minutes link in the published export. The survey had no database access, so it read the export's links and the packets they point into.
+  - **Ready for an existing format:** none as-is. The SLT Parks and Recreation Commission needs a variant of `slt_action.py`: today's parser fails every roll call there.
+  - **New simple formats:** 32 agencies, ranked by build order. First are the labelled-list formats that name every vote: `ayes-noes-lists` (TDPUD, TTSA, TFHD, Town of Truckee), North Tahoe Fire, `legistar-minutes` (El Dorado), `granicus-vote-table` (Douglas), `trpa-ayes-nays`, IVGID, STPUD, and State Lands' voting record pages. Last are ten agencies whose minutes give only "unanimous", counts, or named dissent, so every vote would be derived.
+  - **Too narrative:** none.
+  - **Not readable:** Tahoe City PUD and its committee, and PCTPA (scans; the pipeline has no OCR); Tahoe RCD (no minutes published).
+  - The Legistar API question is still unverified: every Legistar host returned 403 to the development environment.
+  - The survey raised the six open questions above.

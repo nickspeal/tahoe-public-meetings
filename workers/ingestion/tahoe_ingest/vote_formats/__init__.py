@@ -25,7 +25,9 @@ an action prints.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib
+import json
 import pkgutil
 import re
 import unicodedata
@@ -35,7 +37,7 @@ from typing import NamedTuple
 
 from ..staff_reports import norm_number, title_overlap
 
-COMMON_KEYS = frozenset({"format", "note"})
+COMMON_KEYS = frozenset({"format", "note", "names"})
 VOTES = ("yes", "no", "abstain", "recused", "absent")
 
 
@@ -533,6 +535,49 @@ def check_config(agency: dict) -> None:
         raise ValueError(f"{where}: format {config['format']} takes no {', '.join(sorted(unknown))}")
     if "note" in config and not (isinstance(config["note"], str) and config["note"].strip()):
         raise ValueError(f"{where}: note must be non-empty text")
+    names = config.get("names", {})
+    if not isinstance(names, dict) or not all(isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip()
+                                              for k, v in names.items()):
+        raise ValueError(f"{where}: names must map a printed spelling to the member's name")
+
+
+def _name_key(name: str) -> str:
+    return member_key(name).replace(" ", "")  # "Ramierz -Thomas", "Ramierz-Thomas", and "Ramierz Thomas" alike
+
+
+def apply_names(parsed: dict, names: dict[str, str]) -> dict:
+    """The parse with each printed spelling in ``names`` (a body's ``votes.names``) replaced by the member's name.
+
+    A roll call that misprints a name ("Ramierz-Thomas" for Ramirez-Thomas) would otherwise key the roster under the
+    misprint, and a later correct spelling would become a second member. Applies to the roll call (members and whom an
+    alternate sat for), presence notes, movers, seconders, and vote names; the text and quotes stay as printed."""
+    if not names:
+        return parsed
+    wanted = {_name_key(printed): name for printed, name in names.items()}
+
+    def fix(name):
+        return wanted.get(_name_key(name), name) if isinstance(name, str) and name else name
+
+    for member in parsed.get("rollCall", {}).get("attendance") or []:
+        member["name"], member["satFor"] = fix(member["name"]), fix(member.get("satFor"))
+    for event in parsed.get("presence", []):
+        event["name"] = fix(event["name"])
+    for block in parsed.get("blocks", []):
+        for motion in block.get("motions", []):
+            motion["mover"], motion["seconder"] = fix(motion.get("mover")), fix(motion.get("seconder"))
+            for vote in motion.get("votes", []):
+                vote["name"] = fix(vote["name"])
+    return parsed
+
+
+def _bind(config: dict, fmt: VoteFormat) -> tuple[str, Callable]:
+    """The version and parse an agency uses: the format's own, or with its ``names`` applied (and named in the
+    version, so a changed list is recorded with what it read)."""
+    names = config.get("names")
+    if not names:
+        return fmt.version, fmt.parse
+    digest = hashlib.sha256(json.dumps(names, sort_keys=True).encode()).hexdigest()[:8]
+    return f"{fmt.version}+names-{digest}", lambda pages, **kw: apply_names(fmt.parse(pages, **kw), names)
 
 
 @lru_cache(maxsize=1)
@@ -542,6 +587,6 @@ def agency_formats() -> dict[str, BoundFormat]:
     found = {}
     for agency_id, agency in followed_agencies().items():
         if config := agency.get("votes"):
-            fmt = REGISTRY[config["format"]]
-            found[agency_id] = BoundFormat(agency_id, config["format"], fmt.version, config, fmt.parse)
+            version, parse = _bind(config, REGISTRY[config["format"]])
+            found[agency_id] = BoundFormat(agency_id, config["format"], version, config, parse)
     return found

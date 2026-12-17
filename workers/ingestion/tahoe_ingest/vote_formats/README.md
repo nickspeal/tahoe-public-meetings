@@ -72,6 +72,8 @@ reason so it is not downloaded again (`keptDraft` in the scan's report and in th
   is an empty list.
 - `clean_name` drops titles (`TITLES`, including "Board President" and "Co-Chair"), courtesy titles (Ms., Mr., Dr.),
   and remote markers ("(via Zoom)", "(via telephonic)", "(zoom)") from a printed name.
+- `apply_names` applies a body's `votes.names` (a misprinted spelling to the member's name) to a parse; the registry
+  binds it to the agency's format, so formats never see it.
 - `match_member` maps a printed name to a roll-call member as described above; `vote_check` uses it for every name.
 - `AgendaItems` matches a heading to the agenda; a format can use `by_title` to tell an unnumbered item heading from
   other text, and leaves the matching itself to `vote_check` by giving the heading's number as printed, or None.

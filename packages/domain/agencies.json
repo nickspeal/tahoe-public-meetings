@@ -2066,7 +2066,10 @@
       "body": "Parks and Recreation Commission"
     },
     "votes": {
-      "format": "slt-commission-action-minutes"
+      "format": "slt-commission-action-minutes",
+      "names": {
+        "Ramierz-Thomas": "Ramirez-Thomas"
+      }
     },
     "schedule": {
       "source": "configured",

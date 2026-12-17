@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from tahoe_ingest import vote_check
-from tahoe_ingest.vote_formats import REGISTRY, slt_action
+from tahoe_ingest.vote_formats import REGISTRY, agency_formats, check_config, slt_action
 
 FIXTURES = Path(__file__).resolve().parents[3] / "tests/fixtures/minutes"
 AUG19, OCT21, NOV18 = (f"slt-parks-recreation-commission-{d}" for d in ("2026-08-19", "2026-10-21", "2026-11-18"))
@@ -214,3 +214,34 @@ def test_south_lake_tahoe_s_own_format_does_not_read_these_minutes():
         data = load(name)
         result = vote_check.check(slt_action.parse(data["pages"], agenda=data["agenda_items"]), data["agenda_items"])
         assert result["motions"] == [] and [e["block"] for e in result["exceptions"]] == ["roll-call"]
+
+
+# ---- the body's names list ("votes.names") ---------------------------------------------------------------------------
+
+def test_the_registry_spells_a_misprinted_commissioner_as_she_is_named():
+    """The roll calls print "Ramierz -Thomas"; the registry's ``names`` puts Ramirez-Thomas in the roster, so a later
+    correct spelling is the same member, and the vote lines' "Ramirez Thomas" still find her."""
+    bound = agency_formats()["slt-parks-recreation-commission"]
+    assert bound.version.startswith(slt_action.COMMISSION_VERSION + "+names-")
+    for name in EXPECTED:
+        data = load(name)
+        result = vote_check.check(bound.parse(data["pages"], agenda=data["agenda_items"]), data["agenda_items"])
+        assert result["exceptions"] == []
+        assert (len(result["attendance"]), len(result["motions"]), sum(len(m["votes"]) for m in result["motions"]),
+                len(result["actions"])) == EXPECTED[name]
+        keys = {a["key"]: a["name"] for a in result["attendance"]}
+        assert keys.get("ramirezthomas") == "Ramirez-Thomas" and "ramierzthomas" not in keys
+        assert all(v["key"] != "ramierzthomas" for m in result["motions"] for v in m["votes"])
+    nov = vote_check.check(bound.parse(load(NOV18)["pages"], agenda=load(NOV18)["agenda_items"]),
+                           load(NOV18)["agenda_items"])
+    assert votes(nov["motions"][0])["ramirezthomas"] == "abstain"
+    # The text stays as printed.
+    assert "Ramierz -Thomas" in bound.parse(load(NOV18)["pages"], agenda=load(NOV18)["agenda_items"])["rollCall"]["text"]
+
+
+def test_names_must_map_a_printed_spelling_to_a_name():
+    base = {"id": "x", "votes": {"format": "slt-commission-action-minutes"}}
+    check_config({**base, "votes": {**base["votes"], "names": {"Ramierz-Thomas": "Ramirez-Thomas"}}})
+    for bad in ({"Ramierz-Thomas": ""}, ["Ramierz-Thomas"], {" ": "Ramirez-Thomas"}):
+        with pytest.raises(ValueError, match="names must map"):
+            check_config({**base, "votes": {**base["votes"], "names": bad}})

@@ -1,0 +1,242 @@
+{
+ "description": "Truckee Donner PUD draft minutes printed in the next regular meeting's CivicClerk agenda packet, page text from pdftotext -layout as staff_reports.read_pdf extracts it and the packet's stored page text keeps it (public agency document, for tests). This meeting had no minutes link in production when the fixture was made, so agenda_items come from the production agenda parser (tahoe_ingest.agenda.parse_agenda with the agency's layout) run on the meeting's CivicClerk agenda PDF, in the stored items' shape.",
+ "text_scope": "The packet pages from the first page of the minutes through the page that records the adjournment, as the votes step reads them from the stored packet text.",
+ "meeting": {
+  "id": "tdpud:175",
+  "agency_id": "tdpud",
+  "source_id": "175",
+  "title": "Regular Board Meeting- First",
+  "local_date": "2026-07-01",
+  "official_url": "https://tdpud.portal.civicclerk.com/event/175/overview",
+  "minutes_url": "https://tdpud.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1394,plainText=false)#page=41",
+  "minutes_status": "draft",
+  "minutes_note": "In the August 5, 2026 agenda packet, page 41"
+ },
+ "url": "https://tdpud.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1394,plainText=false)#page=41",
+ "sha256": "d95f07cf9f0d781ef5a0854493e198579889aa8ed94be5cac247afadd717785f",
+ "page_count": 5,
+ "agenda_items": [
+  {
+   "id": "tdpud:175:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Call to Order",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "tdpud:175:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "tdpud:175:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "tdpud:175:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Changes to the agenda",
+   "full_title": null,
+   "section": null,
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "tdpud:175:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Public Comment",
+   "full_title": null,
+   "section": null,
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "tdpud:175:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "This item provides time for Directors to comment on any item within the purview of the District.",
+   "full_title": null,
+   "section": "Director Update",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "tdpud:175:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "This item provides time for each Department to update the Board of Directors.",
+   "full_title": null,
+   "section": "Department Updates",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "tdpud:175:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "Board Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "tdpud:175:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Treasurer's Report, July 2026 Consider Approval of the Treasurer's Report for July 2026 including",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "tdpud:175:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Consideration of a Contract with Teichert Rock Products for Aggregate Materials and Asphalt Purchase",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "tdpud:175:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Consideration of a Professional Services Contract with Rincon Consultants for Required Greenhouse Gas Verification Services in Accordance with the California Air Resources Board Mandatory Greenhouse Gas Reporting Regulation.",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "tdpud:175:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Consideration of Electric Construction Services Contract with Herman Weissker, Inc for Northwoods South System Hardening Project",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "tdpud:175:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Consideration of a Construction Services Contract with Herman Weissker, Inc for the Pole and Anchor Hole Excavation on the Ski Slope System Hardening Project",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "tdpud:175:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Consideration of Authorizing the General Manager to Execute the Agreement Regarding APN# 019-770-002-000. a. Determine that the waiver of current Penalty and Interest for APN# 019",
+   "full_title": "Consideration of Authorizing the General Manager to Execute the Agreement Regarding APN# 019-770-002-000. a. Determine that the waiver of current Penalty and Interest for APN# 019- 770-002-000 agreement complies with the requirements of Government Code section 53340(f); and",
+   "section": "Action Items",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "tdpud:175:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Consideration of Authorizing the General Manager to Execute the Agreement Regarding APN# 043-010-005-000. a. Determine that the waiver of current Penalty and Interest for APN# 043",
+   "full_title": "Consideration of Authorizing the General Manager to Execute the Agreement Regarding APN# 043-010-005-000. a. Determine that the waiver of current Penalty and Interest for APN# 043- 010-005-000 agreement complies with the requirements of Government Code section 53340(f); and",
+   "section": "Action Items",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "tdpud:175:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "Closed Session Pursuant to Government Code Section 54956.9(d)(1), Conference with Legal Counsel, Existing Litigation, Kuhlemier v. TDPUD, et al., United States District Court, Eastern District of California Case No. 2-24-cv-02951-DC-AC",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "tdpud:175:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "Closed Session Pursuant to Government Code Section 54956.9(d)(1), Conference with Legal Counsel, Existing Litigation, Sanchez v. TDPUD, et al, Superior Court of the State of California, County of Nevada, Case No. CU0001910",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "tdpud:175:18",
+   "source_key": "18",
+   "number": "18",
+   "title": "Closed Session Pursuant to Government Code Section 54957 Public General Manager's Performance Plan Review",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "tdpud:175:19",
+   "source_key": "19",
+   "number": "19",
+   "title": "Conference with Real Property Negotiator (Government Code Section 54956.8) APN 049-040-024-000 Agency Negotiator: Brian Wright, General Manager",
+   "full_title": "Conference with Real Property Negotiator (Government Code Section 54956.8) APN 049-040-024-000 Agency Negotiator: Brian Wright, General Manager Negotiating Parties:Tahoe-Truckee Sanitation Agency Under negotiation: Price & Terms",
+   "section": "Closed Session",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "tdpud:175:unnumbered-20",
+   "source_key": "unnumbered-20",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 20,
+   "order": 20
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 41,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                    REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                     6:00 PM, WEDNESDAY, JULY 1, 2026\n\n1. Call to Order\nMeeting was called to order at 6:00 p.m.\n\n2. Roll Call\nDirectors Present: Jeff Bender, Steve Randall, Christa Finn, Vice President Courtney\nMurrell\n\nStaff in attendance: Brian Wright, General Manager; Mike Salmon, Chief Financial\nOfficer; Mike Swanson, Director of Electric Operations and Engineering; Chad Reed,\nWater Utility Director; Steven Poncelet, Public Information & Strategic Affairs Director;\nXander Thomassian, Network & Systems Administrator; Martina Rochefort, District\nClerk/Executive Assistant\n\nAbsent: Board President Tony Laliotis\n\n3. Pledge of Allegiance\nDirector Randall led the Pledge of Allegiance.\n\n4. Changes to the agenda\nNo changes were made to the agenda.\n\n5. Public Comment\nNo public comments were received.\n\nDIRECTOR UPDATE\n\n6.   No Director updates were given.\n\nDEPARTMENT UPDATES\n\n7.   Department updates were provided by Mike Swanson, Director of Electric\n     Engineering and Operations, Chad Reed, Water Utility Director, Steven Poncelet,\n     Public Information & Strategic Affairs Director, and Michael Salmon, Chief\n     Financial Officer.\n\nCONSENT CALENDAR\n\n8.   Board Meeting Minutes\n         Consider approval of June 3, 2026 Board Meeting Minutes\n9.   Treasurer's Report, July 2026\n         Consider Approval of the Treasurer's Report for July 2026 including:\n\n             a. Fund Balances for the Month of April 2026\n             b. Disbursements for the Month of May 2026\n\n\n                                             1\n                                                                                        Page 41 of 118"
+  },
+  {
+   "page_number": 42,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                    REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                     6:00 PM, WEDNESDAY, JULY 1, 2026\n\n10. Consideration of a Contract with Teichert Rock Products for Aggregate Materials\n    and Asphalt Purchase\n         Authorize the General Manager to execute a procurement contract and\n         associated documents with Teichert Rock Products for the purchase of\n         aggregate and asphalt materials for a total amount not to exceed $150,000.\n\n\n11. Consideration of a Professional Services Contract with Rincon Consultants for\n    Required Greenhouse Gas Verification Services in Accordance with the California\n    Air Resources Board Mandatory Greenhouse Gas Reporting Regulation.\n         Authorize the General Manager to execute a Professional Services\n         Agreement with Rincon Consultants for the required Greenhouse Gas\n         Verification Services in accordance with the California Air Resources Board’s\n         Mandatory Greenhouse Gas Reporting Regulation in the amount of $20,000,\n         plus a ten percent change order allowance of $2,000, for a total authorization\n         not to exceed $22,000.\n\nNo public comment was received.\n\n      ACTION:    Motion made by Director Bender to approve the Consent\n                 Calendar as presented, seconded by Director Randall.\n      AYES:      Bender, Randall, Finn, and Murrell\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Laliotis\n      Motion passed.\n\nACTION ITEMS\n\n12. Consideration of Electric Construction Services Contract with Herman Weissker,\n    Inc for Northwoods South System Hardening Project\n         Authorize the General Manager to execute a construction services contract\n         and associated documents with Herman Weissker Power, Inc for the Electric -\n         Northwoods South System Hardening Project in the amount of $1,595,036,\n         plus a 10% change order authorization of $159,504, for a total construction\n         contract amount not to exceed $1,754,540.\nDirector of Electric Engineering and Operations presented the item. No public\ncomment was received. Discussion was held.\n\n      ACTION:        Motion made by Director Finn to authorize the General\n                     Manager to execute a construction services contract and\n                     associated documents with Herman Weissker Power, Inc. for\n                     the Electric - Northwoods South System Hardening Project\n\n                                             2\n                                                                                      Page 42 of 118"
+  },
+  {
+   "page_number": 43,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                   REGULAR BOARD MEETING MINUTES\n         TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                    6:00 PM, WEDNESDAY, JULY 1, 2026\n\n                 in the amount of $1,595,036, plus a 10% change order\n                 authorization of $159,504, for a total construction contract\n                 amount not to exceed $1,754,540 as presented, seconded by\n                 Director Bender.\n      AYES:      Bender, Randall, Finn, and Murrell\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Laliotis\n      Motion passed.\n\n13. Consideration of a Construction Services Contract with Herman Weissker, Inc for\n    the Pole and Anchor Hole Excavation on the Ski Slope System Hardening Project\n        Authorize the General Manager to execute a construction services contract\n        and associated documents with Herman Weissker Power, Inc for Pole and\n        Anchor Hole Excavation Services in the amount of $376,349, plus a 10%\n        change order authorization of $37,635, for a total construction contract\n        budget not to exceed $413,984.\nDirector of Electric Engineering and Operations presented the item. No public\ncomment was received. Discussion was held.\n\n      ACTION:    Motion made by Director Bender to waive the minor\n                 irregularity in Herman Weissker Power, Inc’s bid for Pole\n                 and Anchor Hole Excavation Services related to exceeding\n                 the limit for Mobilization/Demobilization because it does not\n                 result in an unfair competitive advantage to Herman\n                 Weissker Power, Inc. and authorize the General Manager to\n                 execute a construction services contract and associated\n                 documents with Herman Weissker Power, Inc. for Pole and\n                 Anchor Hole Excavation Services in the amount of $376,349,\n                 plus a 10% change order authorization of $37,635, for a total\n                 construction contract budget not to exceed $413,984,\n                 seconded by Director Randall.\n      AYES:      Bender, Randall, Finn, and Murrell\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Laliotis\n      Motion passed.\nDirector Bender recused himself for financial interest from items 14 and 15 and\ndeparted the meeting at 7:05 p.m.\nGregory Maestri of Stradling Yocca Carlson & Rauth LLP joined the meeting via\nzoom.\n\n14. Consideration of Authorizing the General Manager to Execute the Agreement\n\n                                         3\n                                                                                    Page 43 of 118"
+  },
+  {
+   "page_number": 44,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                   REGULAR BOARD MEETING MINUTES\n         TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                    6:00 PM, WEDNESDAY, JULY 1, 2026\n\n    Regarding APN# 019-770-002-000.\n        a. Determine that the waiver of current Penalty and Interest for APN# 019-\n        770-002-000 agreement complies with the requirements of Government Code\n        section 53340(f); and\n        b. Authorize the General Manager to execute the Agreement regarding APN#\n        019-770-002-000; accepting full payment for all installment special tax\n        amounts past due, in exchange for waiving current Penalty and Interest\n        amounts\nMichael Salmon, Chief Financial Officer, presented the item. No public comment\nwas received. Discussion was held.\n\n      ACTION:    Motion made by Director Randall to determine the waiver of\n                 current Penalty and Interest for APN# 019- 770-002-000\n                 agreement complies with the requirements of Government\n                 Code section 53340(f); and authorize the General Manager to\n                 execute the Agreement regarding APN# 019-770-002-000,\n                 accepting full payment for all installment special tax\n                 amounts past due, in exchange for waiving current Penalty\n                 and Interest amounts as presented, seconded by Director\n                 Finn.\n      AYES:      Randall, Finn, and Murrell\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Laliotis\n      Motion passed.\n\n15. Consideration of Authorizing the General Manager to Execute the Agreement\n    Regarding APN# 043-010-005-000.\n        a. Determine that the waiver of current Penalty and Interest for APN# 043-\n        010-005-000 agreement complies with the requirements of Government Code\n        section 53340(f); and\n        b. Authorize the General Manager to execute the Agreement regarding APN#\n        043-010-005-000; accepting full payment for all installment special tax\n        amounts past due, in exchange for waiving current Penalty and Interest\n        amounts.\nMichael Salmon, Chief Financial Officer, presented the item. No public comment\nwas received.\n\n      ACTION:     Motion made by Director Finn to determine the waiver of\n                  current Penalty and Interest for APN# 043-010-005-000\n                  agreement complies with the requirements of Government\n                  Code section 53340(f); and authorize the General Manager to\n                  execute the Agreement regarding APN# 043-010-005-000,\n\n                                        4\n                                                                                 Page 44 of 118"
+  },
+  {
+   "page_number": 45,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                    REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                     6:00 PM, WEDNESDAY, JULY 1, 2026\n\n                 accepting full payment for all installment special tax\n                 amounts past due, in exchange for waiving current Penalty\n                 and Interest amounts as presented, seconded by Director\n                 Randall.\n      AYES:      Randall, Finn, and Murrell\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Laliotis\n      Motion passed.\n\nDirector Bender rejoined the meeting at 7:26 p.m.\n\nOpen Session recessed at 7:26 p.m.\n\nCLOSED SESSION\n\n16. Closed Session Pursuant to Government Code Section 54956.9(d)(1), Conference\n    with Legal Counsel, Existing Litigation, Kuhlemier v. TDPUD, et al., United States\n    District Court, Eastern District of California Case No. 2-24-cv-02951-DC-AC\n\n17. Closed Session Pursuant to Government Code Section 54956.9(d)(1), Conference\n    with Legal Counsel, Existing Litigation, Sanchez v. TDPUD, et al, Superior Court\n    of the State of California, County of Nevada, Case No. CU0001910\n\n18. Closed Session Pursuant to Government Code Section 54957 Public General\n    Manager's Performance Plan Review\n\n19. Conference with Real Property Negotiator (Government Code Section 54956.8)\n    APN 049-040-024-000\n    Agency Negotiator: Brian Wright, General Manager\n    Negotiating Parties: Tahoe-Truckee Sanitation Agency\n    Under negotiation: Price & Terms\n\nOpen Session reconvened at 10:00 p.m.\n\nNo reportable action was taken in Closed Session.\n\nADJOURNMENT\nMeeting adjourned at 10:00 p.m.\n\nTRUCKEE DONNER PUBLIC UTILITY DISTRICT\n\n\n\n\nTony Laliotis, President\n\n                                          5\n                                                                                    Page 45 of 118"
+  }
+ ]
+}

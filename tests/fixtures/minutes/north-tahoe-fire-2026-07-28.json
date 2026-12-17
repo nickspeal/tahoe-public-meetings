@@ -1,0 +1,100 @@
+{
+ "description": "North Tahoe Fire Protection District approved minutes PDF (ntfire.net), page text from staff_reports.read_pdf(url, columns=False) (public agency document, for tests). agenda_items are the meeting's stored active agenda items.",
+ "text_scope": "Every page as extracted.",
+ "meeting": {
+  "id": "north-tahoe-fire:6a626ca8d933714b4d16019d",
+  "agency_id": "north-tahoe-fire",
+  "source_id": "6a626ca8d933714b4d16019d",
+  "title": "North Tahoe Fire Board of Directors Meeting",
+  "local_date": "2026-07-28",
+  "official_url": "https://www.ntfire.net/board-minutes/regular-meeting-10-2024-eh4b6-h6edy-hnfwj-rljjp-eyhxn-h336c-66m9w-zpgg9",
+  "minutes_url": "https://www.ntfire.net/s/1-MinutesJuly-2026approved-082526.pdf",
+  "minutes_status": "approved",
+  "minutes_note": null
+ },
+ "url": "https://www.ntfire.net/s/1-MinutesJuly-2026approved-082526.pdf",
+ "sha256": "ef7c9e9d9bcda898d6b8978bd6144e2910135ff2d3b8ad8dadc1afabda043a87",
+ "page_count": 2,
+ "agenda_items": [
+  {
+   "id": "north-tahoe-fire:6a626ca8d933714b4d16019d:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Call to Order/Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "north-tahoe-fire:6a626ca8d933714b4d16019d:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Additions to Agenda/Approval of Agenda",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "north-tahoe-fire:6a626ca8d933714b4d16019d:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "north-tahoe-fire:6a626ca8d933714b4d16019d:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Public Comment",
+   "full_title": null,
+   "section": null,
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "north-tahoe-fire:6a626ca8d933714b4d16019d:5.a",
+   "source_key": "5.a",
+   "number": "5.a",
+   "title": "Pursuant to Government Code Section 54956.9(d)(2), conference with Legal Counsel - exposure to litigation, one case",
+   "full_title": null,
+   "section": "Closed Session Items",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "north-tahoe-fire:6a626ca8d933714b4d16019d:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "Report from Closed Session",
+   "full_title": null,
+   "section": null,
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "north-tahoe-fire:6a626ca8d933714b4d16019d:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "Adjournment",
+   "full_title": null,
+   "section": null,
+   "item_order": 7,
+   "order": 7
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                   NORTH TAHOE FIRE PROTECTION DISTRICT\n                       Regular Meeting of the Board of Directors\n                        NTFPD Station 51 Public Safety Center\n                                 222 Fairway Drive\n                                Tahoe City, California\n\n                                                Tuesday\n                                       July 28, 2026 – 3:00 p.m.\n\n                                                 MINUTES\nRemote Telephonic Location\n\n1644 Cerca Blanca Place\nEl Cajon, CA 92019\n\n1.      Call to Order - The meeting was called to order at 3:01 p.m. by Vice President Doyle.\n\n        Roll Call\n\n              Attending:\n              Board Present\n              Directors Baffone (via telephonic), Doyle, Kromydas, and Ragan. A quorum was\n              established.\n\n              Staff Present\n              Legal Counsel Steve Gross\n              Fire Chief Steve Leighton\n              Division Chief Alan Whisler\n              Division Chief Brent Armstrong\n              Director of Finance and Administration Kim Eason\n              Administrative Assistant II/Clerk of the Board Melissa Betty\n\n              Public\n              None\n\n2.      Additions to Agenda/Approval of Agenda\n\n        There was no public comment.\n\n        Upon motion by Director Kromydas, seconded by Director Ragan, the Board approved\n        the Agenda as presented. A roll call vote was taken. The vote was four in favor:\n\n        Ayes:             Directors Baffone (via telephonic), Doyle, Kromydas, and Ragan\n        Noes:             None\n        Abstain:          None\n        Absent:           Director Fielding\n\n\n\nNorth Tahoe Fire Protection District – July 28, 2026 Minutes                               Page 1\n"
+  },
+  {
+   "page_number": 2,
+   "text": "3.      Pledge of Allegiance – Director Ragan led the pledge of allegiance.\n\n4.      Public Comment – There was no public comment.\n\nThere was no Public Comment on the Closed Session item.\n\nClosed session began at 3:04 p.m.\n\n 5.     CLOSED SESSION\n\n        a. Pursuant to Government Code Section 54956.9(d)(2), conference with Legal Counsel\n           - exposure to litigation, one case\n\nClosed session ended at 5:06 p.m., and the open session was re-opened.\n\n 6.     Report of action taken in closed session\n\nThere was no reportable action taken in closed session.\n\n 7.     Adjournment\n\nThere being no further business to come before the Board, the meeting was adjourned by Vice\nPresident Doyle at 5:09 p.m.\n\n\n\n\nNorth Tahoe Fire Protection District – July 28, 2026 Minutes                            Page 2\n"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "description": "Truckee Donner PUD draft minutes printed in the next regular meeting's CivicClerk agenda packet, page text from pdftotext -layout as staff_reports.read_pdf extracts it and the packet's stored page text keeps it (public agency document, for tests). agenda_items are the meeting's stored active agenda items.",
+ "text_scope": "The packet pages from the first page of the minutes through the page that records the adjournment, as the votes step reads them from the stored packet text.",
+ "meeting": {
+  "id": "tdpud:178",
+  "agency_id": "tdpud",
+  "source_id": "178",
+  "title": "Regular Board Meeting- First",
+  "local_date": "2026-10-07",
+  "official_url": "https://tdpud.portal.civicclerk.com/event/178/overview",
+  "minutes_url": "https://tdpud.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1409,plainText=false)#page=220",
+  "minutes_status": "draft",
+  "minutes_note": "In the November 4, 2026 agenda packet, page 220"
+ },
+ "url": "https://tdpud.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1409,plainText=false)#page=220",
+ "sha256": "70aac532d2e1ffb36abe61c36a3af6e15f0c04ef66936e5bedd8c4cc2b291b79",
+ "page_count": 5,
+ "agenda_items": [
+  {
+   "id": "tdpud:178:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Call to Order",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "tdpud:178:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "tdpud:178:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "tdpud:178:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Changes to the agenda",
+   "full_title": null,
+   "section": null,
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "tdpud:178:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Public Comment",
+   "full_title": null,
+   "section": null,
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "tdpud:178:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "This item provides time for Directors to comment on any item within the purview of the District.",
+   "full_title": null,
+   "section": "Director Update",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "tdpud:178:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "This item provides time for each Department to update the Board of Directors.",
+   "full_title": null,
+   "section": "Department Updates",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "tdpud:178:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "District's Workforce Vacancies, Recruitment, and Retention Efforts",
+   "full_title": null,
+   "section": "Public Hearing",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "tdpud:178:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Treasurer's Report, October 2026",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "tdpud:178:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Consideration for the Board to Reschedule the Electric System Master Plan CEQA Public Hearing to November 4, 2026",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "tdpud:178:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Board Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "tdpud:178:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Consideration of a Recruiting Services Contract for Electrical Engineering Manager",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "tdpud:178:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Adopt Resolution 2026-16 approving the submission and attesting to the veracity of the 2025 Power Source Disclosure (PSD) Report and Power Content Label (PCL)",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "tdpud:178:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "Consideration of Adoption of Resolution No. 2026-17 Approving the 2026 Physical Security Plan",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "tdpud:178:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Consideration for Designation of Labor Negotiators for the General Manager's Employment Contract",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "tdpud:178:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "Martis Valley Groundwater Management Plan Water Year 2024 and 2025 Annual Reports",
+   "full_title": null,
+   "section": "Workshop",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "tdpud:178:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "Closed session pursuant to Government Code Section 54957(a): Consultation with General Manager to Review Critical Infrastructure Information",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "tdpud:178:unnumbered-18",
+   "source_key": "unnumbered-18",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 18,
+   "order": 18
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 220,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                      REGULAR BOARD MEETING MINUTES\n           TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                    6:00 PM, WEDNESDAY, OCTOBER 7, 2026\n\n1. Call to Order\nMeeting was called to order at 6:01 p.m.\n\n2. Roll Call\nDirectors Present: Jeff Bender, Steve Randall, Christa Finn, Vice President Courtney\nMurrell, Board President Tony Laliotis\n\nStaff in attendance: Brian Wright, General Manager; Mike Salmon, Chief Financial\nOfficer; Mike Swanson, Director of Electric Operations and Engineering; Chad Reed,\nWater Utility Director; Steven Poncelet, Public Information & Strategic Affairs Director;\nJillian Steward, Director of Human Resources & Risk Manager; Steven Keates, Utilities\nResource Strategies Manager; Trey Griffin, Senior Network & Systems Administrator;\nAlex Spychalsky, Communications Program Manager; Martina Rochefort, District\nClerk/Executive Assistant\n\nOther: Steve Gross, General Counsel\n\n3. Pledge of Allegiance\nDirector Finn led the Pledge of Allegiance.\n\n4. Changes to the agenda\nAction item 14 will be heard after Closed Session.\n\n5. Public Comment\nPublic comment was received from Roger Rintala.\n\nDIRECTOR UPDATE\n\n6.   Director Finn recently attended a CTA meeting, NCPA Annual Conference,\n     candidate forum. Vice President Murrell attended the UAMPS Annual Meeting in\n     late August. She also attended the PUD Appreciation Week staff meeting.\n     President Laliotis acknowledged Staff Appreciation Week and thanked staff.\nPresident Laliotis reported out from the September 8, 2026 Special Board Meeting,\nClosed Session item number 4 – Existing Litigation - Sanchez v. TDPUD, et al, Superior\nCourt of the State of California, County of Nevada, Case No. CU0001910.\nDuring that closed session item, all three Board members present, Directors Finn,\nRandall, and Laliotis voted to approve a motion to approve a settlement agreement with\nMs. Sanchez and authorized the General Manager to sign it.\nSubsequent to the Board Meeting, Ms. Sanchez agreed to the terms of the settlement\nagreement, which was fully executed by the parties on September 15, 2026.\nThe substance of the settlement agreement includes the following provisions:\n       a.    The settlement agreement is a compromise and settlement of disputed\nclaims and does not constitute an admission of liability or violation of any law or right or\n\n                                              1\n\n                                                                                         Page 220 of 276"
+  },
+  {
+   "page_number": 221,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                      REGULAR BOARD MEETING MINUTES\n           TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                    6:00 PM, WEDNESDAY, OCTOBER 7, 2026\n\nobligation owed to Sanchez. The parties entered into the agreement merely to avoid\nfurther litigation.\n\n      b.      Sanchez agreed to: (1) resign from her employment with the District; (ii)\nrelease and discharge all claims, lawsuits, and liabilities against the defendants; and (iii)\ndismiss her lawsuit with prejudice.\n\n      c.     The District agreed to: (i) pay $350,000.00 to Sanchez (the District’s\ninsurance program paid $300,000.00 of the settlement); (ii) pay Sanchez’s COBRA\npremiums for up to six months; and (iii) provide a neutral reference to Sanchez’s\nprospective employers.\n\nDEPARTMENT UPDATES\n\n7.   Department updates were received from Chad Reed, Water Utility Director, Mike\n     Swanson, Director of Electric Operations and Engineering, Alex Spychalsky,\n     Communications Program Manager, Jillian Steward, Director of Human Resources\n     and Risk Management, Michael Salmon, Chief Financial Officer, Martina\n     Rochefort, District Clerk/Executive Assistant and Brian Wright, General Manager.\n\nPUBLIC HEARING\n\n8.   District's Workforce Vacancies, Recruitment, and Retention Efforts\n         a.) Conduct a Public Hearing regarding the District's Workforce Vacancies,\n         Recruitment, and Retention Efforts in compliance with AB 2561; and\n\n         b.) Provide feedback to staff\n\nPublic Hearing opened at 6:57 p.m.\n\nDirector of Human Resources and Risk Management presented the item. No public\ncomment was received.\n\nPublic Hearing closed at 7:01 p.m.\n\nDiscussion was held.\n\nCONSENT CALENDAR\n\n9.   Treasurer's Report, October 2026\n         Approve the Treasurer's Report for October 2026 which includes:\n\n           a. Fund Balances for the Month of July 2026\n           b. Disbursements for the Month of August 2026\n10. Consideration for the Board to Reschedule the Electric System Master Plan CEQA\n\n                                              2\n\n                                                                                         Page 221 of 276"
+  },
+  {
+   "page_number": 222,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                   6:00 PM, WEDNESDAY, OCTOBER 7, 2026\n\n    Public Hearing to November 4, 2026\n\n         Reschedule the Electric System Master Plan CEQA Public Hearing from\n         October 7, 2026, to November 4, 2026, at 6:00pm, or as soon thereafter, to\n         receive public comment on the Proposed Negative Declaration.\n\n11. Board Meeting Minutes\n         Consider approval of the September 2, 2026 Regular Meeting and September\n         8, 2026 Special Meeting Minutes.\n\n12. Consideration of a Recruiting Services Contract for Electrical Engineering\n    Manager\n         Authorize the General Manager to execute a professional services contract for\n         executive recruitment services with Alliance Resource Consulting, Inc. in the\n         amount of $38,000, plus a 10% change order authorization, for a total not to\n         exceed $41,800.\nDirector Randall requested to pull item 12. No public comment was received.\n\n      ACTION:    Motion made by Director Bender to approve Consent\n                 Calendar items 9, 10, and 11 as presented, seconded by\n                 Director Murrell.\n      AYES:      Bender, Randall, Finn, Murrell, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    none\n      Motion passed.\n\nDiscussion was held on item 12 Consideration of Recruiting Services Contract for\nElectrical Engineering Manager. No public comment was received.\n\n      ACTION:    Motion made by Director Randall to approve Consent\n                 Calendar item 12 – Consideration of a Recruiting Services\n                 Contract for Electrical Engineering Manager as presented,\n                 seconded by Director Bender.\n      AYES:      Bender, Randall, Finn, Murrell, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    none\n      Motion passed.\n\nACTION ITEMS\n\n13. Adopt Resolution 2026-16 approving the submission and attesting to the veracity\n    of the 2025 Power Source Disclosure (PSD) Report and Power Content Label\n    (PCL)\n\n                                           3\n\n                                                                                      Page 222 of 276"
+  },
+  {
+   "page_number": 223,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                   6:00 PM, WEDNESDAY, OCTOBER 7, 2026\n\n        Adopt Resolution 2026-16 approving the submission and attesting to the\n        veracity of the 2025 Power Source Disclosure (PSD) Report and Power\n        Content Label (PCL).\nSteven Keates, Utilities Resource Strategies Manager, presented the item. No public\ncomment was received. Discussion was held.\n\n      ACTION:    Motion made by Director Finn to adopt Resolution 2026-16\n                 approving the submission and attesting to the veracity of\n                 the 2025 Power Source Disclosure Report and Power\n                 Content Label as presented, seconded by Director Murrel\n      AYES:      Bender, Randall, Finn, Murrell, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    none\n      Motion passed.\n\nItem 14 was heard after Closed Session.\n\n15. Consideration for Designation of Labor Negotiators for the General Manager's\n    Employment Contract\n         Appoint two members of the District's Board of Directors to serve as\n         negotiators for the General Manager's Employment Contract\n\nDirector of Human Resources and Risk Management presented the item. No public\ncomment was received. Discussion was held.\n\n      ACTION:    Motion made by Director Finn to appoint President Laliotis\n                 and Vice President Murrell as Labor Negotiators for the\n                 General Manager’s Employment Contract, seconded by\n                 Director Randall.\n      AYES:      Bender, Randall, Finn, Murrell, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    none\n      Motion passed.\n\nWORKSHOP\n\n16. Martis Valley Groundwater Management Plan Water Year 2024 and 2025 Annual\n    Reports\n         Receive this report and provide input and direction to staff.\nSteven Poncelet, Public Information and Strategic Affairs Director, presented the report.\nDiscussion was held.\n\n\n                                            4\n\n                                                                                     Page 223 of 276"
+  },
+  {
+   "page_number": 224,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                   6:00 PM, WEDNESDAY, OCTOBER 7, 2026\n\nOpen Session recessed at 7:49 p.m.\n\nCLOSED SESSION\n\n17. Closed session pursuant to Government Code Section 54957(a): Consultation with\n    General Manager to Review Critical Infrastructure Information\n\nOpen Session reconvened at 8:30 p.m.\n\nNo reportable action was taken in Closed Session.\n\nItem 14 was heard next.\n\n14. Consideration of Adoption of Resolution No. 2026-17 Approving the 2026 Physical\n     Security Plan\n          Adopt Resolution No. 2026-17 approving the 2026 Physical Security Plan and\n          authorize the General Manager or designee to provide the required notice of\n          adoption and program review documentation to the California Public Utilities\n          Commission Safety and Enforcement Division.\nDirector of Electric Engineering and Operations presented the item. No public comment\nwas received. Discussion was held.\n\n       ACTION:   Motion made by Director Bender to adopt Resolution 2026-\n                 17 approving the 2026 Physical Security Plan and authorize\n                 the General Manager or designee to provide the required\n                 notice of adoption and program review documentation to\n                 the California Public Utilities Commission, Safety and\n                 Enforcement Division as presented, seconded by Director\n                 Murrell.\n      AYES:      Bender, Randall, Finn, Murrell, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    none\n      Motion passed.\n\nADJOURNMENT\nMeeting adjourned at 8:34 p.m.\n\n\n\n\n                                          5\n\n                                                                                  Page 224 of 276"
+  }
+ ]
+}

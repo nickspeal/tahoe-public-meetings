@@ -1,0 +1,280 @@
+{
+ "description": "Truckee Donner PUD draft minutes printed in the next regular meeting's CivicClerk agenda packet, page text from pdftotext -layout as staff_reports.read_pdf extracts it and the packet's stored page text keeps it (public agency document, for tests). This meeting had no minutes link in production when the fixture was made, so agenda_items come from the production agenda parser (tahoe_ingest.agenda.parse_agenda with the agency's layout) run on the meeting's CivicClerk agenda PDF, in the stored items' shape.",
+ "text_scope": "The packet pages from the first page of the minutes through the page that records the adjournment, as the votes step reads them from the stored packet text.",
+ "meeting": {
+  "id": "tdpud:177",
+  "agency_id": "tdpud",
+  "source_id": "177",
+  "title": "Regular Board Meeting- First",
+  "local_date": "2026-09-02",
+  "official_url": "https://tdpud.portal.civicclerk.com/event/177/overview",
+  "minutes_url": "https://tdpud.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1405,plainText=false)#page=46",
+  "minutes_status": "draft",
+  "minutes_note": "In the October 7, 2026 agenda packet, page 46"
+ },
+ "url": "https://tdpud.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1405,plainText=false)#page=46",
+ "sha256": "e9199db4417e68f6e25e4d5480a0291cb68ba12260566f8c40003f54499e65c3",
+ "page_count": 7,
+ "agenda_items": [
+  {
+   "id": "tdpud:177:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Call to Order",
+   "full_title": null,
+   "section": null,
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "tdpud:177:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Roll Call",
+   "full_title": null,
+   "section": null,
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "tdpud:177:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Pledge of Allegiance",
+   "full_title": null,
+   "section": null,
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "tdpud:177:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Changes to the agenda",
+   "full_title": null,
+   "section": null,
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "tdpud:177:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "Public Comment",
+   "full_title": null,
+   "section": null,
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "tdpud:177:6",
+   "source_key": "6",
+   "number": "6",
+   "title": "This item provides time for Directors to comment on any item within the purview of the District.",
+   "full_title": null,
+   "section": "Director Update",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "tdpud:177:7",
+   "source_key": "7",
+   "number": "7",
+   "title": "This item provides time for each Department to update the Board of Directors.",
+   "full_title": null,
+   "section": "Department Updates",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "tdpud:177:8",
+   "source_key": "8",
+   "number": "8",
+   "title": "Consideration of Adopting Resolution 2026-15 Authorizing Staff and Special Counsel to Proceed with the Foreclosure Process on all Parcels with Delinquent Assessments within the CFDs as Required by Bond Covenant.",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "tdpud:177:9",
+   "source_key": "9",
+   "number": "9",
+   "title": "Treasurer's Report, September 2026",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "tdpud:177:10",
+   "source_key": "10",
+   "number": "10",
+   "title": "Board Meeting Minutes",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "tdpud:177:11",
+   "source_key": "11",
+   "number": "11",
+   "title": "Consideration to Schedule a Public Hearing on the District's Workforce Vacanies, Recruitment and Retention Efforts",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "tdpud:177:12",
+   "source_key": "12",
+   "number": "12",
+   "title": "Public request for Board of Directors to revise to District Code, Title 7",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "tdpud:177:13",
+   "source_key": "13",
+   "number": "13",
+   "title": "Consideration of Approval of the 2026 Wildfire Mitigation Plan",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 13,
+   "order": 13
+  },
+  {
+   "id": "tdpud:177:14",
+   "source_key": "14",
+   "number": "14",
+   "title": "2026 Mid-Year Financial Update",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 14,
+   "order": 14
+  },
+  {
+   "id": "tdpud:177:15",
+   "source_key": "15",
+   "number": "15",
+   "title": "Consideration of the Donner Trails Tank Rehabilitation and Interior Coating Contract",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 15,
+   "order": 15
+  },
+  {
+   "id": "tdpud:177:16",
+   "source_key": "16",
+   "number": "16",
+   "title": "Consideration of the Martis Woods Hydropneumatic Pump Station Construction Contract",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 16,
+   "order": 16
+  },
+  {
+   "id": "tdpud:177:17",
+   "source_key": "17",
+   "number": "17",
+   "title": "Consideration of the Sitzmark Hydropneumatic Pump Station Construction Contract",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 17,
+   "order": 17
+  },
+  {
+   "id": "tdpud:177:18",
+   "source_key": "18",
+   "number": "18",
+   "title": "Consideration for the Board to Approve the CEQA Initial Study and Authorize Circulation of the Proposed Negative Declaration for the Electric System Master Plan",
+   "full_title": "Consideration for the Board to Approve the CEQA Initial Study and Authorize Circulation of the Proposed Negative Declaration for the Electric System Master Plan Staff recommends the following actions",
+   "section": "Action Items",
+   "item_order": 18,
+   "order": 18
+  },
+  {
+   "id": "tdpud:177:19",
+   "source_key": "19",
+   "number": "19",
+   "title": "Consideration of Approval of the 2026 First Option Year for Material Purchase and Services Agreement with Gridware Line Sensors",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 19,
+   "order": 19
+  },
+  {
+   "id": "tdpud:177:20",
+   "source_key": "20",
+   "number": "20",
+   "title": "Consideration of Increase to VIP Powerline Corp. Electric Utility Construction Services Contract",
+   "full_title": null,
+   "section": "Action Items",
+   "item_order": 20,
+   "order": 20
+  },
+  {
+   "id": "tdpud:177:21",
+   "source_key": "21",
+   "number": "21",
+   "title": "Truckee Donner PUD Customer Survey Results",
+   "full_title": null,
+   "section": "Workshop",
+   "item_order": 21,
+   "order": 21
+  },
+  {
+   "id": "tdpud:177:22",
+   "source_key": "22",
+   "number": "22",
+   "title": "Closed Session Pursuant to Government Code Section 54956.9(d)(1), Conference with Legal Counsel, Existing Litigation, Sanchez v. TDPUD, et al, Superior Court of the State of California, County of Nevada, Case No. CU0001910",
+   "full_title": null,
+   "section": "Closed Session",
+   "item_order": 22,
+   "order": 22
+  },
+  {
+   "id": "tdpud:177:unnumbered-23",
+   "source_key": "unnumbered-23",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 23,
+   "order": 23
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 46,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                  6:00 PM, WEDNESDAY, SEPTEMBER 2, 2026\n\n1. Call to Order\nMeeting was called to order at 6:00 p.m.\n\n2. Roll Call\nDirectors Present: Steve Randall, Christa Finn, Board President Tony Laliotis\n\nStaff in attendance: Brian Wright, General Manager; Scott Crow, Assistant General\nManager/Chief Information Officer; Mike Salmon, Chief Financial Officer; Mike\nSwanson, Director of Electric Operations and Engineering; Chad Reed, Water Utility\nDirector; Steven Poncelet, Public Information & Strategic Affairs Director; Jillian\nSteward, Director of Human Resources & Risk Manager; Trey Griffin, Senior Network &\nSystems Administrator; Alex Spychalsky, Communications Program Manager; Martina\nRochefort, District Clerk/Executive Assistant\n\nOther: Steve Gross, General Counsel\n\nAbsent: Director Jeff Bender, Vice President Courtney Murrell\n\n3. Pledge of Allegiance\nDirector Finn led the Pledge of Allegiance.\n\n4. Changes to the agenda\nNo changes were made to the agenda.\n\n5. Public Comment\nNo oral public comment was received. Written public comment was received from Eric\nSutton.\n\nDIRECTOR UPDATE\n\n6.   Director Finn and President Laliotis attended the Wildfire Safety Advisory Board\n     (WSAB) Meeting on Tuesday. WSAB was very appreciative and impressed with\n     the job the District is doing. President Laliotis thanked the crews for their work out\n     in Sierra Meadows and staff for their communications during the Hawk Fire.\n\nDEPARTMENT UPDATES\n\n7.   Department updates were received from Mike Swanson, Director of Electric\n     Operations and Engineering; Chad Reed, Water Utility Director; Mike Salmon,\n     Chief Financial Officer; Alex Spychalsky, Communications Program Manager;\n     Jillian Steward, Director of Human Resources and Risk Management; and Martina\n     Rochefort, District Clerk/Executive Assistant.\n\nCONSENT CALENDAR\n\n8.   Consideration of Adopting Resolution 2026-15 Authorizing Staff and Special\n     Counsel to Proceed with the Foreclosure Process on all Parcels with Delinquent\n\n                                              1\n                                                                                         Page 46 of 119"
+  },
+  {
+   "page_number": 47,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                  6:00 PM, WEDNESDAY, SEPTEMBER 2, 2026\n\n     Assessments within the CFDs as Required by Bond Covenant.\n        a. Adopt foreclosure Resolution 2026-15 authorizing staff and special\n        counsel to proceed with the foreclosure process on all parcels with delinquent\n        assessments within the CFDs as required by Bond covenant; and\n        b. Authorize the General Manager to execute a contract for legal services\n        with Stradling, Yocca, Carlson, & Rauth for their work relating to the\n        foreclosure on delinquent parcels.\n\n9.   Treasurer's Report, September 2026\n         Approve the Treasurer's Report for September 2026 which includes:\n\n             a. Fund Balances for the Month of June 2026\n             b. Disbursements for the Month of July 2026\n             c. Delinquent accounts receivable write-offs in accordance with District\n                Code section 3.12.020\n             d. Semi-annual financial statements in accordance with District Code\n                section 3.16.030.7 (F)\n\n10. Board Meeting Minutes\n         Consider approval of the August 5, 2026 Regular Meeting Minutes\n\n11. Consideration to Schedule a Public Hearing on the District's Workforce\n    Vacancies, Recruitment and Retention Efforts\n         Schedule a Public Hearing for October 7, 2026 at 6:00pm or as soon\n         thereafter, to provide information to the public regarding the District's\n         workforce vacancies, recruitment, and retention efforts, receive and consider\n         public input and provide direction to staff.\n\nNo public comment was received.\n\n      ACTION:    Motion made by Director Finn to approve the Consent\n                 Calendar as presented, seconded by Director Randall.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\nACTION ITEMS\n\n12. Public request for Board of Directors to revise to District Code, Title 7\n         Receive and review public request for consideration of revisions or waiver to\n         District Code Title 7 and provide direction to staff.\n\n                                             2\n                                                                                         Page 47 of 119"
+  },
+  {
+   "page_number": 48,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                  6:00 PM, WEDNESDAY, SEPTEMBER 2, 2026\n\nBrian Wright, General Manager, presented the item. Mike Nethersole of MD\nConstruction and Ciro and Katie Mancuso of Pioneer East Development provided\ncomment. Discussion was held. No additional public comment was received.\n\n      ACTION:    Motion made by Director Randall to deny the request by the\n                 applicant to change District Code – Title 7 Electric Service,\n                 seconded by Director Finn.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\n13. Consideration of Approval of the 2026 Wildfire Mitigation Plan\n         Approve the Truckee Donner Public Utility District 2026 Wildfire Mitigation\n         Plan in substantially the same form presented, and direct staff to submit the\n         Plan to the Wildfire Safety Advisory Board by October 2, 2026.\nLaura Manz of LJ Manz Consulting, Inc., Independent Evaluator, joined the meeting via\nzoom.\nDirector of Electric Operations & Engineering presented the item. No public comment\nwas received. Discussion was held.\n\n      ACTION:    Motion made by Director Finn to approve the Truckee\n                 Donner Public Utility District 2026 Wildfire Mitigation Plan in\n                 substantially the same form presented, and direct staff to\n                 submit the Plan to the Wildfire Safety Advisory Board by\n                 October 2, 2026, seconded by Director Randall.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\n14. 2026 Mid-Year Financial Update\n         Accept and direct staff to file the 2026 mid-year financial update.\nCFO presented the item. No public comment was received. Discussion was held.\n\n      ACTION:       Motion made by Director Randall to accept report as\n                    presented, seconded by Director Finn.\n      AYES:         Randall, Finn, Laliotis\n      NAYS:         none\n      ABSTAIN:      none\n\n                                            3\n                                                                                         Page 48 of 119"
+  },
+  {
+   "page_number": 49,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                  6:00 PM, WEDNESDAY, SEPTEMBER 2, 2026\n\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\n15. Consideration of the Donner Trails Tank Rehabilitation and Interior Coating\n    Contract\n        Authorize the General Manager to execute a construction services contract\n        and associated documents with Olympus and Associates, Inc. for the Donner\n        Trails Tank No. 2 Interior Coating Rehabilitation project in an amount of\n        $202,250, plus a ten percent change order allowance of $20,225, for a total\n        authorization not to exceed $222,475.\n\nNeil Kaufman, Water System Engineer, presented the item. No public comment was\nreceived. Discussion was held.\n\n      ACTION:    Motion made by Director Finn to authorize the General\n                 Manager to execute a construction services contract and\n                 associated documents with Olympus and Associates, Inc.\n                 for the Donner Trails Tank No. 2 Interior Coating\n                 Rehabilitation project in an amount of $202,250, plus a ten\n                 percent change order allowance of $20,225, for a total\n                 authorization not to exceed $222,475, seconded by Director\n                 Randall.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\n\n16. Consideration of the Martis Woods Hydropneumatic Pump Station Construction\n    Contract\n        Authorize the General Manager to execute a construction services contract\n        and associated document for the Martiswoods Hydropneumatic Pump Station\n        to M3 Construction in an amount of $2,835,900, plus a ten percent change\n        order allowance of $283,590, for a total authorization not to exceed\n        $3,119,490.\n\nWater System Engineer presented the item. No public comment was received.\nDiscussion was held.\n\n      ACTION:      Motion made by Director Finn to authorize the General\n                   Manager to execute a construction services contract and\n                   associated documents for the Martiswoods Hydropneumatic\n                   Pump Station to M3 Construction in an amount of\n\n                                           4\n                                                                                  Page 49 of 119"
+  },
+  {
+   "page_number": 50,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                  6:00 PM, WEDNESDAY, SEPTEMBER 2, 2026\n\n                 $2,835,900, plus a ten percent change order allowance of\n                 $283,590, for a total authorization not to exceed $3,119,490,\n                 seconded by Director Randall.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\n17. Consideration of the Sitzmark Hydropneumatic Pump Station Construction\n    Contract\n         Authorize the General Manager to execute a construction services contract\n         and associated documents with Ruppert Inc. for the Sitzmark Hydropneumatic\n         Pump Station Replacement project in an amount of $1,332,466, plus a ten\n         percent change order allowance of $133,247, for a total authorization not to\n         exceed $1,465,713.\nWater System Engineer presented the item. No public comment was received.\nDiscussion was held.\n\n      ACTION:    Motion made by Director Randall to authorize the General\n                 Manager to execute a construction services contract and\n                 associated documents with Ruppert Inc. for the Sitzmark\n                 Hydropneumatic Pump Station Replacement project in an\n                 amount of $1,332,466, plus a ten percent change order\n                 allowance of $133,247, for a total authorization not to exceed\n                 $1,465,713, seconded by Director Finn.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\n18. Consideration for the Board to Approve the CEQA Initial Study and Authorize\n    Circulation of the Proposed Negative Declaration for the Electric System Master\n    Plan\n         Staff recommends the following actions:\n            A. Approve the Electric System Master Plan CEQA Initial Study\n            B. Authorize circulation of the Proposed Negative Declaration for public\n                 review\n            C. Schedule a Public Hearing for October 7, 2026 at 6:00pm, or as soon\n                 thereafter, to receive public comment on the Proposed Negative\n                 Declaration\n\nDirector of Electric Operations & Engineering presented the item. No public comment\n\n\n                                          5\n                                                                                       Page 50 of 119"
+  },
+  {
+   "page_number": 51,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                  6:00 PM, WEDNESDAY, SEPTEMBER 2, 2026\n\nwas received. Discussion was held.\n\n      ACTION:    Motion made by Director Randall to approve the Electric\n                 System Master Plan CEQA Initial Study, authorize circulation\n                 of the Proposed Negative Declaration for public review and\n                 schedule a public hearing for October 7, 2026 at 6:00 p.m. or\n                 as soon thereafter, to receive public comment on the\n                 Proposed Negative Declaration, seconded by Director Finn.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\n19. Consideration of Approval of the 2026 First Option Year for Material Purchase and\n    Services Agreement with Gridware Line Sensors\n         Authorize the General Manager to execute a Material Purchase and Service\n         Agreement and associated documents with Gridware for electric utility\n         distribution system line sensors and associated services in an amount not-to-\n         exceed $950,000, plus applicable taxes and shipping\n\nDirector of Electric Operations & Engineering presented the item. No public comment\nwas received. Discussion was held.\n\n      ACTION:    Motion made by Director Finn to authorize the General\n                 Manager to execute a Material Purchase and Service\n                 Agreement and associated documents with Gridware for\n                 electric utility distribution system line sensors and\n                 associated services in an amount not-to-exceed $950,000,\n                 plus applicable taxes and shipping, seconded by Director\n                 Randall.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\nMeeting recessed at 9:03 p.m.\nMeeting reconvened at 9:12 p.m.\n\n20. Consideration of Increase to VIP Powerline Corp. Electric Utility Construction\n    Services Contract\n         Authorize the General Manager to increase the total not-to-exceed amount for\n         the Electric Utility Construction Services contract with VIP Powerline Corp. in\n\n                                           6\n                                                                                      Page 51 of 119"
+  },
+  {
+   "page_number": 52,
+   "text": "TRUCKEE DONNER PUBLIC UTILITY DISTRICT\n                     REGULAR BOARD MEETING MINUTES\n          TDPUD BOARD ROOM, 11570 DONNER PASS ROAD, TRUCKEE, CA\n                  6:00 PM, WEDNESDAY, SEPTEMBER 2, 2026\n\n         the amount of $200,000, increasing the new total not-to-exceed amount to\n         $1,300,000.\n\nDirector of Electric Operations & Engineering presented the item. No public comment\nwas received. Discussion was held.\n\n      ACTION:    Motion made by Director Finn to authorize the General\n                 Manager to increase the total not-to-exceed amount for the\n                 Electric Utility Construction Services contract with VIP\n                 Powerline Corp. in the amount of $200,000, increasing the\n                 new total not-to-exceed amount to $1,300,000, seconded by\n                 Director Randall.\n      AYES:      Randall, Finn, Laliotis\n      NAYS:      none\n      ABSTAIN: none\n      ABSENT:    Bender, Murrell\n      Motion passed.\n\nWORKSHOP\n\n21. Truckee Donner PUD Customer Survey Results\n         Receive this report and provide input and direction to staff.\nJosh Emeneger of Probolsky Research presented the item. No public comment was\nreceived. Discussion was held.\nOpen Session recessed at 9:58 p.m.\n\nCLOSED SESSION\n\n22. Closed Session Pursuant to Government Code Section 54956.9(d)(1), Conference\n    with Legal Counsel, Existing Litigation, Sanchez v. TDPUD, et al, Superior Court\n    of the State of California, County of Nevada, Case No. CU0001910\n\nOpen Session reconvened at 11:37 p.m.\n\nNo reportable action was taken in Closed Session.\n\nADJOURNMENT\nMeeting adjourned at 11:37 p.m.\n\nTRUCKEE DONNER PUBLIC UTILITY DISTRICT\n\n\n\n\nTony Laliotis, President\n\n                                            7\n                                                                                      Page 52 of 119"
+  }
+ ]
+}

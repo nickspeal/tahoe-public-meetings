@@ -1,0 +1,164 @@
+{
+ "description": "Tahoe-Truckee Sanitation Agency approved minutes (CivicClerk Minutes file), a signed paper copy scanned with an OCR text layer, page text from staff_reports.read_pdf(url, columns=False) (public agency document, for tests). agenda_items are the meeting's stored active agenda items.",
+ "text_scope": "Every page as extracted.",
+ "meeting": {
+  "id": "ttsa:286",
+  "agency_id": "ttsa",
+  "source_id": "286",
+  "title": "Board of Directors Meeting",
+  "local_date": "2026-10-21",
+  "official_url": "https://ttsa.portal.civicclerk.com/event/286/overview",
+  "minutes_url": "https://ttsa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8747,plainText=false)",
+  "minutes_status": "approved",
+  "minutes_note": null
+ },
+ "url": "https://ttsa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8747,plainText=false)",
+ "sha256": "e21ad742e0c7624c264148ad2ce7a40e68cd706e9bcb009e2da87c0c167a2fb3",
+ "page_count": 3,
+ "agenda_items": [
+  {
+   "id": "ttsa:286:1",
+   "source_key": "1",
+   "number": "1",
+   "title": "Professional Achievements - Promotions",
+   "full_title": null,
+   "section": "Professional Achievements, Awards, Anniversaries, And Staff Acknowledgments",
+   "item_order": 1,
+   "order": 1
+  },
+  {
+   "id": "ttsa:286:1@2",
+   "source_key": "1@2",
+   "number": "1",
+   "title": "Review and Approval of the Board Meeting Minutes from the Previous Month",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 2,
+   "order": 2
+  },
+  {
+   "id": "ttsa:286:2",
+   "source_key": "2",
+   "number": "2",
+   "title": "Ratification of the Payment of General Fund Warrants",
+   "full_title": null,
+   "section": "Consent Calendar",
+   "item_order": 3,
+   "order": 3
+  },
+  {
+   "id": "ttsa:286:1@4",
+   "source_key": "1@4",
+   "number": "1",
+   "title": "Review and Approval of Agency Investment Policy",
+   "full_title": null,
+   "section": "Regular Agenda",
+   "item_order": 4,
+   "order": 4
+  },
+  {
+   "id": "ttsa:286:2@5",
+   "source_key": "2@5",
+   "number": "2",
+   "title": "Discussion and Review of the Agency Public Outreach Program",
+   "full_title": null,
+   "section": "Regular Agenda",
+   "item_order": 5,
+   "order": 5
+  },
+  {
+   "id": "ttsa:286:3",
+   "source_key": "3",
+   "number": "3",
+   "title": "Approval of Resolution No. 11-2026, for Commendation of Director Dale Cox for His Dedicated Service to the Board",
+   "full_title": null,
+   "section": "Regular Agenda",
+   "item_order": 6,
+   "order": 6
+  },
+  {
+   "id": "ttsa:286:4",
+   "source_key": "4",
+   "number": "4",
+   "title": "Review and Comment on the Agency Board and Committee Meeting Calendar through 2027",
+   "full_title": null,
+   "section": "Regular Agenda",
+   "item_order": 7,
+   "order": 7
+  },
+  {
+   "id": "ttsa:286:1@8",
+   "source_key": "1@8",
+   "number": "1",
+   "title": "Operations Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 8,
+   "order": 8
+  },
+  {
+   "id": "ttsa:286:2@9",
+   "source_key": "2@9",
+   "number": "2",
+   "title": "Maintenance Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 9,
+   "order": 9
+  },
+  {
+   "id": "ttsa:286:3@10",
+   "source_key": "3@10",
+   "number": "3",
+   "title": "Technical Services Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 10,
+   "order": 10
+  },
+  {
+   "id": "ttsa:286:4@11",
+   "source_key": "4@11",
+   "number": "4",
+   "title": "Administration Department Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 11,
+   "order": 11
+  },
+  {
+   "id": "ttsa:286:5",
+   "source_key": "5",
+   "number": "5",
+   "title": "General Manager's Report",
+   "full_title": null,
+   "section": "Department Reports",
+   "item_order": 12,
+   "order": 12
+  },
+  {
+   "id": "ttsa:286:unnumbered-13",
+   "source_key": "unnumbered-13",
+   "number": "",
+   "title": "ADJOURNMENT",
+   "full_title": null,
+   "section": null,
+   "item_order": 13,
+   "order": 13
+  }
+ ],
+ "pages": [
+  {
+   "page_number": 1,
+   "text": "                                                                                                          Board Dlrcctcrs\n                             TAHOE-TRUCKEE SANITATION AGENCY                                              Scon VUson ■ PiesieenI\n                                                                                                          Aioen Clement ● Vice PiesKjen:\n                                               Mailiag: P.O. Box 669, Truckee, CA 96160                   l>alc Cox\n                                          Physical: 13720 Butterfield Drive, Tmckee, CA 96161             DanWiKins\n                                            Phone: (530) 587-2525 ● Web: www.ttsa.ca.Qov                  CaVtcrino Harts lo(0\n                                                                                                          Generat Manager\n\n                                                                                                          Jason Kays\n\n\n\n\n                                      REGULAR BOARD MEETING MINUTES\n                                                     OCTOBER 21.2026\n\n\n!.    CALL TO ORDER\n\n      President Wilson called the Regular meeting of the Board of Directors to order at 9:00 AM.\n      Roll Call and Pledge of Allegiance followed.\n\n      Directors Present:          Director Clement\n                                  Director Cox\n                                  Director Wilkins\n                                  Director Catherine Hansford\n                                  President Wilson\n      Staff Present:             Jason Hays, General Manager\n                                 Roshelle Chavez, Executive Assistant/Board Clerk\n                                 Vicky Lufrano, Human Resources Administrator\n                                 Greg O’Hair, Chief Plant Operator\n                                 Paul Shouse, Maintenance Manager\n                                 Lizz Cook. CFO/Risk Manager\n                                 Scott Fleming, Technical Services Manager\n                                 Kristin Davis, Laboratory Director\n                                 Lucas Talbot, IT Specialist\n                                 Michelle Mackey-Adams, Accounting Supervisor\n                                  Dawn Davis, Accounting Analyst Human Resources\n                                  Celeste Woods, Accounting Analyst Customer Service\n                                  Jaime Garcia, Inventory Control Specialist\n      Consultants Present:        Steven Gortler, Financial Consultant\n      Public Present:             Joshua Taub, OVPSD\n\n\n\n\n      PUBLIC COMMENT\n\n      There was no Public Comment. No action was taken by the Board.\n\n\n      REVIEW AND ADOPT AGENDA\n\n      MOTION by Director Cox, SECOND by Director Hansford, to approve and adopt the Agenda as presented;\n      unanimously approved.\n\n      The Board approved the motion by the following vote:\n\n      AYES: Director Clement, Director Cox, Director Wilkins, Director Hansford, and President Wilson\n      NOES: None\n      ABSENT: None\n      ABSTAIN: None\n\n\n      Motion approved.\n\nIV.   PROFESSIONAL ACHIEVEMENTS. AWARDS. ANNIVERSARIES. AND STAFF ACKNOWLEDGMENTS\n\n      1.     Professional Achievements - Promotions\n\n             Mrs. Lufrano presented the monthly Professional Achievements, acknowledging Jeff (Navvy) Navarrete for\n             his promotion to Maintenance Department Lead Mechanic. The Board congratulated Navvy on his\n             achievement, although he was not present. No action was taken by the Board.\n\n\n\n                                                                                                                        Page 1 of 3\n                                                                                                              October 21. 2026\n                                                                                                        Board Meeting Minutes\n"
+  },
+  {
+   "page_number": 2,
+   "text": "V.    CONSENT CALENDAR\n\n      1.   Review and Approval of the Board Meeting Minutes from the Previous Month\n\n      2.   Ratification of the Payment of General Fund Warrants\n\n           MOTION by Director Wilkins, SECOND by Director Cox, to approve the Consent Calendar; unanimously\n\n           approved. The Board approved the motion by the following vote:\n\n           AYES: Director Clement, Director Cox, Director Wilkins, Director Hansford, and President\n           Wilson NOES: None\n           ABSENT: None\n           ABSTAIN: None\n\n\n           Motion approved.\n\nVI.   REGULAR AGENDA\n\n      1.   Review and Approval of Agency Investment Policy\n           Mrs. Cook presented a PowerPoint to the Board explaining the purpose and objectives of the Agency Investment\n           Policy. There was extensive review, discussion, and questions for clarification.\n\n           MOTION by Director Cox, SECOND by Director Hansford, to approve the Agency Investment Policy:\n           unanimously approved.\n\n           The Board approved the motion by the following vote;\n\n           AYES: Director Clement, Director Cox, Director Wilkins, Director Hansford, and President Wilson\n           NOES: None\n           ABSENT; None\n           ABSTAIN; None\n\n\n           Motion approved.\n\n      2.   Discussion and Reviewof the Aaencv Public Outreach Program\n           Mrs. Cook presented an update on the Agency Public Outreach Program activities conducted during the\n           season. The presentation included outreach efforts, community participation, key accomplishments, and\n           opportunities for continued engagement.\n\n           Mrs. Cook and Mr. Jaime Garcia also introduced the new T-TSA mascot. Gasket the Bear. Gasket will be the\n           new face of the Agency Public Outreach Program, with social media appearances coming soon.\n\n           The Board thanked staff for the presentation and congratulated them on their accomplishments with the\n           program improvements over the last several years. No action was taken by the Board.\n\n      3.   Approval of Resolution No. 11 -2026. for Commendation of Director Dale Cox for His Dedicated\n           Service to the Board\n\n           Mr. Hays addressed the Board, reading aloud Resolution No. 11 -2026, for the Commendation of Director\n           Dale Cox for his Dedicated Sen/ice to the Board. Several staff members and Directors provided comments in\n           appreciation of Director Cox and his outside-the-box approach to many matters over the years, which has\n           proven beneficialto the Agency.\n           Director Cox thanked everyone for their kind words. Although emotional, he knows that he is leaving his seat\n           in good hands with Mr. Joshua Toub. Mr. Toub has been appointed by OVPSD as the representative to\n           replace Director Cox. A luncheon will take place after the Board meeting today in honor of Director Cox.\n\n\n\n\n                                                                                                                  Page 2 of 3\n                                                                                                             October 21. 2026\n                                                                                                       Board Meeting Minutes\n"
+  },
+  {
+   "page_number": 3,
+   "text": "                 MOTION by Director Wilkins. SECOND by Director Clement, to approve Resolution No. 11-2026 for\n                 Commendation of Director Dale Cox for his Dedicated Service to the Board; unanimously approved.\n\n\n                 The Board approved the motion by the following roll call vote:\n\n                 AYES: Director Clement, Director Wilkins, Director Hansford, and President Wilson\n                 NOES: None\n                 ABSENT: None\n                 ABSTAIN: Director Cox\n\n\n                 Motion approved.\n\n        4.       Review and Comment on the Aaencv Board and Committee Meeting Calendar through 2027\n\n                 Mr. Hays and Mrs. Chavez reviewed the Board and Committee Meeting calendar to discuss what/if any,\n                 meetings would need to be rescheduled due to holiday or vacation schedules. Director Wilkins will be remote\n                 for the November 18th Board Meeting. The Board recommended canceling the January 20th, 2027 Board\n                 meeting.\n\n                 No further action was taken by the Board.\n\nVII.    DEPARTMENT REPORTS\n\n        Mr. O'Hair provided an update on the Operations Department.\n        Mr. Shouse provided an update on the Maintenance Department.\n        Mr. Fleming provided an update on the Technical Services Department.\n        Mrs. Cook provided an update on the Administration Department.\n\n        No action was taken by the Board.\n\n        Mr. Hays provided an update on the status of various ongoing projects, none of which required additional\n        action by the Board.\n\nVIII.   BOARD OF DIRECTORS COMMENTS\n\n        Director Cox provided comments on his experience over his many years on the Board and left recommendations to\n        the staff and the Board regarding the future of T-TSA. Director Cox stated that although he is stepping aside, he is\n        leaving things in good hands with Josh Toub and will continue to keep an eye on things.\n\n        There were no other comments, and the Board took no action.\n\n\nIX.     ADJOURNMENT\n\n        The next Regular Board of Directors Meeting is Wednesday, November 18th, 2026, at 9:00 AM.\n\n        There being no further business, the meeting was adjourned at 10:29 AM.\n\n\n\nBy:\n\nJason Hays^eneral Maj       ir\n\n\nDate Approved:                   U\n\n\n\n\n                                                                                                                      Page 3 of 3\n                                                                                                                 October 21, 2026\n                                                                                                            Board Meeting Minutes\n"
+  }
+ ]
+}
